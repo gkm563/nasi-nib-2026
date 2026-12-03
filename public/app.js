@@ -152,7 +152,7 @@ async function loadEventData() {
           <article class="round-item">
             <span>${escapeHtml(sp.affiliation)}</span>
             <h4>${escapeHtml(sp.name)}</h4>
-            <p style="color:#cbd5e1;margin-bottom:6px;"><strong>Talk:</strong> ${escapeHtml(sp.talk)}</p>
+            <p style="color:var(--muted);margin-bottom:6px;"><strong>Talk:</strong> ${escapeHtml(sp.talk)}</p>
             <p>${escapeHtml(sp.bio)}</p>
           </article>
         `).join("");
@@ -386,3 +386,19 @@ fbForm.addEventListener("submit", async (e) => {
     fbStatus.classList.remove("hidden");
   }
 });
+
+// Theme toggle (light / dark) with persisted preference
+const themeToggle = document.getElementById("theme-toggle");
+if (themeToggle) {
+  themeToggle.addEventListener("click", () => {
+    const root = document.documentElement;
+    const isLight = root.getAttribute("data-theme") === "light";
+    if (isLight) {
+      root.removeAttribute("data-theme");
+      try { localStorage.setItem("nasi-theme", "dark"); } catch (e) {}
+    } else {
+      root.setAttribute("data-theme", "light");
+      try { localStorage.setItem("nasi-theme", "light"); } catch (e) {}
+    }
+  });
+}

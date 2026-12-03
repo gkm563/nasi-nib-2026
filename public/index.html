@@ -4,6 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NASI Annual Session 2026 | Nurturing Institution Builders (NIB)</title>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("nasi-theme") === "light") {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="icon" type="image/png" href="/assets/nasi-crest.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -11,6 +20,11 @@
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
+  <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle light/dark theme" title="Toggle light/dark">
+    <span class="sun-rays"></span>
+    <span class="sun-core"></span>
+  </button>
+
   <div class="page-shell">
     <div id="announcement-bar" class="announcement-bar hidden">
       <span id="announcement-text"></span>

@@ -4,6 +4,7 @@ const express = require("express");
 const rateLimit = require("express-rate-limit");
 const multer = require("multer");
 const { createStore } = require("./lib/store");
+const { put: blobPut } = require("@vercel/blob");
 
 const app = express();
 app.set("trust proxy", 1);
@@ -13,6 +14,8 @@ const PORT = Number(process.env.PORT) || 3000;
 const CONSOLE_PATH = process.env.CONSOLE_PATH || "/gdgwiki";
 const CONSOLE_PIN = String(process.env.CONSOLE_PIN || "563563");
 const SESSION_TTL_MS = 12 * 60 * 60 * 1000;
+const BLOB_TOKEN = process.env.BLOB_READ_WRITE_TOKEN || "";
+const BLOB_ENABLED = Boolean(BLOB_TOKEN);
 
 // Data lives in a free Upstash Redis database when configured (see README),
 // otherwise in local JSON files for development.
@@ -136,12 +139,19 @@ app.get(CONSOLE_PATH, consolePageLimiter, (_req, res) => {
 // ---- Upload storage (memory; persisted through the store) -------------
 const upload = multer({
   storage: multer.memoryStorage(),
-  limits: { fileSize: 12 * 1024 * 1024 },
+  limits: { fileSize: 25 * 1024 * 1024 },
   fileFilter: (_req, file, cb) => {
-    const allowed = [".jpg", ".jpeg", ".png", ".webp", ".pdf"];
+    const allowed = [
+      ".jpg", ".jpeg", ".png", ".webp", ".gif",
+      ".pdf", ".doc", ".docx", ".xls", ".xlsx", ".ppt", ".pptx", ".csv", ".txt"
+    ];
     const ext = path.extname(file.originalname).toLowerCase();
     if (!allowed.includes(ext)) {
-      return cb(new Error("Only JPG, PNG, WEBP, or PDF files are allowed."));
+      return cb(
+        new Error(
+          "Allowed types: images (JPG/PNG/WEBP/GIF), PDF, Word, Excel, PowerPoint, CSV, TXT."
+        )
+      );
     }
     cb(null, true);
   }
@@ -168,7 +178,12 @@ const SUBMISSIONS_DEFAULT = { qa: [], feedback: [] };
 
 // ---- Public API --------------------------------------------------------
 app.get("/api/health", (_req, res) => {
-  res.json({ ok: true, db: store.backend, connected: store.isDbConnected() });
+  res.json({
+    ok: true,
+    db: store.backend,
+    connected: store.isDbConnected(),
+    blob: BLOB_ENABLED
+  });
 });
 
 app.get("/api/public/event", async (_req, res, next) => {
@@ -248,7 +263,12 @@ app.post("/api/console/login", authLimiter, (req, res) => {
 app.get("/api/console/event", requireConsoleAuth, async (_req, res, next) => {
   try {
     const data = await store.getOrSeed("site", {});
-    res.json({ ok: true, dbConnected: store.isDbConnected(), data });
+    res.json({
+      ok: true,
+      dbConnected: store.isDbConnected(),
+      blobEnabled: BLOB_ENABLED,
+      data
+    });
   } catch (err) {
     next(err);
   }
@@ -278,20 +298,33 @@ app.post(
       if (!req.file) {
         return res.status(400).json({ error: "No file uploaded." });
       }
+      const ext = path.extname(req.file.originalname).toLowerCase();
+      const base =
+        path
+          .basename(req.file.originalname, ext)
+          .replace(/[^a-zA-Z0-9_-]/g, "-")
+          .slice(0, 40) || "file";
+      const name = `${Date.now()}-${base}${ext}`;
+
+      // Preferred: Vercel Blob (large PDFs/images, permanent public URL).
+      if (BLOB_ENABLED) {
+        const blob = await blobPut(`media/${name}`, req.file.buffer, {
+          access: "public",
+          contentType: req.file.mimetype || "application/octet-stream",
+          token: BLOB_TOKEN
+        });
+        return res.status(201).json({ ok: true, url: blob.url, storage: "blob" });
+      }
+
+      // Fallback: database (small files) or local disk for development.
       if (store.isDbConnected() && req.file.size > 700 * 1024) {
         return res.status(413).json({
           error:
-            "File is too large for database storage (max ~700 KB). Use a smaller/compressed image, or paste an image URL instead."
+            "File is too large for database storage (max ~700 KB). Enable Vercel Blob or paste a URL."
         });
       }
-      const ext = path.extname(req.file.originalname).toLowerCase();
-      const base = path
-        .basename(req.file.originalname, ext)
-        .replace(/[^a-zA-Z0-9_-]/g, "-")
-        .slice(0, 40) || "file";
-      const name = `${Date.now()}-${base}${ext}`;
       await store.putFile(name, req.file.buffer, req.file.mimetype);
-      res.status(201).json({ ok: true, url: `/uploads/${name}` });
+      res.status(201).json({ ok: true, url: `/uploads/${name}`, storage: store.backend });
     } catch (err) {
       next(err);
     }
@@ -315,6 +348,30 @@ app.delete("/api/console/submissions", requireConsoleAuth, async (_req, res, nex
     next(err);
   }
 });
+
+app.delete(
+  "/api/console/submissions/:type/:id",
+  requireConsoleAuth,
+  async (req, res, next) => {
+    try {
+      const type = req.params.type;
+      if (type !== "qa" && type !== "feedback") {
+        return res.status(400).json({ error: "Invalid submission type." });
+      }
+      const subs = await store.getOrSeed("submissions", SUBMISSIONS_DEFAULT);
+      const list = Array.isArray(subs[type]) ? subs[type] : [];
+      const nextList = list.filter((item) => item.id !== req.params.id);
+      if (nextList.length === list.length) {
+        return res.status(404).json({ error: "Submission not found." });
+      }
+      subs[type] = nextList;
+      await store.setJSON("submissions", subs);
+      res.json({ ok: true, removed: list.length - nextList.length });
+    } catch (err) {
+      next(err);
+    }
+  }
+);
 
 app.use((err, _req, res, _next) => {
   res.status(400).json({ error: err.message || "Bad request" });
