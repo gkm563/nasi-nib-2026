@@ -44,7 +44,7 @@
           <span class="option-icon">📋</span>
           <span class="option-text">
             <strong>Program Overview</strong>
-            <small>NIB Dialogue, Panelists, Schedule &amp; Rounds</small>
+            <small>View the official program PDF</small>
           </span>
           <span class="option-arrow">→</span>
         </button>
@@ -53,7 +53,7 @@
           <span class="option-icon">🎥</span>
           <span class="option-text">
             <strong>Live Conference</strong>
-            <small>Livestream, Active Round &amp; Audience Q&amp;A</small>
+            <small>Session board — Upcoming, In Progress, Completed</small>
           </span>
           <span class="option-arrow">→</span>
         </button>
@@ -62,7 +62,7 @@
           <span class="option-icon">💬</span>
           <span class="option-text">
             <strong>Feedback</strong>
-            <small>Speaker, Participant &amp; Young Scientist Testimonials</small>
+            <small>Official feedback form</small>
           </span>
           <span class="option-arrow">→</span>
         </button>
@@ -79,8 +79,6 @@
       </div>
 
       <div class="panel-card">
-        <img id="crest-banner" src="/assets/nasi-bhu-banner.jpg" alt="NASI · BHU · IIT (BHU)" class="banner-img mb-16" />
-
         <div id="program-pdf-box" class="program-pdf-box mb-16 hidden">
           <div>
             <h3 style="margin:0 0 2px;">Official Program</h3>
@@ -89,83 +87,13 @@
           <a id="program-pdf-link" class="primary-btn" href="#" target="_blank" rel="noopener noreferrer">Open Program PDF</a>
         </div>
 
-        <div class="seg-tabs" role="tablist" aria-label="Program Overview Sections">
-          <button type="button" class="seg-btn ov-tab active" data-ov="nib">NIB Dialogue (Dec 3)</button>
-          <button type="button" class="seg-btn ov-tab" data-ov="program">3-Day Schedule</button>
-          <button type="button" class="seg-btn ov-tab" data-ov="speakers">Invited Speakers</button>
-          <button type="button" class="seg-btn ov-tab" data-ov="fellows">Innovation Fellows</button>
-          <button type="button" class="seg-btn ov-tab" data-ov="ys">Young Scientists</button>
+        <div id="program-pdf-empty" class="sub-box">
+          <h3 style="margin:0 0 6px;">Program PDF</h3>
+          <p class="muted" style="margin:0;">The official program will be published here soon.</p>
         </div>
 
-        <div id="ov-nib" class="ov-pane">
-          <img id="dialogue-banner" src="/assets/nib-dialogue-banner.jpg" alt="Nurturing Institution Builders (NIB)" class="banner-img mb-20" />
-          <h2 id="dialogue-title">Nurturing Institution Builders (NIB)</h2>
-          <p id="dialogue-subtitle" class="accent-sub">A Leadership Initiative for Creating World-Class Institutions</p>
-          <p id="date-venue" class="meta-line"></p>
-
-          <blockquote id="premise-quote" class="premise-box"></blockquote>
-
-          <div class="two-col">
-            <div class="sub-box">
-              <h3>Leadership</h3>
-              <div id="leadership-list" class="stack-list"></div>
-            </div>
-            <div class="sub-box">
-              <h3>Distinguished Panelists</h3>
-              <ol id="panelists-list" class="clean-ol"></ol>
-            </div>
-          </div>
-
-          <div class="sub-box mt-16">
-            <h3>Session Flow (Total: 117 min)</h3>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>S.No</th>
-                    <th>Session Flow</th>
-                    <th>Time</th>
-                    <th>Lead / Panelists</th>
-                  </tr>
-                </thead>
-                <tbody id="schedule-body"></tbody>
-              </table>
-            </div>
-          </div>
-
-          <div class="sub-box mt-16">
-            <h3>Panel Discussion Rounds</h3>
-            <div id="rounds-grid" class="rounds-grid"></div>
-          </div>
-        </div>
-
-        <div id="ov-program" class="ov-pane hidden">
-          <h2>96th Annual Session — 3-Day Tentative Program</h2>
-          <p class="muted mb-16">Hosted by Banaras Hindu University &amp; Indian Institute of Technology (BHU), Varanasi</p>
-          <div id="three-day-list" class="stack-list"></div>
-        </div>
-
-        <div id="ov-speakers" class="ov-pane hidden">
-          <h2>Invited Speakers</h2>
-          <p class="muted mb-16">Keynote, Foundation Day, Special Talk, and Sovereign AI Speakers</p>
-          <div id="speakers-grid" class="rounds-grid"></div>
-        </div>
-
-        <div id="ov-fellows" class="ov-pane hidden">
-          <h2>NASI Reliance Innovation Fellowship 2026</h2>
-          <p class="muted mb-16">Session 4 &amp; Session 5 Innovation Fellows Translating Science Faster</p>
-          <div id="fellows-grid" class="rounds-grid"></div>
-        </div>
-
-        <div id="ov-ys" class="ov-pane hidden">
-          <h2>NASI Young Scientist Talks</h2>
-          <p class="muted mb-16">Day 3 · December 5, 2026 (1:30 – 3:40 PM · 7+3 min each)</p>
-          <div id="ys-list" class="stack-list"></div>
-        </div>
-
-        <div id="docs-box" class="sub-box mt-16 hidden">
-          <h3>Uploaded Documents &amp; Resources</h3>
-          <ul id="docs-list" class="docs-list"></ul>
+        <div id="program-pdf-frame-wrap" class="pdf-frame-wrap hidden">
+          <iframe id="program-pdf-frame" title="Official Program PDF"></iframe>
         </div>
       </div>
     </section>
@@ -194,32 +122,6 @@
             <h3>Completed</h3>
             <div id="live-completed-list" class="stack-list"></div>
           </div>
-        </div>
-
-        <div class="sub-box mt-16">
-          <h3>Audience Q&amp;A</h3>
-          <form id="qa-form" class="dark-form">
-            <label for="qa-name">Your Name &amp; Institution *</label>
-            <input id="qa-name" type="text" placeholder="e.g., Dr. A. Sharma, BHU" required />
-
-            <label for="qa-target">Directed To</label>
-            <select id="qa-target">
-              <option value="General / Any Panelist">General / Any Panelist</option>
-              <option value="Prof. Devang Khakhar (Chair)">Prof. Devang Khakhar (Chair)</option>
-              <option value="Dr. Deeksha Gupta (Co-Chair)">Dr. Deeksha Gupta (Co-Chair)</option>
-              <option value="Prof. P. Balaram">Prof. P. Balaram</option>
-              <option value="Prof. Manindra Agrawal">Prof. Manindra Agrawal</option>
-              <option value="Prof. Ajit Chaturvedi">Prof. Ajit Chaturvedi</option>
-              <option value="Prof. Sanghamitra Bandyopadhyay">Prof. Sanghamitra Bandyopadhyay</option>
-              <option value="Prof. Sourav Pal">Prof. Sourav Pal</option>
-            </select>
-
-            <label for="qa-question">Your Question *</label>
-            <textarea id="qa-question" rows="3" placeholder="Write your question for the panel..." required></textarea>
-
-            <button type="submit" class="primary-btn">Submit Question</button>
-            <p id="qa-status" class="form-msg hidden"></p>
-          </form>
         </div>
       </div>
     </section>

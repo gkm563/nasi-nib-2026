@@ -31,17 +31,6 @@ function escapeHtml(str) {
     .replaceAll("'", "&#39;");
 }
 
-// Program Overview sub-tabs
-document.querySelectorAll(".ov-tab").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll(".ov-tab").forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-    document.querySelectorAll(".ov-pane").forEach((pane) => {
-      pane.classList.toggle("hidden", pane.id !== `ov-${btn.dataset.ov}`);
-    });
-  });
-});
-
 // ---- Live programs: automatic Upcoming -> In Progress -> Completed ----
 let livePrograms = [];
 let liveTimerStarted = false;
@@ -124,20 +113,24 @@ async function loadEventData() {
     if (data.title) document.getElementById("site-title").textContent = data.title;
     if (data.statusPill) document.getElementById("status-pill-text").textContent = data.statusPill;
     if (data.crestLogo) document.getElementById("crest-logo").src = data.crestLogo;
-    if (data.crestBanner) document.getElementById("crest-banner").src = data.crestBanner;
-    if (data.dialogueBanner) document.getElementById("dialogue-banner").src = data.dialogueBanner;
-    if (data.dialogueTitle) document.getElementById("dialogue-title").textContent = data.dialogueTitle;
-    if (data.dialogueSubtitle) document.getElementById("dialogue-subtitle").textContent = data.dialogueSubtitle;
-    if (data.dateVenue) document.getElementById("date-venue").textContent = data.dateVenue;
-    if (data.premise) document.getElementById("premise-quote").textContent = `“${data.premise}”`;
 
-    // Program schedule PDF (admin-managed label + URL)
+    // Program Overview: admin-uploaded PDF only
     const pdf = data.programPdf || {};
+    const pdfBox = document.getElementById("program-pdf-box");
+    const pdfEmpty = document.getElementById("program-pdf-empty");
+    const pdfWrap = document.getElementById("program-pdf-frame-wrap");
     if (pdf.url) {
       const pdfLink = document.getElementById("program-pdf-link");
       pdfLink.href = pdf.url;
       pdfLink.textContent = pdf.label || "Open Program PDF";
-      document.getElementById("program-pdf-box").classList.remove("hidden");
+      document.getElementById("program-pdf-frame").src = pdf.url;
+      pdfBox.classList.remove("hidden");
+      pdfWrap.classList.remove("hidden");
+      pdfEmpty.classList.add("hidden");
+    } else {
+      pdfBox.classList.add("hidden");
+      pdfWrap.classList.add("hidden");
+      pdfEmpty.classList.remove("hidden");
     }
 
     // Feedback form (admin-managed label + URL)
@@ -152,82 +145,6 @@ async function loadEventData() {
     } else {
       fbLink.classList.add("hidden");
       fbSoon.classList.remove("hidden");
-    }
-
-    if (Array.isArray(data.leadership)) {
-      document.getElementById("leadership-list").innerHTML = data.leadership
-        .map((l) => `<div><strong>${escapeHtml(l.role)}:</strong> ${escapeHtml(l.name)} <span class="muted">(${escapeHtml(l.detail)})</span></div>`)
-        .join("");
-    }
-
-    if (Array.isArray(data.panelists)) {
-      document.getElementById("panelists-list").innerHTML = data.panelists
-        .map((p) => `<li><strong>${escapeHtml(p)}</strong></li>`)
-        .join("");
-    }
-
-    if (Array.isArray(data.schedule)) {
-      document.getElementById("schedule-body").innerHTML = data.schedule
-        .map((s) => `<tr><td>${s.sno}</td><td>${escapeHtml(s.flow)}</td><td>${escapeHtml(s.time)}</td><td>${escapeHtml(s.lead)}</td></tr>`)
-        .join("");
-    }
-
-    if (Array.isArray(data.rounds)) {
-      document.getElementById("rounds-grid").innerHTML = data.rounds
-        .map((r) => `<article class="round-item"><span>${escapeHtml(r.tag)}</span><h4>${escapeHtml(r.title)}</h4><p>${escapeHtml(r.prompt)}</p></article>`)
-        .join("");
-    }
-
-    if (Array.isArray(data.threeDayProgram)) {
-      document.getElementById("three-day-list").innerHTML = data.threeDayProgram
-        .map((day) => `
-          <div class="sub-box">
-            <h3>${escapeHtml(day.day)}</h3>
-            <p class="muted" style="margin:0 0 12px;font-size:0.86rem;">Venue: ${escapeHtml(day.venue)}</p>
-            <div class="stack-list">
-              ${day.items.map((it) => `
-                <div class="round-item">
-                  <span>${escapeHtml(it.time)}</span>
-                  <h4>${escapeHtml(it.title)}</h4>
-                  ${it.detail ? `<p>${escapeHtml(it.detail)}</p>` : ""}
-                </div>
-              `).join("")}
-            </div>
-          </div>
-        `).join("");
-    }
-
-    const renderBioCards = (arr, targetId) => {
-      if (!Array.isArray(arr)) return;
-      document.getElementById(targetId).innerHTML = arr
-        .map((sp) => `
-          <article class="round-item">
-            <span>${escapeHtml(sp.affiliation)}</span>
-            <h4>${escapeHtml(sp.name)}</h4>
-            <p style="color:var(--muted);margin-bottom:6px;"><strong>Talk:</strong> ${escapeHtml(sp.talk)}</p>
-            <p>${escapeHtml(sp.bio)}</p>
-          </article>
-        `).join("");
-    };
-    renderBioCards(data.invitedSpeakers, "speakers-grid");
-    renderBioCards(data.innovationFellows, "fellows-grid");
-
-    if (Array.isArray(data.youngScientists)) {
-      document.getElementById("ys-list").innerHTML = data.youngScientists
-        .map((y, i) => `
-          <div class="round-item">
-            <span>#${i + 1} · ${escapeHtml(y.inst)}</span>
-            <h4>${escapeHtml(y.name)}</h4>
-            <p>${escapeHtml(y.talk)}</p>
-          </div>
-        `).join("");
-    }
-
-    if (Array.isArray(data.documents) && data.documents.length > 0) {
-      document.getElementById("docs-box").classList.remove("hidden");
-      document.getElementById("docs-list").innerHTML = data.documents
-        .map((d) => `<li><a href="${escapeHtml(d.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(d.title)}</a></li>`)
-        .join("");
     }
 
     if (data.live?.status) {
@@ -316,37 +233,6 @@ async function loadEventData() {
 }
 
 loadEventData();
-
-// Audience Q&A Submit
-const qaForm = document.getElementById("qa-form");
-const qaStatus = document.getElementById("qa-status");
-qaForm.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  qaStatus.classList.add("hidden");
-  qaStatus.classList.remove("error");
-
-  const payload = {
-    name: document.getElementById("qa-name").value.trim(),
-    target: document.getElementById("qa-target").value,
-    question: document.getElementById("qa-question").value.trim()
-  };
-
-  try {
-    const res = await fetch("/api/public/qa", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
-    });
-    if (!res.ok) throw new Error("Could not submit question.");
-    qaForm.reset();
-    qaStatus.textContent = "Question submitted to the conference desk!";
-    qaStatus.classList.remove("hidden");
-  } catch (err) {
-    qaStatus.textContent = err.message;
-    qaStatus.classList.add("error");
-    qaStatus.classList.remove("hidden");
-  }
-});
 
 // Theme toggle (light / dark) — always starts dark; choice is per visit
 const themeToggle = document.getElementById("theme-toggle");

@@ -104,16 +104,6 @@ const apiLimiter = rateLimit({
   legacyHeaders: false
 });
 
-const publicPostLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 30,
-  standardHeaders: true,
-  legacyHeaders: false,
-  handler: (_req, res) => {
-    res.status(429).json({ error: "Too many submissions. Please try again later." });
-  }
-});
-
 app.use(express.json({ limit: "4mb" }));
 app.use("/api", apiLimiter);
 
@@ -184,8 +174,6 @@ function deepMerge(base, patch) {
   return patch;
 }
 
-const SUBMISSIONS_DEFAULT = { qa: [], feedback: [] };
-
 // ---- Public API --------------------------------------------------------
 app.get("/api/health", (_req, res) => {
   res.json({
@@ -200,61 +188,6 @@ app.get("/api/public/event", async (_req, res, next) => {
   try {
     const data = await store.getOrSeed("site", {});
     res.json(data);
-  } catch (err) {
-    next(err);
-  }
-});
-
-app.post("/api/public/qa", publicPostLimiter, async (req, res, next) => {
-  try {
-    const name = String(req.body.name || "").trim().slice(0, 120);
-    const target = String(req.body.target || "General / Any Panelist")
-      .trim()
-      .slice(0, 120);
-    const question = String(req.body.question || "").trim().slice(0, 1000);
-    if (!name || !question) {
-      return res.status(400).json({ error: "Name and question are required." });
-    }
-    const subs = await store.getOrSeed("submissions", SUBMISSIONS_DEFAULT);
-    const entry = {
-      id: crypto.randomUUID(),
-      createdAt: new Date().toISOString(),
-      name,
-      target,
-      question
-    };
-    subs.qa = Array.isArray(subs.qa) ? subs.qa : [];
-    subs.qa.unshift(entry);
-    await store.setJSON("submissions", subs);
-    res.status(201).json({ ok: true, entry });
-  } catch (err) {
-    next(err);
-  }
-});
-
-app.post("/api/public/feedback", publicPostLimiter, async (req, res, next) => {
-  try {
-    const { track, name, affiliation, email, rating, responses } = req.body || {};
-    if (!String(name || "").trim() || !String(affiliation || "").trim()) {
-      return res
-        .status(400)
-        .json({ error: "Name and institution are required." });
-    }
-    const subs = await store.getOrSeed("submissions", SUBMISSIONS_DEFAULT);
-    const entry = {
-      id: crypto.randomUUID(),
-      submittedAt: new Date().toISOString(),
-      track: String(track || "").slice(0, 120),
-      name: String(name || "").trim().slice(0, 120),
-      affiliation: String(affiliation || "").trim().slice(0, 160),
-      email: String(email || "").trim().slice(0, 160),
-      rating: String(rating || "").slice(0, 40),
-      responses: Array.isArray(responses) ? responses : []
-    };
-    subs.feedback = Array.isArray(subs.feedback) ? subs.feedback : [];
-    subs.feedback.unshift(entry);
-    await store.setJSON("submissions", subs);
-    res.status(201).json({ ok: true, entry });
   } catch (err) {
     next(err);
   }
@@ -342,48 +275,6 @@ app.post(
       }
       await store.putFile(name, req.file.buffer, req.file.mimetype);
       res.status(201).json({ ok: true, url: `/uploads/${name}`, storage: store.backend });
-    } catch (err) {
-      next(err);
-    }
-  }
-);
-
-app.get("/api/console/submissions", requireConsoleAuth, async (_req, res, next) => {
-  try {
-    const subs = await store.getOrSeed("submissions", SUBMISSIONS_DEFAULT);
-    res.json(subs);
-  } catch (err) {
-    next(err);
-  }
-});
-
-app.delete("/api/console/submissions", requireConsoleAuth, async (_req, res, next) => {
-  try {
-    await store.setJSON("submissions", SUBMISSIONS_DEFAULT);
-    res.json({ ok: true });
-  } catch (err) {
-    next(err);
-  }
-});
-
-app.delete(
-  "/api/console/submissions/:type/:id",
-  requireConsoleAuth,
-  async (req, res, next) => {
-    try {
-      const type = req.params.type;
-      if (type !== "qa" && type !== "feedback") {
-        return res.status(400).json({ error: "Invalid submission type." });
-      }
-      const subs = await store.getOrSeed("submissions", SUBMISSIONS_DEFAULT);
-      const list = Array.isArray(subs[type]) ? subs[type] : [];
-      const nextList = list.filter((item) => item.id !== req.params.id);
-      if (nextList.length === list.length) {
-        return res.status(404).json({ error: "Submission not found." });
-      }
-      subs[type] = nextList;
-      await store.setJSON("submissions", subs);
-      res.json({ ok: true, removed: list.length - nextList.length });
     } catch (err) {
       next(err);
     }

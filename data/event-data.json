@@ -437,17 +437,17 @@
     {
       "icon": "📋",
       "title": "Program Overview",
-      "desc": "NIB Dialogue, Panelists, Schedule & Rounds"
+      "desc": "View the official program PDF"
     },
     {
       "icon": "🎥",
       "title": "Live Conference",
-      "desc": "Livestream, Active Round & Audience Q&A"
+      "desc": "Session board — Upcoming, In Progress, Completed"
     },
     {
       "icon": "💬",
       "title": "Feedback",
-      "desc": "Speaker, Participant & Young Scientist Testimonials"
+      "desc": "Official feedback form"
     }
   ],
   "quickLinks": [],

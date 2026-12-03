@@ -51,17 +51,20 @@
         <button type="button" class="seg-btn admin-tab active" data-tab="program">Program</button>
         <button type="button" class="seg-btn admin-tab" data-tab="live">Live Programs</button>
         <button type="button" class="seg-btn admin-tab" data-tab="feedback">Feedback Form</button>
-        <button type="button" class="seg-btn admin-tab" data-tab="qa">Q&amp;A</button>
       </div>
 
       <!-- ================= PROGRAM ================= -->
       <div id="tab-program" class="tab-pane panel-card tab-body">
         <div class="admin-section">
-          <h2>Program Schedule Link</h2>
-          <p class="admin-note">Visitors see this button in Program Overview; it opens the schedule you link here.</p>
+          <h2>Program Schedule PDF</h2>
+          <p class="admin-note">Upload the official program PDF, or paste a URL. Visitors see this in Program Overview.</p>
           <div class="dark-form">
-            <div><label for="f-pdf-label">Label</label><input id="f-pdf-label" type="text" placeholder="Open Program PDF" /></div>
+            <div><label for="f-pdf-label">Button Label</label><input id="f-pdf-label" type="text" placeholder="Open Program PDF" /></div>
             <div><label for="f-pdf-url">Schedule URL</label><input id="f-pdf-url" type="url" placeholder="https://... .pdf" /></div>
+            <div><label for="u-pdf-file">Upload PDF (auto-fills the URL above)</label><input id="u-pdf-file" type="file" accept="application/pdf,.pdf" /></div>
+          </div>
+          <div class="row-actions">
+            <button id="u-pdf-btn" type="button" class="secondary-btn">Upload PDF &amp; Use Link</button>
           </div>
           <button type="button" class="primary-btn" data-save>Save Program</button>
           <p class="form-msg hidden" data-msg></p>
@@ -93,24 +96,6 @@
           <p class="form-msg hidden" data-msg></p>
         </div>
       </div>
-
-      <!-- ================= Q&A ================= -->
-      <div id="tab-qa" class="tab-pane panel-card tab-body hidden">
-        <div class="admin-section">
-          <h2>Audience Q&amp;A</h2>
-          <p class="muted" id="subs-summary">Loading…</p>
-          <div class="row-actions">
-            <button id="refresh-subs" type="button" class="secondary-btn">Refresh</button>
-            <button id="export-qa" type="button" class="secondary-btn">Export CSV</button>
-            <button id="export-json" type="button" class="secondary-btn">Export JSON</button>
-            <button id="export-pdf" type="button" class="primary-btn">Print / Save as PDF</button>
-            <button id="clear-subs" type="button" class="secondary-btn" style="color:var(--danger);border-color:var(--danger);">Delete All</button>
-          </div>
-        </div>
-        <div class="admin-section">
-          <div id="qa-list" class="sub-list"></div>
-        </div>
-      </div>
     </section>
   </div>
 
@@ -118,7 +103,6 @@
     let token = sessionStorage.getItem("nib_console_token") || "";
     let site = {};
     let dbConnected = false;
-    let cachedSubs = null;
     let programPills = [];
 
     const pinScreen = document.getElementById("pin-screen");
@@ -257,7 +241,6 @@
       pinScreen.classList.add("hidden");
       consoleScreen.classList.remove("hidden");
       await loadSite();
-      loadSubmissions();
     }
 
     // ---------- tabs ----------
@@ -268,7 +251,6 @@
         document.querySelectorAll(".tab-pane").forEach((p) => {
           p.classList.toggle("hidden", p.id !== "tab-" + btn.dataset.tab);
         });
-        if (btn.dataset.tab === "qa") loadSubmissions();
       });
     });
 
@@ -442,80 +424,28 @@
       });
     });
 
-    // ---------- Q&A submissions ----------
-    async function loadSubmissions() {
+    // ---------- PDF upload (Vercel Blob / store) ----------
+    document.getElementById("u-pdf-btn").addEventListener("click", async () => {
+      const msg = document.querySelector("#tab-program [data-msg]");
+      const fileInput = document.getElementById("u-pdf-file");
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) return showMsg(msg, "Choose a PDF file first.", true);
+      if (!/\.pdf$/i.test(file.name)) return showMsg(msg, "Only PDF files are allowed.", true);
       try {
-        const subs = await api("/api/console/submissions");
-        cachedSubs = subs;
-        const qa = subs.qa || [];
-        document.getElementById("subs-summary").textContent = qa.length + " questions";
-
-        const qaList = document.getElementById("qa-list");
-        qaList.innerHTML = qa.length
-          ? qa.map((q) => `
-            <div class="sub-card">
-              <div class="sub-card-head">
-                <strong>${esc(q.name)}</strong>
-                <span class="pill">→ ${esc(q.target || "General")}</span>
-                <button type="button" class="mini-btn danger" data-delqa="${esc(q.id)}">✕</button>
-              </div>
-              <p>${esc(q.question)}</p>
-              <small class="muted">${esc(q.createdAt || "")}</small>
-            </div>`).join("")
-          : '<p class="admin-note">No questions yet.</p>';
-
-        qaList.querySelectorAll("[data-delqa]").forEach((b) =>
-          b.addEventListener("click", () => deleteSub(b.dataset.delqa)));
+        showMsg(msg, "Uploading PDF…", false);
+        const fd = new FormData();
+        fd.append("file", file);
+        const res = await api("/api/console/upload", { method: "POST", body: fd });
+        if (!site.programPdf) site.programPdf = {};
+        site.programPdf.url = res.url;
+        if (!site.programPdf.label) site.programPdf.label = "Open Program PDF";
+        document.getElementById("f-pdf-url").value = res.url;
+        document.getElementById("f-pdf-label").value = site.programPdf.label;
+        await saveSite(msg);
+        fileInput.value = "";
       } catch (err) {
-        document.getElementById("subs-summary").textContent = err.message;
+        showMsg(msg, err.message, true);
       }
-    }
-    async function deleteSub(id) {
-      if (!confirm("Delete this question?")) return;
-      try {
-        await api("/api/console/submissions/qa/" + encodeURIComponent(id), { method: "DELETE" });
-        loadSubmissions();
-      } catch (err) { alert(err.message); }
-    }
-    document.getElementById("refresh-subs").addEventListener("click", loadSubmissions);
-    document.getElementById("clear-subs").addEventListener("click", async () => {
-      if (!confirm("Delete ALL Q&A and feedback? This cannot be undone.")) return;
-      try { await api("/api/console/submissions", { method: "DELETE" }); loadSubmissions(); }
-      catch (err) { alert(err.message); }
-    });
-
-    function download(filename, content, mime) {
-      const blob = new Blob([content], { type: mime });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url; a.download = filename; a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1500);
-    }
-    function csvCell(v) {
-      return '"' + String(v == null ? "" : v).replaceAll('"', '""') + '"';
-    }
-    document.getElementById("export-qa").addEventListener("click", () => {
-      const rows = [["Name", "Directed To", "Question", "Submitted At"]];
-      (cachedSubs?.qa || []).forEach((q) => rows.push([q.name, q.target, q.question, q.createdAt]));
-      download("nasi-qa.csv", "\ufeff" + rows.map((r) => r.map(csvCell).join(",")).join("\r\n"), "text/csv");
-    });
-    document.getElementById("export-json").addEventListener("click", () => {
-      download("nasi-qa.json", JSON.stringify({ qa: cachedSubs?.qa || [] }, null, 2), "application/json");
-    });
-    document.getElementById("export-pdf").addEventListener("click", () => {
-      const qa = cachedSubs?.qa || [];
-      const style = "body{font-family:Inter,Arial,sans-serif;color:#111;padding:28px;line-height:1.5}h1{font-size:20px}.item{border:1px solid #e5e5e5;border-radius:8px;padding:12px;margin:10px 0;page-break-inside:avoid}h3{font-size:14px;margin:0 0 6px}small{color:#666}";
-      const html =
-        "<!doctype html><html><head><meta charset='utf-8'><title>NASI Q&A</title><style>" + style + "</style></head><body>" +
-        "<h1>NASI NIB 2026 — Audience Q&amp;A (" + qa.length + ")</h1>" +
-        "<p><small>Generated " + esc(new Date().toLocaleString()) + "</small></p>" +
-        (qa.length ? qa.map((q) => "<div class='item'><h3>" + esc(q.name) + " <small>→ " + esc(q.target || "General") + "</small></h3><p>" + esc(q.question) + "</p><small>" + esc(q.createdAt || "") + "</small></div>").join("") : "<p>None.</p>") +
-        "</body></html>";
-      const w = window.open("", "_blank");
-      if (!w) return alert("Allow pop-ups to export PDF.");
-      w.document.write(html);
-      w.document.close();
-      w.onload = () => { w.focus(); w.print(); };
     });
 
     // ---------- boot ----------
