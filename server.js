@@ -11,7 +11,7 @@ app.set("trust proxy", 1);
 const IS_VERCEL = Boolean(process.env.VERCEL);
 const PORT = Number(process.env.PORT) || 3000;
 const CONSOLE_PATH = process.env.CONSOLE_PATH || "/nib-console-9x4k";
-const CONSOLE_PIN = String(process.env.CONSOLE_PIN || "896828");
+const CONSOLE_PIN = String(process.env.CONSOLE_PIN || "563563");
 
 const SEED_EVENT_FILE = path.join(__dirname, "data", "event-data.json");
 const DATA_DIR = IS_VERCEL ? path.join("/tmp", "nasi-nib-data") : path.join(__dirname, "data");

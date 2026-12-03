@@ -7,7 +7,7 @@ Dark-navy portal with a 3-option public landing page (**Program Overview**, **Li
 2. Go to [vercel.com/new](https://vercel.com/new), import the GitHub repo, and click **Deploy** (uses `vercel.json` automatically — zero extra config needed).
 3. *(Optional)* In **Project Settings → Environment Variables**, set:
    - `CONSOLE_PATH` (default: `/nib-console-9x4k`)
-   - `CONSOLE_PIN` (default: `896828`)
+   - `CONSOLE_PIN` (default: `563563`)
 
 ## Run Locally
 ```bash
