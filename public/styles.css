@@ -1107,3 +1107,23 @@ input:focus, select:focus, textarea:focus {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---- Simple live board ---- */
+.live-card h4 {
+  margin: 6px 0 4px;
+}
+
+.live-card a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.live-card a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.live-when {
+  margin: 0 !important;
+  font-size: 0.84rem;
+}

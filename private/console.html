@@ -28,11 +28,11 @@
     <!-- PIN Lock Screen -->
     <main id="pin-screen" class="center-card">
       <h2 class="card-heading">Enter Access PIN</h2>
-      <p class="card-sub">Authorized organizers only. Max 5 failed attempts per 15 minutes.</p>
+      <p class="card-sub">Authorized organizers only. Too many wrong attempts lock access for 15 minutes.</p>
       <form id="pin-form" class="dark-form">
         <div>
           <label for="pin-input">6-Digit Access PIN</label>
-          <input id="pin-input" type="password" inputmode="numeric" placeholder="••••••" required />
+          <input id="pin-input" type="password" inputmode="numeric" maxlength="12" placeholder="••••••" required />
         </div>
         <button type="submit" class="primary-btn">Unlock Console</button>
         <p id="pin-error" class="form-msg error hidden"></p>
@@ -49,53 +49,21 @@
 
       <div class="console-tabs" role="tablist">
         <button type="button" class="seg-btn admin-tab active" data-tab="program">Program</button>
-        <button type="button" class="seg-btn admin-tab" data-tab="announce">Announcement</button>
         <button type="button" class="seg-btn admin-tab" data-tab="live">Live Programs</button>
         <button type="button" class="seg-btn admin-tab" data-tab="feedback">Feedback Form</button>
-        <button type="button" class="seg-btn admin-tab" data-tab="docs">Media &amp; Documents</button>
-        <button type="button" class="seg-btn admin-tab" data-tab="subs">Q&amp;A / Submissions</button>
+        <button type="button" class="seg-btn admin-tab" data-tab="qa">Q&amp;A</button>
       </div>
 
       <!-- ================= PROGRAM ================= -->
       <div id="tab-program" class="tab-pane panel-card tab-body">
         <div class="admin-section">
-          <h2>Program PDF</h2>
-          <p class="admin-note">Visitors see an “Open Program PDF” button in Program Overview that opens this link.</p>
+          <h2>Program Schedule Link</h2>
+          <p class="admin-note">Visitors see this button in Program Overview; it opens the schedule you link here.</p>
           <div class="dark-form">
-            <div><label for="f-pdf-url">PDF URL</label><input id="f-pdf-url" type="url" placeholder="https://... .pdf" /></div>
-            <div><label for="f-pdf-label">Button Label</label><input id="f-pdf-label" type="text" placeholder="Open Program PDF" /></div>
+            <div><label for="f-pdf-label">Label</label><input id="f-pdf-label" type="text" placeholder="Open Program PDF" /></div>
+            <div><label for="f-pdf-url">Schedule URL</label><input id="f-pdf-url" type="url" placeholder="https://... .pdf" /></div>
           </div>
-          <div class="row-actions" style="align-items:center;">
-            <input id="u-pdf-file" type="file" accept=".pdf,application/pdf" style="max-width:280px;" />
-            <button id="u-pdf-btn" type="button" class="secondary-btn">Upload PDF &amp; Use Link</button>
-          </div>
-          <p id="pdf-msg" class="form-msg hidden"></p>
-        </div>
-
-        <div class="admin-section">
-          <h2>Program Schedule (3-Day)</h2>
-          <p class="admin-note">Shown on the public “3-Day Schedule” tab. Add days and session items.</p>
-          <div id="schedule-editor" class="stack-list"></div>
-          <div class="row-actions"><button id="add-day" type="button" class="secondary-btn">+ Add day</button></div>
           <button type="button" class="primary-btn" data-save>Save Program</button>
-          <p class="form-msg hidden" data-msg></p>
-        </div>
-      </div>
-
-      <!-- ================= ANNOUNCEMENT ================= -->
-      <div id="tab-announce" class="tab-pane panel-card tab-body hidden">
-        <div class="admin-section">
-          <h2>Announcement Bar</h2>
-          <div class="dark-form">
-            <label style="display:flex;align-items:center;gap:10px;font-weight:600;">
-              <input id="f-ann-enabled" type="checkbox" style="width:auto;" />
-              Show announcement bar on the public page
-            </label>
-            <div><label for="f-ann-text">Announcement Text</label><input id="f-ann-text" type="text" /></div>
-            <div><label for="f-ann-linkLabel">Link Label (optional)</label><input id="f-ann-linkLabel" type="text" /></div>
-            <div><label for="f-ann-linkUrl">Link URL (optional)</label><input id="f-ann-linkUrl" type="url" /></div>
-          </div>
-          <button type="button" class="primary-btn" data-save>Save Announcement</button>
           <p class="form-msg hidden" data-msg></p>
         </div>
       </div>
@@ -104,7 +72,7 @@
       <div id="tab-live" class="tab-pane panel-card tab-body hidden">
         <div class="admin-section">
           <h2>Live Programs</h2>
-          <p class="admin-note">Each program moves automatically: Upcoming → Live → Completed, based on its start and end time. Public page groups them into three sections and refreshes itself.</p>
+          <p class="admin-note">Add as many rows as you need. Public page shows only the title, the status chip and the date. Status changes automatically by the time slot: Upcoming → In Progress → Completed.</p>
           <div id="programs-editor" class="stack-list"></div>
           <div class="row-actions"><button id="add-program" type="button" class="secondary-btn">+ Add program</button></div>
           <button type="button" class="primary-btn" data-save>Save Live Programs</button>
@@ -115,82 +83,32 @@
       <!-- ================= FEEDBACK ================= -->
       <div id="tab-feedback" class="tab-pane panel-card tab-body hidden">
         <div class="admin-section">
-          <h2>Google Feedback Form</h2>
-          <p class="admin-note">The public “Feedback” option shows a button that opens this Google Form. Leave the URL empty to show “will be added shortly”.</p>
+          <h2>Feedback Form Link</h2>
+          <p class="admin-note">The public “Feedback” option shows a button with this label that opens the form URL. Leave URL empty to show “coming soon”.</p>
           <div class="dark-form">
-            <div><label for="f-fb-url">Google Form URL</label><input id="f-fb-url" type="url" placeholder="https://forms.gle/..." /></div>
-            <div><label for="f-fb-note">Note Text</label><textarea id="f-fb-note" rows="2" placeholder="Feedback for the 96th Annual Session is collected through the official NASI Google Form."></textarea></div>
+            <div><label for="f-fb-label">Label</label><input id="f-fb-label" type="text" placeholder="Open Feedback Form" /></div>
+            <div><label for="f-fb-url">Form URL</label><input id="f-fb-url" type="url" placeholder="https://forms.gle/..." /></div>
           </div>
           <button type="button" class="primary-btn" data-save>Save Feedback Form</button>
           <p class="form-msg hidden" data-msg></p>
         </div>
       </div>
 
-      <!-- ================= MEDIA & DOCUMENTS ================= -->
-      <div id="tab-docs" class="tab-pane panel-card tab-body hidden">
+      <!-- ================= Q&A ================= -->
+      <div id="tab-qa" class="tab-pane panel-card tab-body hidden">
         <div class="admin-section">
-          <h2>Banner Images</h2>
-          <p class="admin-note">Paste any public image URL, or upload below (uploads go to permanent cloud storage).</p>
-          <div class="dark-form">
-            <div><label for="f-crestLogo">Crest Logo URL</label><input id="f-crestLogo" type="text" /></div>
-            <div><label for="f-crestBanner">Top Banner URL</label><input id="f-crestBanner" type="text" /></div>
-            <div><label for="f-dialogueBanner">Dialogue Banner URL</label><input id="f-dialogueBanner" type="text" /></div>
-          </div>
-        </div>
-
-        <div class="admin-section">
-          <h2>Upload File</h2>
-          <p class="admin-note" id="storage-note">Images, PDF, Word, Excel, PowerPoint, CSV, TXT. Large files supported.</p>
-          <form id="upload-form" class="dark-form">
-            <div>
-              <label for="u-kind">Apply To</label>
-              <select id="u-kind">
-                <option value="dialogueBanner">Dialogue Banner</option>
-                <option value="crestBanner">Top Banner</option>
-                <option value="crestLogo">Crest Logo</option>
-                <option value="document">Document (adds to resources list)</option>
-              </select>
-            </div>
-            <div><label for="u-title">Document Title (only for documents)</label><input id="u-title" type="text" /></div>
-            <div><label for="u-file">Select File (max 25 MB)</label><input id="u-file" type="file" accept=".jpg,.jpeg,.png,.webp,.gif,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.csv,.txt" required /></div>
-            <button type="submit" class="secondary-btn">Upload &amp; Apply</button>
-            <p id="upload-msg" class="form-msg hidden"></p>
-          </form>
-        </div>
-
-        <div class="admin-section">
-          <h2>Documents &amp; Resources</h2>
-          <div id="docs-editor" class="link-editor"></div>
-          <div class="row-actions"><button type="button" class="secondary-btn" data-add-doc>+ Add document</button></div>
-        </div>
-
-        <button type="button" class="primary-btn" data-save>Save Media &amp; Documents</button>
-        <p class="form-msg hidden" data-msg></p>
-      </div>
-
-      <!-- ================= SUBMISSIONS ================= -->
-      <div id="tab-subs" class="tab-pane panel-card tab-body hidden">
-        <div class="admin-section">
-          <h2>Audience Q&amp;A &amp; Feedback</h2>
+          <h2>Audience Q&amp;A</h2>
           <p class="muted" id="subs-summary">Loading…</p>
           <div class="row-actions">
             <button id="refresh-subs" type="button" class="secondary-btn">Refresh</button>
-            <button id="export-qa" type="button" class="secondary-btn">Export Q&amp;A (CSV)</button>
-            <button id="export-fb" type="button" class="secondary-btn">Export Feedback (CSV)</button>
-            <button id="export-json" type="button" class="secondary-btn">Export All (JSON)</button>
+            <button id="export-qa" type="button" class="secondary-btn">Export CSV</button>
+            <button id="export-json" type="button" class="secondary-btn">Export JSON</button>
             <button id="export-pdf" type="button" class="primary-btn">Print / Save as PDF</button>
             <button id="clear-subs" type="button" class="secondary-btn" style="color:var(--danger);border-color:var(--danger);">Delete All</button>
           </div>
         </div>
-
         <div class="admin-section">
-          <h3>Audience Q&amp;A</h3>
           <div id="qa-list" class="sub-list"></div>
-        </div>
-        <div class="admin-section">
-          <h3>Feedback Submissions</h3>
-          <p class="admin-note">New feedback is collected through the Google Form; only earlier in-site submissions appear here.</p>
-          <div id="fb-list" class="sub-list"></div>
         </div>
       </div>
     </section>
@@ -200,7 +118,6 @@
     let token = sessionStorage.getItem("nib_console_token") || "";
     let site = {};
     let dbConnected = false;
-    let blobEnabled = false;
     let cachedSubs = null;
     let programPills = [];
 
@@ -240,31 +157,22 @@
       }
       o[keys[keys.length - 1]] = val;
     }
-    function ensurePath(path) {
-      const keys = path.split(".");
-      let o = site;
-      for (let i = 0; i < keys.length - 1; i++) {
-        if (typeof o[keys[i]] !== "object" || o[keys[i]] === null) o[keys[i]] = {};
-        o = o[keys[i]];
-      }
-      if (o[keys[keys.length - 1]] == null) o[keys[keys.length - 1]] = "";
-      return o;
-    }
-    function bindText(id, path, type) {
+    function bindText(id, path) {
       const el = document.getElementById(id);
       if (!el) return;
-      if (type === "bool") {
-        el.checked = Boolean(getPath(site, path));
-        el.addEventListener("change", () => setPath(site, path, el.checked));
-      } else {
-        const v = getPath(site, path);
-        el.value = v == null ? "" : v;
-        el.addEventListener("input", () => {
-          const parent = path.split(".").slice(0, -1).join(".");
-          if (parent) ensurePath(parent);
-          setPath(site, path, el.value);
-        });
-      }
+      const v = getPath(site, path);
+      el.value = v == null ? "" : v;
+      el.addEventListener("input", () => {
+        const keys = path.split(".");
+        if (keys.length > 1) {
+          let o = site;
+          for (let i = 0; i < keys.length - 1; i++) {
+            if (typeof o[keys[i]] !== "object" || o[keys[i]] === null) o[keys[i]] = {};
+            o = o[keys[i]];
+          }
+        }
+        setPath(site, path, el.value);
+      });
     }
     async function api(path, opts = {}) {
       const headers = Object.assign({}, opts.headers || {});
@@ -296,7 +204,7 @@
       setTimeout(() => el.classList.add("hidden"), 7000);
     }
 
-    // ---------- program timing helpers ----------
+    // ---------- timing helpers ----------
     function pad2(n) {
       return String(n).padStart(2, "0");
     }
@@ -321,12 +229,9 @@
       if (!isFinite(e) || now < e) return "ongoing";
       return "completed";
     }
-    function statusText(s) {
-      return s === "ongoing" ? "● Live now" : s === "upcoming" ? "Upcoming" : "Completed";
-    }
     function applyPill(pill, p) {
       const s = statusOf(p);
-      pill.textContent = statusText(s);
+      pill.textContent = s === "ongoing" ? "In Progress" : s === "upcoming" ? "Upcoming" : "Completed";
       pill.className = "pill" + (s === "ongoing" ? " live-pill" : "");
     }
 
@@ -363,7 +268,7 @@
         document.querySelectorAll(".tab-pane").forEach((p) => {
           p.classList.toggle("hidden", p.id !== "tab-" + btn.dataset.tab);
         });
-        if (btn.dataset.tab === "subs") loadSubmissions();
+        if (btn.dataset.tab === "qa") loadSubmissions();
       });
     });
 
@@ -372,11 +277,10 @@
       const res = await api("/api/console/event");
       site = res.data || {};
       dbConnected = Boolean(res.dbConnected);
-      blobEnabled = Boolean(res.blobEnabled);
-      updateBadges();
+      updateBadge();
       renderAll();
     }
-    function updateBadges() {
+    function updateBadge() {
       if (dbConnected) {
         dbBadge.className = "db-badge ok";
         dbBadge.textContent = "● Database connected — changes are permanent";
@@ -384,162 +288,15 @@
         dbBadge.className = "db-badge warn";
         dbBadge.textContent = "● No cloud database — changes are TEMPORARY";
       }
-      const note = document.getElementById("storage-note");
-      if (note) {
-        note.textContent = blobEnabled
-          ? "Cloud storage (Vercel Blob) active — images, PDF, Office files up to 25 MB supported."
-          : "Database-only storage: max ~700 KB. Paste an external URL for larger files.";
-      }
     }
 
     function renderAll() {
-      bindText("f-pdf-url", "programPdf.url");
       bindText("f-pdf-label", "programPdf.label");
-
-      bindText("f-ann-enabled", "announcement.enabled", "bool");
-      bindText("f-ann-text", "announcement.text");
-      bindText("f-ann-linkLabel", "announcement.linkLabel");
-      bindText("f-ann-linkUrl", "announcement.linkUrl");
-
+      bindText("f-pdf-url", "programPdf.url");
+      bindText("f-fb-label", "feedbackForm.label");
       bindText("f-fb-url", "feedbackForm.url");
-      bindText("f-fb-note", "feedbackForm.note");
-
-      bindText("f-crestLogo", "crestLogo");
-      bindText("f-crestBanner", "crestBanner");
-      bindText("f-dialogueBanner", "dialogueBanner");
-
-      renderSchedule();
       renderPrograms();
-      renderDocs();
     }
-
-    // ---------- program schedule editor ----------
-    function renderSchedule() {
-      if (!Array.isArray(site.threeDayProgram)) site.threeDayProgram = [];
-      const arr = site.threeDayProgram;
-      const container = document.getElementById("schedule-editor");
-      container.innerHTML = "";
-      if (!arr.length) {
-        container.innerHTML = '<p class="admin-note">No days yet — click “Add day”.</p>';
-        return;
-      }
-      arr.forEach((day, di) => {
-        if (typeof day !== "object" || day === null) arr[di] = day = {};
-        if (!Array.isArray(day.items)) day.items = [];
-        const card = document.createElement("div");
-        card.className = "editor-card";
-
-        const head = document.createElement("div");
-        head.className = "editor-card-head";
-        const title = document.createElement("span");
-        title.className = "editor-card-title";
-        title.textContent = "Day " + (di + 1);
-        const actions = document.createElement("div");
-        actions.className = "editor-actions";
-        const up = document.createElement("button");
-        up.type = "button"; up.className = "mini-btn"; up.textContent = "↑";
-        up.addEventListener("click", () => {
-          if (di > 0) { arr.splice(di - 1, 0, arr.splice(di, 1)[0]); renderSchedule(); }
-        });
-        const down = document.createElement("button");
-        down.type = "button"; down.className = "mini-btn"; down.textContent = "↓";
-        down.addEventListener("click", () => {
-          if (di < arr.length - 1) { arr.splice(di + 1, 0, arr.splice(di, 1)[0]); renderSchedule(); }
-        });
-        const rem = document.createElement("button");
-        rem.type = "button"; rem.className = "mini-btn danger"; rem.textContent = "✕";
-        rem.addEventListener("click", () => { arr.splice(di, 1); renderSchedule(); });
-        actions.append(up, down, rem);
-        head.append(title, actions);
-
-        const grid = document.createElement("div");
-        grid.className = "editor-fields";
-        const dayField = document.createElement("div");
-        dayField.className = "editor-field full";
-        const dayLabel = document.createElement("label");
-        dayLabel.textContent = "Day title";
-        const dayInput = document.createElement("input");
-        dayInput.value = day.day || "";
-        dayInput.placeholder = "Day 1 · December 3, 2026";
-        dayInput.addEventListener("input", () => (day.day = dayInput.value));
-        dayField.append(dayLabel, dayInput);
-
-        const venueField = document.createElement("div");
-        venueField.className = "editor-field full";
-        const venueLabel = document.createElement("label");
-        venueLabel.textContent = "Venue";
-        const venueInput = document.createElement("input");
-        venueInput.value = day.venue || "";
-        venueInput.placeholder = "Swatantrata Bhavan, BHU";
-        venueInput.addEventListener("input", () => (day.venue = venueInput.value));
-        venueField.append(venueLabel, venueInput);
-        grid.append(dayField, venueField);
-
-        const itemsHead = document.createElement("label");
-        itemsHead.textContent = "Session items";
-
-        const itemsWrap = document.createElement("div");
-        itemsWrap.className = "nested-list";
-        day.items.forEach((item, ii) => {
-          if (typeof item !== "object" || item === null) day.items[ii] = item = {};
-          const scard = document.createElement("div");
-          scard.className = "nested-card";
-          const shead = document.createElement("div");
-          shead.className = "editor-card-head";
-          const st = document.createElement("strong");
-          st.textContent = "Item " + (ii + 1);
-          const srem = document.createElement("button");
-          srem.type = "button"; srem.className = "mini-btn danger"; srem.textContent = "✕";
-          srem.addEventListener("click", () => { day.items.splice(ii, 1); renderSchedule(); });
-          shead.append(st, srem);
-
-          const sgrid = document.createElement("div");
-          sgrid.className = "editor-fields";
-          const mk = (labelText, key, ph, full, textarea) => {
-            const wrap = document.createElement("div");
-            wrap.className = "editor-field" + (full ? " full" : "");
-            const l = document.createElement("label");
-            l.textContent = labelText;
-            wrap.appendChild(l);
-            let inp;
-            if (textarea) {
-              inp = document.createElement("textarea");
-              inp.rows = 2;
-            } else {
-              inp = document.createElement("input");
-            }
-            inp.value = item[key] || "";
-            inp.placeholder = ph || "";
-            inp.addEventListener("input", () => (item[key] = inp.value));
-            wrap.appendChild(inp);
-            return wrap;
-          };
-          sgrid.append(
-            mk("Time", "time", "10:00 AM – 01:00 PM"),
-            mk("Title", "title", "Session title"),
-            mk("Detail", "detail", "Details…", true, true)
-          );
-          scard.append(shead, sgrid);
-          itemsWrap.appendChild(scard);
-        });
-
-        const addItem = document.createElement("button");
-        addItem.type = "button"; addItem.className = "secondary-btn";
-        addItem.textContent = "+ Add item";
-        addItem.addEventListener("click", () => {
-          day.items.push({ time: "", title: "", detail: "" });
-          renderSchedule();
-        });
-
-        card.append(head, grid, itemsHead, itemsWrap, addItem);
-        container.appendChild(card);
-      });
-    }
-    document.getElementById("add-day").addEventListener("click", () => {
-      if (!Array.isArray(site.threeDayProgram)) site.threeDayProgram = [];
-      site.threeDayProgram.push({ day: "", venue: "", items: [] });
-      renderSchedule();
-    });
 
     // ---------- live programs editor ----------
     function renderPrograms() {
@@ -591,105 +348,80 @@
 
         const grid = document.createElement("div");
         grid.className = "editor-fields";
-        const mk = (labelText, key, type, ph, full) => {
+
+        const titleField = document.createElement("div");
+        titleField.className = "editor-field full";
+        const titleLabel = document.createElement("label");
+        titleLabel.textContent = "Title";
+        const titleInput = document.createElement("input");
+        titleInput.value = p.title || "";
+        titleInput.placeholder = "NIB Dialogue — Nurturing Institution Builders";
+        titleInput.addEventListener("input", () => {
+          p.title = titleInput.value;
+          title.textContent = "#" + (idx + 1) + (p.title ? " · " + p.title.slice(0, 40) : "");
+        });
+        titleField.append(titleLabel, titleInput);
+
+        const urlField = document.createElement("div");
+        urlField.className = "editor-field full";
+        const urlLabel = document.createElement("label");
+        urlLabel.textContent = "YouTube URL";
+        const urlInput = document.createElement("input");
+        urlInput.type = "url";
+        urlInput.value = p.url || "";
+        urlInput.placeholder = "https://youtube.com/live/...";
+        urlInput.addEventListener("input", () => (p.url = urlInput.value));
+        urlField.append(urlLabel, urlInput);
+
+        const mkTime = (labelText, key) => {
           const wrap = document.createElement("div");
-          wrap.className = "editor-field" + (full ? " full" : "");
+          wrap.className = "editor-field";
           const l = document.createElement("label");
           l.textContent = labelText;
-          wrap.appendChild(l);
           const inp = document.createElement("input");
-          if (type === "datetime-local") {
-            inp.type = "datetime-local";
-            inp.value = isoToInput(p[key]);
-            inp.addEventListener("input", () => {
-              p[key] = inputToIso(inp.value);
-              applyPill(pill, p);
-            });
-          } else {
-            inp.type = "url";
-            inp.value = p[key] || "";
-            inp.placeholder = ph || "";
-            inp.addEventListener("input", () => (p[key] = inp.value));
-          }
-          wrap.appendChild(inp);
+          inp.type = "datetime-local";
+          inp.value = isoToInput(p[key]);
+          inp.addEventListener("input", () => {
+            p[key] = inputToIso(inp.value);
+            applyPill(pill, p);
+          });
+          wrap.append(l, inp);
           return wrap;
         };
-        grid.append(
-          mk("Title", "title", "text", "NIB Dialogue", true),
-          mk("Speaker / Host", "speaker", "text", "Prof. …", true),
-          mk("Starts (local time)", "start", "datetime-local"),
-          mk("Ends (local time)", "end", "datetime-local"),
-          mk("Embed URL", "embed", "url", "https://www.youtube.com/embed/…"),
-          mk("Watch URL", "url", "url", "https://youtube.com/live/…")
-        );
 
-        const titleInput = grid.querySelector("input");
-        titleInput.addEventListener("input", () => {
-          title.textContent = "#" + (idx + 1) + (titleInput.value ? " · " + titleInput.value.slice(0, 40) : "");
-        });
-
+        grid.append(titleField, urlField, mkTime("Starts", "start"), mkTime("Ends", "end"));
         card.append(head, grid);
         container.appendChild(card);
       });
     }
     document.getElementById("add-program").addEventListener("click", () => {
       if (!Array.isArray(site.livePrograms)) site.livePrograms = [];
-      site.livePrograms.push({ title: "", speaker: "", start: "", end: "", embed: "", url: "" });
+      site.livePrograms.push({ title: "", url: "", start: "", end: "" });
       renderPrograms();
     });
     setInterval(() => programPills.forEach((fn) => fn()), 30000);
 
-    // ---------- docs editor ----------
-    function renderDocs() {
-      const container = document.getElementById("docs-editor");
-      if (!Array.isArray(site.documents)) site.documents = [];
-      const arr = site.documents;
-      container.innerHTML = "";
-      arr.forEach((item, idx) => {
-        const row = document.createElement("div");
-        row.className = "link-row";
-        const t = document.createElement("input");
-        t.value = item.title || ""; t.placeholder = "Document title";
-        t.addEventListener("input", () => (item.title = t.value));
-        const u = document.createElement("input");
-        u.value = item.url || ""; u.placeholder = "https://... or uploaded URL";
-        u.addEventListener("input", () => (item.url = u.value));
-        const rm = document.createElement("button");
-        rm.type = "button"; rm.className = "remove-btn"; rm.textContent = "Remove";
-        rm.addEventListener("click", () => { arr.splice(idx, 1); renderDocs(); });
-        row.append(t, u, rm);
-        container.appendChild(row);
-      });
-    }
-    document.querySelector("[data-add-doc]").addEventListener("click", () => {
-      if (!Array.isArray(site.documents)) site.documents = [];
-      site.documents.push({ title: "", url: "" });
-      renderDocs();
-    });
-
     // ---------- save ----------
     function cleanSite(obj) {
       const clone = JSON.parse(JSON.stringify(obj));
-      const cleanArr = (arr) =>
-        (Array.isArray(arr) ? arr : []).filter((x) => x && (x.url || x.title || x.label));
-      clone.documents = cleanArr(clone.documents);
+      const pdf = clone.programPdf || {};
+      clone.programPdf = {
+        label: pdf.label || "Open Program PDF",
+        url: pdf.url || ""
+      };
+      const fb = clone.feedbackForm || {};
+      clone.feedbackForm = {
+        label: fb.label || "Open Feedback Form",
+        url: fb.url || ""
+      };
       clone.livePrograms = (Array.isArray(clone.livePrograms) ? clone.livePrograms : [])
         .map((p) => ({
           title: p.title || "",
-          speaker: p.speaker || "",
+          url: p.url || "",
           start: p.start || "",
-          end: p.end || "",
-          embed: p.embed || "",
-          url: p.url || ""
+          end: p.end || ""
         }))
         .filter((p) => p.title || p.start || p.end);
-      clone.threeDayProgram = (Array.isArray(clone.threeDayProgram) ? clone.threeDayProgram : [])
-        .filter((d) => d && (d.day || (d.items && d.items.length)))
-        .map((d) => ({
-          day: d.day || "",
-          venue: d.venue || "",
-          items: (Array.isArray(d.items) ? d.items : []).filter((it) => it && (it.title || it.time || it.detail))
-        }));
       return clone;
     }
     async function saveSite(msgEl) {
@@ -699,10 +431,8 @@
         site = res.data || payload;
         renderPrograms();
         showMsg(msgEl, "Saved! Public page shows these changes on next visit/refresh.", false);
-        return true;
       } catch (err) {
         showMsg(msgEl, err.message, true);
-        return false;
       }
     }
     document.querySelectorAll("[data-save]").forEach((btn) => {
@@ -712,72 +442,13 @@
       });
     });
 
-    // ---------- PDF upload ----------
-    document.getElementById("u-pdf-btn").addEventListener("click", async () => {
-      const msg = document.getElementById("pdf-msg");
-      const fileInput = document.getElementById("u-pdf-file");
-      if (!fileInput.files[0]) return showMsg(msg, "Choose a PDF file first.", true);
-      const fd = new FormData();
-      fd.append("file", fileInput.files[0]);
-      try {
-        const data = await api("/api/console/upload", { method: "POST", body: fd });
-        if (!site.programPdf) site.programPdf = {};
-        site.programPdf.url = data.url;
-        const urlField = document.getElementById("f-pdf-url");
-        if (urlField) urlField.value = data.url;
-        const labelField = document.getElementById("f-pdf-label");
-        if (labelField && !labelField.value) labelField.value = "Open Program PDF";
-        await saveSite(msg);
-        showMsg(msg, "PDF uploaded & saved — the Program Overview button now opens it.", false);
-        fileInput.value = "";
-      } catch (err) {
-        showMsg(msg, err.message, true);
-      }
-    });
-
-    // ---------- upload ----------
-    document.getElementById("upload-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const msg = document.getElementById("upload-msg");
-      msg.classList.add("hidden"); msg.classList.remove("error");
-      const kind = document.getElementById("u-kind").value;
-      const fileInput = document.getElementById("u-file");
-      if (!fileInput.files[0]) return;
-      const fd = new FormData();
-      fd.append("file", fileInput.files[0]);
-      try {
-        const data = await api("/api/console/upload", { method: "POST", body: fd });
-        if (kind === "document") {
-          if (!Array.isArray(site.documents)) site.documents = [];
-          site.documents.unshift({
-            title: document.getElementById("u-title").value.trim() || fileInput.files[0].name,
-            url: data.url
-          });
-          renderDocs();
-        } else {
-          setPath(site, kind, data.url);
-          const field = document.getElementById("f-" + kind);
-          if (field) field.value = data.url;
-        }
-        await saveSite(msg);
-        msg.innerHTML = 'Uploaded &amp; applied. <a href="' + esc(data.url) + '" target="_blank" rel="noopener">Open file ↗</a>';
-        document.getElementById("upload-form").reset();
-      } catch (err) {
-        msg.textContent = err.message;
-        msg.classList.add("error");
-      }
-      msg.classList.remove("hidden");
-    });
-
-    // ---------- submissions ----------
+    // ---------- Q&A submissions ----------
     async function loadSubmissions() {
       try {
         const subs = await api("/api/console/submissions");
         cachedSubs = subs;
         const qa = subs.qa || [];
-        const fb = subs.feedback || [];
-        document.getElementById("subs-summary").textContent =
-          qa.length + " Q&A questions · " + fb.length + " feedback submissions";
+        document.getElementById("subs-summary").textContent = qa.length + " questions";
 
         const qaList = document.getElementById("qa-list");
         qaList.innerHTML = qa.length
@@ -793,35 +464,16 @@
             </div>`).join("")
           : '<p class="admin-note">No questions yet.</p>';
 
-        const fbList = document.getElementById("fb-list");
-        fbList.innerHTML = fb.length
-          ? fb.map((f) => `
-            <div class="sub-card">
-              <div class="sub-card-head">
-                <strong>${esc(f.name)}</strong>
-                <span class="pill">${esc(f.track || "Feedback")}</span>
-                <span class="pill">${esc(f.rating || "")}</span>
-                <button type="button" class="mini-btn danger" data-delfb="${esc(f.id)}">✕</button>
-              </div>
-              <div class="muted">${esc(f.affiliation || "")}${f.email ? " · " + esc(f.email) : ""} · ${esc(f.submittedAt || "")}</div>
-              <ol class="resp-list">
-                ${(f.responses || []).map((r) => '<li><b>' + esc(r.question) + '</b><div>' + esc(r.answer || "") + "</div></li>").join("")}
-              </ol>
-            </div>`).join("")
-          : '<p class="admin-note">No in-site feedback submissions.</p>';
-
         qaList.querySelectorAll("[data-delqa]").forEach((b) =>
-          b.addEventListener("click", () => deleteSub("qa", b.dataset.delqa)));
-        fbList.querySelectorAll("[data-delfb]").forEach((b) =>
-          b.addEventListener("click", () => deleteSub("feedback", b.dataset.delfb)));
+          b.addEventListener("click", () => deleteSub(b.dataset.delqa)));
       } catch (err) {
         document.getElementById("subs-summary").textContent = err.message;
       }
     }
-    async function deleteSub(type, id) {
-      if (!confirm("Delete this submission?")) return;
+    async function deleteSub(id) {
+      if (!confirm("Delete this question?")) return;
       try {
-        await api("/api/console/submissions/" + type + "/" + encodeURIComponent(id), { method: "DELETE" });
+        await api("/api/console/submissions/qa/" + encodeURIComponent(id), { method: "DELETE" });
         loadSubmissions();
       } catch (err) { alert(err.message); }
     }
@@ -847,38 +499,17 @@
       (cachedSubs?.qa || []).forEach((q) => rows.push([q.name, q.target, q.question, q.createdAt]));
       download("nasi-qa.csv", "\ufeff" + rows.map((r) => r.map(csvCell).join(",")).join("\r\n"), "text/csv");
     });
-    document.getElementById("export-fb").addEventListener("click", () => {
-      const subs = cachedSubs?.feedback || [];
-      const questions = [];
-      const seen = new Set();
-      subs.forEach((f) => (f.responses || []).forEach((r) => {
-        if (!seen.has(r.question)) { seen.add(r.question); questions.push(r.question); }
-      }));
-      const header = ["Name", "Affiliation", "Email", "Track", "Rating", "Submitted At", ...questions];
-      const rows = [header];
-      subs.forEach((f) => {
-        const map = {};
-        (f.responses || []).forEach((r) => (map[r.question] = r.answer));
-        rows.push([f.name, f.affiliation, f.email, f.track, f.rating, f.submittedAt, ...questions.map((q) => map[q] || "")]);
-      });
-      download("nasi-feedback.csv", "\ufeff" + rows.map((r) => r.map(csvCell).join(",")).join("\r\n"), "text/csv");
-    });
     document.getElementById("export-json").addEventListener("click", () => {
-      download("nasi-submissions.json", JSON.stringify(cachedSubs || {}, null, 2), "application/json");
+      download("nasi-qa.json", JSON.stringify({ qa: cachedSubs?.qa || [] }, null, 2), "application/json");
     });
     document.getElementById("export-pdf").addEventListener("click", () => {
-      const subs = cachedSubs || { qa: [], feedback: [] };
-      const qa = subs.qa || [];
-      const fb = subs.feedback || [];
-      const style = "body{font-family:Inter,Arial,sans-serif;color:#111;padding:28px;line-height:1.5}h1{font-size:20px}h2{font-size:16px;margin-top:24px;border-bottom:1px solid #ddd;padding-bottom:6px}.item{border:1px solid #e5e5e5;border-radius:8px;padding:12px;margin:10px 0;page-break-inside:avoid}h3{font-size:14px;margin:0 0 6px}small{color:#666}ol{margin:8px 0 0 18px}li{margin-bottom:8px}";
+      const qa = cachedSubs?.qa || [];
+      const style = "body{font-family:Inter,Arial,sans-serif;color:#111;padding:28px;line-height:1.5}h1{font-size:20px}.item{border:1px solid #e5e5e5;border-radius:8px;padding:12px;margin:10px 0;page-break-inside:avoid}h3{font-size:14px;margin:0 0 6px}small{color:#666}";
       const html =
-        "<!doctype html><html><head><meta charset='utf-8'><title>NASI Submissions</title><style>" + style + "</style></head><body>" +
-        "<h1>NASI NIB 2026 — Audience Q&A &amp; Feedback</h1>" +
+        "<!doctype html><html><head><meta charset='utf-8'><title>NASI Q&A</title><style>" + style + "</style></head><body>" +
+        "<h1>NASI NIB 2026 — Audience Q&amp;A (" + qa.length + ")</h1>" +
         "<p><small>Generated " + esc(new Date().toLocaleString()) + "</small></p>" +
-        "<h2>Audience Q&amp;A (" + qa.length + ")</h2>" +
         (qa.length ? qa.map((q) => "<div class='item'><h3>" + esc(q.name) + " <small>→ " + esc(q.target || "General") + "</small></h3><p>" + esc(q.question) + "</p><small>" + esc(q.createdAt || "") + "</small></div>").join("") : "<p>None.</p>") +
-        "<h2>Feedback &amp; Testimonials (" + fb.length + ")</h2>" +
-        (fb.length ? fb.map((f) => "<div class='item'><h3>" + esc(f.name) + " — " + esc(f.affiliation || "") + "</h3><p><em>" + esc(f.track || "") + " · " + esc(f.rating || "") + " · " + esc(f.email || "") + "</em></p><ol>" + (f.responses || []).map((r) => "<li><b>" + esc(r.question) + "</b><p>" + esc(r.answer || "") + "</p></li>").join("") + "</ol></div>").join("") : "<p>None.</p>") +
         "</body></html>";
       const w = window.open("", "_blank");
       if (!w) return alert("Allow pop-ups to export PDF.");

@@ -104,6 +104,16 @@ const apiLimiter = rateLimit({
   legacyHeaders: false
 });
 
+const publicPostLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 30,
+  standardHeaders: true,
+  legacyHeaders: false,
+  handler: (_req, res) => {
+    res.status(429).json({ error: "Too many submissions. Please try again later." });
+  }
+});
+
 app.use(express.json({ limit: "4mb" }));
 app.use("/api", apiLimiter);
 
@@ -195,7 +205,7 @@ app.get("/api/public/event", async (_req, res, next) => {
   }
 });
 
-app.post("/api/public/qa", async (req, res, next) => {
+app.post("/api/public/qa", publicPostLimiter, async (req, res, next) => {
   try {
     const name = String(req.body.name || "").trim().slice(0, 120);
     const target = String(req.body.target || "General / Any Panelist")
@@ -222,7 +232,7 @@ app.post("/api/public/qa", async (req, res, next) => {
   }
 });
 
-app.post("/api/public/feedback", async (req, res, next) => {
+app.post("/api/public/feedback", publicPostLimiter, async (req, res, next) => {
   try {
     const { track, name, affiliation, email, rating, responses } = req.body || {};
     if (!String(name || "").trim() || !String(affiliation || "").trim()) {
@@ -253,8 +263,15 @@ app.post("/api/public/feedback", async (req, res, next) => {
 // ---- Console Auth & Management API ------------------------------------
 app.post("/api/console/login", authLimiter, (req, res) => {
   const { pin } = req.body || {};
-  if (!timingSafePinMatch(pin, CONSOLE_PIN)) {
-    return res.status(401).json({ error: "Invalid PIN." });
+  const ok =
+    typeof pin === "string" &&
+    pin.length > 0 &&
+    pin.length <= 32 &&
+    timingSafePinMatch(pin, CONSOLE_PIN);
+  if (!ok) {
+    // small delay slows scripted brute-force attempts
+    setTimeout(() => res.status(401).json({ error: "Invalid PIN." }), 350);
+    return;
   }
   const token = signToken(Date.now() + SESSION_TTL_MS);
   res.json({ token, expiresInHours: 12 });

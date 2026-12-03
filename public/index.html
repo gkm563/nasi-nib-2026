@@ -179,19 +179,11 @@
 
       <div class="panel-card">
         <h2>Live Conference — NASI 96th Annual Session</h2>
-        <p class="muted mb-16">Programs move automatically from <strong>Upcoming</strong> to <strong>Live</strong> to <strong>Completed</strong> based on their scheduled time. Submit questions for Audience Q&amp;A below.</p>
+        <p class="muted mb-16">Session status updates automatically from the schedule: <strong>Upcoming</strong>, <strong>In Progress</strong>, or <strong>Completed</strong>.</p>
 
-        <div id="stream-box" class="stream-box">
-          <div class="stream-empty">
-            <div class="play-badge">▶</div>
-            <h3>No Session Live Right Now</h3>
-            <p class="muted">The stream appears here automatically when a program goes live.</p>
-          </div>
-        </div>
-
-        <div class="live-groups mt-16">
+        <div class="live-groups">
           <div class="sub-box live-group live-group-ongoing">
-            <h3><span class="live-dot"></span> Live Now</h3>
+            <h3><span class="live-dot"></span> In Progress</h3>
             <div id="live-ongoing-list" class="stack-list"></div>
           </div>
           <div class="sub-box live-group">
@@ -204,37 +196,30 @@
           </div>
         </div>
 
-        <div class="two-col mt-16">
-          <div class="sub-box">
-            <h3>Session Progress</h3>
-            <ul id="live-tracker" class="tracker-list"></ul>
-          </div>
+        <div class="sub-box mt-16">
+          <h3>Audience Q&amp;A</h3>
+          <form id="qa-form" class="dark-form">
+            <label for="qa-name">Your Name &amp; Institution *</label>
+            <input id="qa-name" type="text" placeholder="e.g., Dr. A. Sharma, BHU" required />
 
-          <div class="sub-box">
-            <h3>Audience Q&amp;A</h3>
-            <form id="qa-form" class="dark-form">
-              <label for="qa-name">Your Name &amp; Institution *</label>
-              <input id="qa-name" type="text" placeholder="e.g., Dr. A. Sharma, BHU" required />
+            <label for="qa-target">Directed To</label>
+            <select id="qa-target">
+              <option value="General / Any Panelist">General / Any Panelist</option>
+              <option value="Prof. Devang Khakhar (Chair)">Prof. Devang Khakhar (Chair)</option>
+              <option value="Dr. Deeksha Gupta (Co-Chair)">Dr. Deeksha Gupta (Co-Chair)</option>
+              <option value="Prof. P. Balaram">Prof. P. Balaram</option>
+              <option value="Prof. Manindra Agrawal">Prof. Manindra Agrawal</option>
+              <option value="Prof. Ajit Chaturvedi">Prof. Ajit Chaturvedi</option>
+              <option value="Prof. Sanghamitra Bandyopadhyay">Prof. Sanghamitra Bandyopadhyay</option>
+              <option value="Prof. Sourav Pal">Prof. Sourav Pal</option>
+            </select>
 
-              <label for="qa-target">Directed To</label>
-              <select id="qa-target">
-                <option value="General / Any Panelist">General / Any Panelist</option>
-                <option value="Prof. Devang Khakhar (Chair)">Prof. Devang Khakhar (Chair)</option>
-                <option value="Dr. Deeksha Gupta (Co-Chair)">Dr. Deeksha Gupta (Co-Chair)</option>
-                <option value="Prof. P. Balaram">Prof. P. Balaram</option>
-                <option value="Prof. Manindra Agrawal">Prof. Manindra Agrawal</option>
-                <option value="Prof. Ajit Chaturvedi">Prof. Ajit Chaturvedi</option>
-                <option value="Prof. Sanghamitra Bandyopadhyay">Prof. Sanghamitra Bandyopadhyay</option>
-                <option value="Prof. Sourav Pal">Prof. Sourav Pal</option>
-              </select>
+            <label for="qa-question">Your Question *</label>
+            <textarea id="qa-question" rows="3" placeholder="Write your question for the panel..." required></textarea>
 
-              <label for="qa-question">Your Question *</label>
-              <textarea id="qa-question" rows="3" placeholder="Write your question for the panel..." required></textarea>
-
-              <button type="submit" class="primary-btn">Submit Question</button>
-              <p id="qa-status" class="form-msg hidden"></p>
-            </form>
-          </div>
+            <button type="submit" class="primary-btn">Submit Question</button>
+            <p id="qa-status" class="form-msg hidden"></p>
+          </form>
         </div>
       </div>
     </section>
@@ -251,10 +236,9 @@
         <p class="muted mb-16">Feedback and testimonials for the 96th Annual Session are collected through the official NASI Google Form.</p>
 
         <div class="sub-box">
-          <h3>Official Feedback Form</h3>
-          <p id="feedback-note" class="muted" style="margin:0 0 14px;">Feedback for the 96th Annual Session is collected through the official NASI Google Form.</p>
+          <h3>Feedback Form</h3>
           <a id="feedback-form-link" class="primary-btn hidden" href="#" target="_blank" rel="noopener noreferrer">Open Feedback Form</a>
-          <p id="feedback-unavailable" class="admin-note hidden">The feedback form link will be added shortly.</p>
+          <p id="feedback-unavailable" class="admin-note hidden">The feedback form will be added shortly.</p>
         </div>
       </div>
     </section>

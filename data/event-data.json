@@ -3,43 +3,38 @@
   "title": "NASI Annual Session 2026",
   "subtitle": "96th Annual Session & Symposium · NASI Reliance Innovation Fellowship 2026 · 3–5 December 2026 · BHU & IIT (BHU), Varanasi",
   "statusPill": "96th Annual Session · 3–5 Dec 2026",
-  "programPdf": { "url": "", "label": "Open Program PDF" },
-  "feedbackForm": {
+  "programPdf": {
     "url": "",
-    "note": "Feedback for the 96th Annual Session is collected through the official NASI Google Form."
+    "label": "Open Program PDF"
+  },
+  "feedbackForm": {
+    "label": "Open Feedback Form",
+    "url": ""
   },
   "livePrograms": [
     {
       "title": "NIB Dialogue — Nurturing Institution Builders",
-      "speaker": "Prof. Devang Khakhar & Dr. Deeksha Gupta",
+      "url": "https://www.youtube.com/live/tZBtkqmL6_0",
       "start": "2026-12-03T17:30:00+05:30",
-      "end": "2026-12-03T19:30:00+05:30",
-      "embed": "https://www.youtube-nocookie.com/embed/tZBtkqmL6_0",
-      "url": "https://www.youtube.com/live/tZBtkqmL6_0"
+      "end": "2026-12-03T19:30:00+05:30"
     },
     {
       "title": "Scientific Session — Day 2",
-      "speaker": "Invited Speakers & NASI Fellows",
+      "url": "https://www.youtube.com/live/sZ6S3q-EuWc",
       "start": "2026-12-04T09:30:00+05:30",
-      "end": "2026-12-04T17:30:00+05:30",
-      "embed": "https://www.youtube-nocookie.com/embed/sZ6S3q-EuWc",
-      "url": "https://www.youtube.com/live/sZ6S3q-EuWc"
+      "end": "2026-12-04T17:30:00+05:30"
     },
     {
       "title": "Scientific Session — Day 3",
-      "speaker": "Young Scientist Talks & Innovation Fellows",
+      "url": "https://www.youtube.com/live/gXbhIBevDJw",
       "start": "2026-12-05T09:30:00+05:30",
-      "end": "2026-12-05T15:30:00+05:30",
-      "embed": "https://www.youtube-nocookie.com/embed/gXbhIBevDJw",
-      "url": "https://www.youtube.com/live/gXbhIBevDJw"
+      "end": "2026-12-05T15:30:00+05:30"
     },
     {
       "title": "Felicitation & Annual General Meeting",
-      "speaker": "NASI Leadership",
+      "url": "https://www.youtube.com/live/MbPMzTJn4U8",
       "start": "2026-12-05T16:00:00+05:30",
-      "end": "2026-12-05T18:00:00+05:30",
-      "embed": "https://www.youtube-nocookie.com/embed/MbPMzTJn4U8",
-      "url": "https://www.youtube.com/live/MbPMzTJn4U8"
+      "end": "2026-12-05T18:00:00+05:30"
     }
   ],
   "crestLogo": "/assets/nasi-crest.png",
@@ -50,9 +45,21 @@
   "dateVenue": "3 December 2026 · 5:30 – 7:30 PM IST · Hotel Ramada by Wyndham Varanasi Katesar, Ramnagar Road",
   "premise": "Nurturing Institution Builders is built on one premise: world-class institutions don’t emerge from policy or funding alone. They’re made by people who choose to build them. Today’s panel asks what those builders need, in culture, people and systems, to succeed in an AI-shaped, sovereignty-minded India.",
   "leadership": [
-    { "role": "Patron", "name": "Prof. Vinod Kumar Singh", "detail": "President – NASI" },
-    { "role": "Convenor & Chair", "name": "Professor Devang Khakhar", "detail": "IIT Bombay · Vice President, NASI" },
-    { "role": "Co-Convenor & Co-Chair", "name": "Dr. Deeksha Gupta", "detail": "Director, Global Strategy for Society Programs (GSSP), American Chemical Society (ACSII)" }
+    {
+      "role": "Patron",
+      "name": "Prof. Vinod Kumar Singh",
+      "detail": "President – NASI"
+    },
+    {
+      "role": "Convenor & Chair",
+      "name": "Professor Devang Khakhar",
+      "detail": "IIT Bombay · Vice President, NASI"
+    },
+    {
+      "role": "Co-Convenor & Co-Chair",
+      "name": "Dr. Deeksha Gupta",
+      "detail": "Director, Global Strategy for Society Programs (GSSP), American Chemical Society (ACSII)"
+    }
   ],
   "panelists": [
     "Professor P. Balaram",
@@ -62,14 +69,54 @@
     "Professor Sourav Pal"
   ],
   "schedule": [
-    { "sno": 1, "flow": "Introduction of Chairperson and Panelists + Context Setting", "time": "8 min", "lead": "Dr. Deeksha Gupta (Co-Chair)" },
-    { "sno": 2, "flow": "Opening Remarks by Chairperson", "time": "8 min", "lead": "Prof. Devang Khakhar (Chair)" },
-    { "sno": 3, "flow": "Round 1 (4 mins each)", "time": "20 min", "lead": "Panelists (5)" },
-    { "sno": 4, "flow": "Round 2 (4 mins each)", "time": "20 min", "lead": "Panelists (5)" },
-    { "sno": 5, "flow": "Round 3 (4 mins each)", "time": "20 min", "lead": "Panelists (5)" },
-    { "sno": 6, "flow": "Closing reflection (~2 mins each)", "time": "10 min", "lead": "Panelists (5)" },
-    { "sno": 7, "flow": "Audience Q&A", "time": "25 min", "lead": "Prof. Devang Khakhar / Dr. Deeksha Gupta" },
-    { "sno": 8, "flow": "Closing Remarks & Group Photo (5 min + 1 min)", "time": "6 min", "lead": "Prof. Devang Khakhar / Dr. Deeksha Gupta" }
+    {
+      "sno": 1,
+      "flow": "Introduction of Chairperson and Panelists + Context Setting",
+      "time": "8 min",
+      "lead": "Dr. Deeksha Gupta (Co-Chair)"
+    },
+    {
+      "sno": 2,
+      "flow": "Opening Remarks by Chairperson",
+      "time": "8 min",
+      "lead": "Prof. Devang Khakhar (Chair)"
+    },
+    {
+      "sno": 3,
+      "flow": "Round 1 (4 mins each)",
+      "time": "20 min",
+      "lead": "Panelists (5)"
+    },
+    {
+      "sno": 4,
+      "flow": "Round 2 (4 mins each)",
+      "time": "20 min",
+      "lead": "Panelists (5)"
+    },
+    {
+      "sno": 5,
+      "flow": "Round 3 (4 mins each)",
+      "time": "20 min",
+      "lead": "Panelists (5)"
+    },
+    {
+      "sno": 6,
+      "flow": "Closing reflection (~2 mins each)",
+      "time": "10 min",
+      "lead": "Panelists (5)"
+    },
+    {
+      "sno": 7,
+      "flow": "Audience Q&A",
+      "time": "25 min",
+      "lead": "Prof. Devang Khakhar / Dr. Deeksha Gupta"
+    },
+    {
+      "sno": 8,
+      "flow": "Closing Remarks & Group Photo (5 min + 1 min)",
+      "time": "6 min",
+      "lead": "Prof. Devang Khakhar / Dr. Deeksha Gupta"
+    }
   ],
   "rounds": [
     {
@@ -98,70 +145,259 @@
       "day": "Day 1 · December 3, 2026 (Thursday)",
       "venue": "Swatantrata Bhavan (BHU) & Hotel Ramada by Wyndham Varanasi Katesar",
       "items": [
-        { "time": "10:00 AM – 01:00 PM", "title": "Science Outreach Activities: Children's Science Meet & Science Exhibitions", "detail": "Coordinator: Neelam Srivastava (MMV, BHU) · Speaker: Prof. Shubha Tole (TIFR, Mumbai)" },
-        { "time": "03:30 PM – 05:00 PM", "title": "Council Meeting (Council Members only)", "detail": "Venue: LD Guest House, BHU" },
-        { "time": "05:30 PM – 07:30 PM", "title": "Inaugural National Dialogue: Nurturing Institution Builders (NIB)", "detail": "Venue: Hotel Ramada by Wyndham Varanasi Katesar, Ramnagar Road" }
+        {
+          "time": "10:00 AM – 01:00 PM",
+          "title": "Science Outreach Activities: Children's Science Meet & Science Exhibitions",
+          "detail": "Coordinator: Neelam Srivastava (MMV, BHU) · Speaker: Prof. Shubha Tole (TIFR, Mumbai)"
+        },
+        {
+          "time": "03:30 PM – 05:00 PM",
+          "title": "Council Meeting (Council Members only)",
+          "detail": "Venue: LD Guest House, BHU"
+        },
+        {
+          "time": "05:30 PM – 07:30 PM",
+          "title": "Inaugural National Dialogue: Nurturing Institution Builders (NIB)",
+          "detail": "Venue: Hotel Ramada by Wyndham Varanasi Katesar, Ramnagar Road"
+        }
       ]
     },
     {
       "day": "Day 2 · December 4, 2026 (Friday)",
       "venue": "Swatantrata Bhavan (Main Auditorium), BHU, Varanasi",
       "items": [
-        { "time": "08:15 AM – 09:15 AM", "title": "Breakfast & Registration", "detail": "" },
-        { "time": "09:30 AM – 10:15 AM", "title": "Inaugural Session", "detail": "Floral tribute to Mahamana Pt. Madan Mohan Malaviya Ji · Welcome: Prabodh Kumar Trivedi (GS, NASI) & R.K. Mall (BHU) · Remarks: Amit Patra (Director, IIT BHU) & Ajit Kumar Chaturvedi (VC, BHU) · Presidential Address: Vinod Kumar Singh (President, NASI) — Future of Indian Science: Policy, Innovation and Leadership · Vote of Thanks: Daya Shankar Pandey" },
-        { "time": "10:15 AM – 10:45 AM", "title": "Foundation Day Lecture", "detail": "Chair: J.K. Bera (IIT Kanpur) · Speaker: Prof. Padmanabhan Balaram (NCBS, Bengaluru) — Evolution: The Rise of Chemistry and the Birth of Biology" },
-        { "time": "10:50 AM – 11:15 AM", "title": "Session 1: Special Talk + Q&A", "detail": "Chair: Sanjay Kumar (BHU) · Speaker: Prof. Manindra Agrawal (Director, IIT Kanpur) — Cybersecurity in the Age of AI" },
-        { "time": "11:50 AM – 12:45 PM", "title": "Session 2: The Rise of Sovereign AI: Building LLMs for Bharat", "detail": "Chair: Rajiv Kumar Singh (IIT BHU) · Dr. Vivek Raghavan (Sarvam AI) & Prof. Ganesh Ramakrishnan (IIT Bombay)" },
-        { "time": "02:00 PM – 02:35 PM", "title": "Session 3: Special Talk + Q&A", "detail": "Chair: Arvind K. Pandey (IMS-BHU) · Prof. Julia Alison Noble (University of Oxford, UK) — AI and Ultrasound" },
-        { "time": "02:40 PM – 04:00 PM", "title": "Session 4: NASI Reliance Innovation Fellows — From Discovery to Innovation", "detail": "Chair: Ashutosh Dubey (IIT BHU) · Co-Chair: Chandana Basu (BHU) · Prof. Abhishek, Prof. Suryasarathi Bose, Prof. Vishal Rai, Prof. Jitendra Shital Sangwai, Dr. Pankaj Suman" },
-        { "time": "04:35 PM – 05:30 PM", "title": "Session 5: Genome Engineering for Improved Crop Traits", "detail": "Chair: Vinod Kumar Mishra (BHU) · Prof. K.C. Bansal & Dr. Naveen C. Bisht (BRIC-NIPGR)" },
-        { "time": "05:30 PM onwards", "title": "Poster Session, Cultural Programme & Conference Dinner", "detail": "Physical & Biological Sciences Posters (5:30–6:40 PM) · Cultural Programme (6:40–7:40 PM) · Conference Dinner (7:50 PM)" }
+        {
+          "time": "08:15 AM – 09:15 AM",
+          "title": "Breakfast & Registration",
+          "detail": ""
+        },
+        {
+          "time": "09:30 AM – 10:15 AM",
+          "title": "Inaugural Session",
+          "detail": "Floral tribute to Mahamana Pt. Madan Mohan Malaviya Ji · Welcome: Prabodh Kumar Trivedi (GS, NASI) & R.K. Mall (BHU) · Remarks: Amit Patra (Director, IIT BHU) & Ajit Kumar Chaturvedi (VC, BHU) · Presidential Address: Vinod Kumar Singh (President, NASI) — Future of Indian Science: Policy, Innovation and Leadership · Vote of Thanks: Daya Shankar Pandey"
+        },
+        {
+          "time": "10:15 AM – 10:45 AM",
+          "title": "Foundation Day Lecture",
+          "detail": "Chair: J.K. Bera (IIT Kanpur) · Speaker: Prof. Padmanabhan Balaram (NCBS, Bengaluru) — Evolution: The Rise of Chemistry and the Birth of Biology"
+        },
+        {
+          "time": "10:50 AM – 11:15 AM",
+          "title": "Session 1: Special Talk + Q&A",
+          "detail": "Chair: Sanjay Kumar (BHU) · Speaker: Prof. Manindra Agrawal (Director, IIT Kanpur) — Cybersecurity in the Age of AI"
+        },
+        {
+          "time": "11:50 AM – 12:45 PM",
+          "title": "Session 2: The Rise of Sovereign AI: Building LLMs for Bharat",
+          "detail": "Chair: Rajiv Kumar Singh (IIT BHU) · Dr. Vivek Raghavan (Sarvam AI) & Prof. Ganesh Ramakrishnan (IIT Bombay)"
+        },
+        {
+          "time": "02:00 PM – 02:35 PM",
+          "title": "Session 3: Special Talk + Q&A",
+          "detail": "Chair: Arvind K. Pandey (IMS-BHU) · Prof. Julia Alison Noble (University of Oxford, UK) — AI and Ultrasound"
+        },
+        {
+          "time": "02:40 PM – 04:00 PM",
+          "title": "Session 4: NASI Reliance Innovation Fellows — From Discovery to Innovation",
+          "detail": "Chair: Ashutosh Dubey (IIT BHU) · Co-Chair: Chandana Basu (BHU) · Prof. Abhishek, Prof. Suryasarathi Bose, Prof. Vishal Rai, Prof. Jitendra Shital Sangwai, Dr. Pankaj Suman"
+        },
+        {
+          "time": "04:35 PM – 05:30 PM",
+          "title": "Session 5: Genome Engineering for Improved Crop Traits",
+          "detail": "Chair: Vinod Kumar Mishra (BHU) · Prof. K.C. Bansal & Dr. Naveen C. Bisht (BRIC-NIPGR)"
+        },
+        {
+          "time": "05:30 PM onwards",
+          "title": "Poster Session, Cultural Programme & Conference Dinner",
+          "detail": "Physical & Biological Sciences Posters (5:30–6:40 PM) · Cultural Programme (6:40–7:40 PM) · Conference Dinner (7:50 PM)"
+        }
       ]
     },
     {
       "day": "Day 3 · December 5, 2026 (Saturday)",
       "venue": "Swatantrata Bhavan (Main Auditorium), BHU, Varanasi",
       "items": [
-        { "time": "09:30 AM – 10:20 AM", "title": "Session 6: Sectional Presidents Talk", "detail": "Chair: Vikash Dubey (IIT BHU) · Prof. Rakesh Bhatnagar (JNU) & Prof. Neela Nataraj (IIT Bombay)" },
-        { "time": "10:25 AM – 11:15 AM", "title": "Session 7: Biotechnology and Therapeutics", "detail": "Chair: Rakesh Bhatnagar (JNU) · Ashwani Pareek (NABI, Mohali) & Arun Shukla (IIT Kanpur)" },
-        { "time": "11:55 AM – 12:45 PM", "title": "Session 8: Climate and Sustainability", "detail": "Chair: Neela Nataraj (IIT Bombay) · Sachchida Nand Tripathi (IIT Kanpur) & Subimal Ghosh (IIT Bombay)" },
-        { "time": "01:30 PM – 03:40 PM", "title": "Session 9: NASI Young Scientist Talks (7+3 min each)", "detail": "13 Young Scientist awardees across Physical & Biological Sciences" },
-        { "time": "04:05 PM – 05:45 PM", "title": "Felicitation, Induction of Newly Elected Fellows & AGM", "detail": "Felicitation of Young Scientists & NASI-Reliance Innovation Fellows" },
-        { "time": "05:45 PM – 06:15 PM", "title": "Valedictory Function & High Tea", "detail": "Concluding ceremony at Swatantrata Bhavan" }
+        {
+          "time": "09:30 AM – 10:20 AM",
+          "title": "Session 6: Sectional Presidents Talk",
+          "detail": "Chair: Vikash Dubey (IIT BHU) · Prof. Rakesh Bhatnagar (JNU) & Prof. Neela Nataraj (IIT Bombay)"
+        },
+        {
+          "time": "10:25 AM – 11:15 AM",
+          "title": "Session 7: Biotechnology and Therapeutics",
+          "detail": "Chair: Rakesh Bhatnagar (JNU) · Ashwani Pareek (NABI, Mohali) & Arun Shukla (IIT Kanpur)"
+        },
+        {
+          "time": "11:55 AM – 12:45 PM",
+          "title": "Session 8: Climate and Sustainability",
+          "detail": "Chair: Neela Nataraj (IIT Bombay) · Sachchida Nand Tripathi (IIT Kanpur) & Subimal Ghosh (IIT Bombay)"
+        },
+        {
+          "time": "01:30 PM – 03:40 PM",
+          "title": "Session 9: NASI Young Scientist Talks (7+3 min each)",
+          "detail": "13 Young Scientist awardees across Physical & Biological Sciences"
+        },
+        {
+          "time": "04:05 PM – 05:45 PM",
+          "title": "Felicitation, Induction of Newly Elected Fellows & AGM",
+          "detail": "Felicitation of Young Scientists & NASI-Reliance Innovation Fellows"
+        },
+        {
+          "time": "05:45 PM – 06:15 PM",
+          "title": "Valedictory Function & High Tea",
+          "detail": "Concluding ceremony at Swatantrata Bhavan"
+        }
       ]
     }
   ],
   "invitedSpeakers": [
-    { "name": "Prof. Shubha Tole", "affiliation": "TIFR, Mumbai", "talk": "Children's Science Meet Keynote", "bio": "Distinguished neuroscientist and President of IBRO; recipient of Shanti Swarup Bhatnagar Prize, Infosys Prize in Life Sciences, and National Woman Bioscientist Award." },
-    { "name": "Prof. Padmanabhan Balaram", "affiliation": "NCBS, Bengaluru (Former Director, IISc)", "talk": "Evolution: The Rise of Chemistry and the Birth of Biology", "bio": "Padma Bhushan & Padma Shri awardee, Shanti Swarup Bhatnagar Prize & R. Bruce Merrifield Award recipient; pioneer in molecular biophysics and chemical biology." },
-    { "name": "Prof. Manindra Agrawal", "affiliation": "Director, IIT Kanpur", "talk": "Cybersecurity in the Age of AI", "bio": "Co-creator of the AKS Primality Test; Gödel Prize, Fulkerson Prize, Infosys Prize, Shanti Swarup Bhatnagar Prize, Padma Shri (2013), and Fellow of the Royal Society (2026)." },
-    { "name": "Dr. Vivek Raghavan", "affiliation": "Co-Founder, Sarvam AI, Bengaluru", "talk": "Sovereign AI: Achieving Strategic Autonomy in the Field of AI", "bio": "Building indigenous full-stack generative and multilingual AI models for India; named in TIME's 100 Most Influential People in AI (2026)." },
-    { "name": "Prof. Ganesh Ramakrishnan", "affiliation": "IIT Bombay", "talk": "The Scaling Loop: The Secret Relationship Between Small and Big Models", "bio": "Bank of Baroda Chair Professor in Digital Entrepreneurship; leader in UDAAN translation, DECILE data-efficient deep learning, and BharatGen." },
-    { "name": "Prof. Julia Alison Noble", "affiliation": "University of Oxford, UK", "talk": "AI and Ultrasound", "bio": "Technikos Professor of Biomedical Engineering, Vice President & Foreign Secretary of the Royal Society; Royal Society Gabor Medal & MICCAI Enduring Impact Awardee." },
-    { "name": "Prof. K. C. Bansal", "affiliation": "Former Director, ICAR-NBPGR, New Delhi", "talk": "Genome Editing for Crop Improvement: Global Progress and Future Prospects", "bio": "Plant biotechnologist who led evaluation of 22,000 wheat germplasm accessions in India's National Genebank; Rafi Ahmed Kidwai Awardee." }
+    {
+      "name": "Prof. Shubha Tole",
+      "affiliation": "TIFR, Mumbai",
+      "talk": "Children's Science Meet Keynote",
+      "bio": "Distinguished neuroscientist and President of IBRO; recipient of Shanti Swarup Bhatnagar Prize, Infosys Prize in Life Sciences, and National Woman Bioscientist Award."
+    },
+    {
+      "name": "Prof. Padmanabhan Balaram",
+      "affiliation": "NCBS, Bengaluru (Former Director, IISc)",
+      "talk": "Evolution: The Rise of Chemistry and the Birth of Biology",
+      "bio": "Padma Bhushan & Padma Shri awardee, Shanti Swarup Bhatnagar Prize & R. Bruce Merrifield Award recipient; pioneer in molecular biophysics and chemical biology."
+    },
+    {
+      "name": "Prof. Manindra Agrawal",
+      "affiliation": "Director, IIT Kanpur",
+      "talk": "Cybersecurity in the Age of AI",
+      "bio": "Co-creator of the AKS Primality Test; Gödel Prize, Fulkerson Prize, Infosys Prize, Shanti Swarup Bhatnagar Prize, Padma Shri (2013), and Fellow of the Royal Society (2026)."
+    },
+    {
+      "name": "Dr. Vivek Raghavan",
+      "affiliation": "Co-Founder, Sarvam AI, Bengaluru",
+      "talk": "Sovereign AI: Achieving Strategic Autonomy in the Field of AI",
+      "bio": "Building indigenous full-stack generative and multilingual AI models for India; named in TIME's 100 Most Influential People in AI (2026)."
+    },
+    {
+      "name": "Prof. Ganesh Ramakrishnan",
+      "affiliation": "IIT Bombay",
+      "talk": "The Scaling Loop: The Secret Relationship Between Small and Big Models",
+      "bio": "Bank of Baroda Chair Professor in Digital Entrepreneurship; leader in UDAAN translation, DECILE data-efficient deep learning, and BharatGen."
+    },
+    {
+      "name": "Prof. Julia Alison Noble",
+      "affiliation": "University of Oxford, UK",
+      "talk": "AI and Ultrasound",
+      "bio": "Technikos Professor of Biomedical Engineering, Vice President & Foreign Secretary of the Royal Society; Royal Society Gabor Medal & MICCAI Enduring Impact Awardee."
+    },
+    {
+      "name": "Prof. K. C. Bansal",
+      "affiliation": "Former Director, ICAR-NBPGR, New Delhi",
+      "talk": "Genome Editing for Crop Improvement: Global Progress and Future Prospects",
+      "bio": "Plant biotechnologist who led evaluation of 22,000 wheat germplasm accessions in India's National Genebank; Rafi Ahmed Kidwai Awardee."
+    }
   ],
   "innovationFellows": [
-    { "name": "Prof. Abhishek", "affiliation": "IIT Kanpur", "talk": "Design of Autonomous Unmanned Aerial Vehicle for Logistics at Very High Altitude", "bio": "Founder & Director of EndureAir Systems; pioneered Sabal 20 & Sabal 40 high-payload UAVs for high-altitude logistics." },
-    { "name": "Prof. Suryasarathi Bose", "affiliation": "IISc, Bengaluru", "talk": "Upcycling plastics using adaptable networks", "bio": "Swarna Jayanti Fellow & NASI Fellow (2025); creator of patented vitrimer technologies Vinomer™ and SaLSO™ for circular-economy plastic upcycling." },
-    { "name": "Prof. Vishal Rai", "affiliation": "IISER Bhopal", "talk": "Technological platform for precision engineering of proteins", "bio": "Founder of Plabeltech Pvt. Ltd.; Shanti Swarup Bhatnagar & Swarnajayanti Fellow; developer of LDM®, Gly-tag®, and Maspecter® for targeted therapeutics." },
-    { "name": "Prof. Jitendra Shital Sangwai", "affiliation": "IIT Madras", "talk": "Rheology of multiphase gas hydrate system", "bio": "National Geoscience Awardee (2022) & NASI Fellow (2025); developed chemogel-based CO2 capture and hydrate gas storage technologies." },
-    { "name": "Dr. Naveen C. Bisht", "affiliation": "BRIC-NIPGR, New Delhi", "talk": "Improving Indian Oilseed Mustard: From Breeding to Genome Editing", "bio": "DBT-TATA Innovation Fellow (2024) & DBT National Bioscience Awardee; pioneered CRISPR/Cas9 nutritionally improved Indian mustard." },
-    { "name": "Dr. Pankaj Suman", "affiliation": "NIAB, Hyderabad", "talk": "From Farm to Public Health: Translational Technologies for AMR Control and Antimicrobial Stewardship", "bio": "Developed field-deployable veterinary diagnostics QuantM and Cure Check for mastitis and antimicrobial sensitivity testing." }
+    {
+      "name": "Prof. Abhishek",
+      "affiliation": "IIT Kanpur",
+      "talk": "Design of Autonomous Unmanned Aerial Vehicle for Logistics at Very High Altitude",
+      "bio": "Founder & Director of EndureAir Systems; pioneered Sabal 20 & Sabal 40 high-payload UAVs for high-altitude logistics."
+    },
+    {
+      "name": "Prof. Suryasarathi Bose",
+      "affiliation": "IISc, Bengaluru",
+      "talk": "Upcycling plastics using adaptable networks",
+      "bio": "Swarna Jayanti Fellow & NASI Fellow (2025); creator of patented vitrimer technologies Vinomer™ and SaLSO™ for circular-economy plastic upcycling."
+    },
+    {
+      "name": "Prof. Vishal Rai",
+      "affiliation": "IISER Bhopal",
+      "talk": "Technological platform for precision engineering of proteins",
+      "bio": "Founder of Plabeltech Pvt. Ltd.; Shanti Swarup Bhatnagar & Swarnajayanti Fellow; developer of LDM®, Gly-tag®, and Maspecter® for targeted therapeutics."
+    },
+    {
+      "name": "Prof. Jitendra Shital Sangwai",
+      "affiliation": "IIT Madras",
+      "talk": "Rheology of multiphase gas hydrate system",
+      "bio": "National Geoscience Awardee (2022) & NASI Fellow (2025); developed chemogel-based CO2 capture and hydrate gas storage technologies."
+    },
+    {
+      "name": "Dr. Naveen C. Bisht",
+      "affiliation": "BRIC-NIPGR, New Delhi",
+      "talk": "Improving Indian Oilseed Mustard: From Breeding to Genome Editing",
+      "bio": "DBT-TATA Innovation Fellow (2024) & DBT National Bioscience Awardee; pioneered CRISPR/Cas9 nutritionally improved Indian mustard."
+    },
+    {
+      "name": "Dr. Pankaj Suman",
+      "affiliation": "NIAB, Hyderabad",
+      "talk": "From Farm to Public Health: Translational Technologies for AMR Control and Antimicrobial Stewardship",
+      "bio": "Developed field-deployable veterinary diagnostics QuantM and Cure Check for mastitis and antimicrobial sensitivity testing."
+    }
   ],
   "youngScientists": [
-    { "name": "Jogender Singh", "inst": "IISER Mohali", "talk": "HSF-1-regulated peroxisomal β-oxidation is required for dietary restriction-induced lifespan extension" },
-    { "name": "Akanksha Singh", "inst": "CSIR-CIMAP, Lucknow", "talk": "Beyond Colonization to Metabolic Reprogramming in Beneficial Plant–Endophyte Interactions" },
-    { "name": "Ashutosh Kumar Singh", "inst": "CeNS, Bengaluru", "talk": "Efforts Towards Designing Materials and Devices for Sustainable Energy" },
-    { "name": "Manjesh Kumar Singh", "inst": "IIT Kanpur", "talk": "Development of Thixotropic Material based Eco-friendly Lubricants" },
-    { "name": "Karthikeyan Lanka", "inst": "IIT Mumbai", "talk": "Building an Operational Agricultural Drought Forecasting System for India" },
-    { "name": "Ajit C. Balram", "inst": "IMSc, Chennai", "talk": "Towards a unified description of the quantum Hall effects" },
-    { "name": "Susheel Kumar Sharma", "inst": "ICAR-IARI, New Delhi", "talk": "From Virome Discovery to Field-Ready Diagnostics: Harnessing High-Throughput Sequencing for Plant Health Certification" },
-    { "name": "Ankit Agarwal", "inst": "IIT Roorkee", "talk": "Pioneering Methods for Understanding and Forecasting Hydro-Climate Extremes" },
-    { "name": "Vishal Govind Rao", "inst": "IIT Kanpur", "talk": "From Fragility to Function: Engineering Water-Stable Halide Perovskites for Solar Energy Conversion" },
-    { "name": "Anindita Das", "inst": "IACS, Kolkata", "talk": "Two-Dimensional Macro-molecular Assemblies: From Structure to Functions" },
-    { "name": "Shubham Sahay", "inst": "IIT Kanpur", "talk": "Energy-efficient Computing Platforms in the era of AI and Big Data" },
-    { "name": "Akshay Singh", "inst": "IISc, Bengaluru", "talk": "Wonders of Twistronics and Moire 2D Materials" },
-    { "name": "Dhanya Rajendran", "inst": "IISER Thiruvananthapuram", "talk": "On comparison principles for mixed-local nonlocal operators with singular nonlinearities" }
+    {
+      "name": "Jogender Singh",
+      "inst": "IISER Mohali",
+      "talk": "HSF-1-regulated peroxisomal β-oxidation is required for dietary restriction-induced lifespan extension"
+    },
+    {
+      "name": "Akanksha Singh",
+      "inst": "CSIR-CIMAP, Lucknow",
+      "talk": "Beyond Colonization to Metabolic Reprogramming in Beneficial Plant–Endophyte Interactions"
+    },
+    {
+      "name": "Ashutosh Kumar Singh",
+      "inst": "CeNS, Bengaluru",
+      "talk": "Efforts Towards Designing Materials and Devices for Sustainable Energy"
+    },
+    {
+      "name": "Manjesh Kumar Singh",
+      "inst": "IIT Kanpur",
+      "talk": "Development of Thixotropic Material based Eco-friendly Lubricants"
+    },
+    {
+      "name": "Karthikeyan Lanka",
+      "inst": "IIT Mumbai",
+      "talk": "Building an Operational Agricultural Drought Forecasting System for India"
+    },
+    {
+      "name": "Ajit C. Balram",
+      "inst": "IMSc, Chennai",
+      "talk": "Towards a unified description of the quantum Hall effects"
+    },
+    {
+      "name": "Susheel Kumar Sharma",
+      "inst": "ICAR-IARI, New Delhi",
+      "talk": "From Virome Discovery to Field-Ready Diagnostics: Harnessing High-Throughput Sequencing for Plant Health Certification"
+    },
+    {
+      "name": "Ankit Agarwal",
+      "inst": "IIT Roorkee",
+      "talk": "Pioneering Methods for Understanding and Forecasting Hydro-Climate Extremes"
+    },
+    {
+      "name": "Vishal Govind Rao",
+      "inst": "IIT Kanpur",
+      "talk": "From Fragility to Function: Engineering Water-Stable Halide Perovskites for Solar Energy Conversion"
+    },
+    {
+      "name": "Anindita Das",
+      "inst": "IACS, Kolkata",
+      "talk": "Two-Dimensional Macro-molecular Assemblies: From Structure to Functions"
+    },
+    {
+      "name": "Shubham Sahay",
+      "inst": "IIT Kanpur",
+      "talk": "Energy-efficient Computing Platforms in the era of AI and Big Data"
+    },
+    {
+      "name": "Akshay Singh",
+      "inst": "IISc, Bengaluru",
+      "talk": "Wonders of Twistronics and Moire 2D Materials"
+    },
+    {
+      "name": "Dhanya Rajendran",
+      "inst": "IISER Thiruvananthapuram",
+      "talk": "On comparison principles for mixed-local nonlocal operators with singular nonlinearities"
+    }
   ],
   "live": {
     "status": "Live Streams Scheduled · 3–5 Dec 2026",
@@ -169,10 +405,26 @@
     "streamExternalUrl": "https://www.youtube.com/live/tZBtkqmL6_0",
     "activeStep": 1,
     "streams": [
-      { "label": "Dec 3 (5:30–7:30 PM) · NIB Dialogue", "embed": "https://www.youtube-nocookie.com/embed/tZBtkqmL6_0", "url": "https://www.youtube.com/live/tZBtkqmL6_0" },
-      { "label": "Dec 4 (9:30 AM+) · Scientific Session Day 2", "embed": "https://www.youtube-nocookie.com/embed/sZ6S3q-EuWc", "url": "https://www.youtube.com/live/sZ6S3q-EuWc" },
-      { "label": "Dec 5 (9:30 AM–3:30 PM) · Scientific Session Day 3", "embed": "https://www.youtube-nocookie.com/embed/gXbhIBevDJw", "url": "https://www.youtube.com/live/gXbhIBevDJw" },
-      { "label": "Dec 5 (4:00–6:00 PM) · Felicitation & AGM", "embed": "https://www.youtube-nocookie.com/embed/MbPMzTJn4U8", "url": "https://www.youtube.com/live/MbPMzTJn4U8" }
+      {
+        "label": "Dec 3 (5:30–7:30 PM) · NIB Dialogue",
+        "embed": "https://www.youtube-nocookie.com/embed/tZBtkqmL6_0",
+        "url": "https://www.youtube.com/live/tZBtkqmL6_0"
+      },
+      {
+        "label": "Dec 4 (9:30 AM+) · Scientific Session Day 2",
+        "embed": "https://www.youtube-nocookie.com/embed/sZ6S3q-EuWc",
+        "url": "https://www.youtube.com/live/sZ6S3q-EuWc"
+      },
+      {
+        "label": "Dec 5 (9:30 AM–3:30 PM) · Scientific Session Day 3",
+        "embed": "https://www.youtube-nocookie.com/embed/gXbhIBevDJw",
+        "url": "https://www.youtube.com/live/gXbhIBevDJw"
+      },
+      {
+        "label": "Dec 5 (4:00–6:00 PM) · Felicitation & AGM",
+        "embed": "https://www.youtube-nocookie.com/embed/MbPMzTJn4U8",
+        "url": "https://www.youtube.com/live/MbPMzTJn4U8"
+      }
     ]
   },
   "announcement": {
@@ -182,9 +434,21 @@
     "linkUrl": ""
   },
   "homeOptions": [
-    { "icon": "📋", "title": "Program Overview", "desc": "NIB Dialogue, Panelists, Schedule & Rounds" },
-    { "icon": "🎥", "title": "Live Conference", "desc": "Livestream, Active Round & Audience Q&A" },
-    { "icon": "💬", "title": "Feedback", "desc": "Speaker, Participant & Young Scientist Testimonials" }
+    {
+      "icon": "📋",
+      "title": "Program Overview",
+      "desc": "NIB Dialogue, Panelists, Schedule & Rounds"
+    },
+    {
+      "icon": "🎥",
+      "title": "Live Conference",
+      "desc": "Livestream, Active Round & Audience Q&A"
+    },
+    {
+      "icon": "💬",
+      "title": "Feedback",
+      "desc": "Speaker, Participant & Young Scientist Testimonials"
+    }
   ],
   "quickLinks": [],
   "navLinks": [],

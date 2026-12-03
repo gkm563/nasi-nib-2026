@@ -42,9 +42,8 @@ document.querySelectorAll(".ov-tab").forEach((btn) => {
   });
 });
 
-// ---- Live programs: automatic Upcoming -> Live -> Completed ----
+// ---- Live programs: automatic Upcoming -> In Progress -> Completed ----
 let livePrograms = [];
-let liveManualTitle = null;
 let liveTimerStarted = false;
 
 const IST_TIME = new Intl.DateTimeFormat("en-IN", {
@@ -57,15 +56,16 @@ const IST_TIME = new Intl.DateTimeFormat("en-IN", {
 });
 
 function fmtStamp(iso) {
-  if (!iso) return "Time TBA";
+  if (!iso) return "Date to be announced";
   const d = new Date(iso);
-  return isNaN(d) ? "Time TBA" : IST_TIME.format(d);
+  return isNaN(d) ? "Date to be announced" : IST_TIME.format(d);
 }
 
 function fmtRange(p) {
   const s = fmtStamp(p.start);
+  if (s === "Date to be announced") return s;
   const e = fmtStamp(p.end);
-  return e === "Time TBA" ? `${s} IST` : `${s} – ${e} IST`;
+  return e === "Date to be announced" ? `${s} IST` : `${s} – ${e} IST`;
 }
 
 function statusOf(p, now) {
@@ -77,71 +77,31 @@ function statusOf(p, now) {
   return "completed";
 }
 
-function renderStreamPlayer() {
-  const box = document.getElementById("stream-box");
-  if (!box) return;
-  const now = Date.now();
-  const ongoing = livePrograms.filter((p) => statusOf(p, now) === "ongoing");
-  const pick =
-    ongoing.find((p) => p.title === liveManualTitle && p.embed) ||
-    ongoing.find((p) => p.embed);
-
-  if (pick) {
-    if (box.dataset.src !== pick.embed) {
-      box.dataset.src = pick.embed;
-      box.innerHTML = `<iframe src="${escapeHtml(pick.embed)}" title="${escapeHtml(pick.title)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
-    }
-    return;
-  }
-
-  box.dataset.src = "";
-  const next = livePrograms
-    .filter((p) => statusOf(p, now) === "upcoming")
-    .sort((a, b) => Date.parse(a.start) - Date.parse(b.start))[0];
-  box.innerHTML = `
-    <div class="stream-empty">
-      <div class="play-badge">▶</div>
-      <h3>No Session Live Right Now</h3>
-      <p class="muted">The stream appears here automatically when a program goes live.</p>
-      ${next ? `<p class="muted" style="margin:8px 0 0;">Next up: <strong>${escapeHtml(next.title)}</strong> · ${escapeHtml(fmtStamp(next.start))} IST</p>` : ""}
-    </div>`;
-}
-
-function liveCard(p, idx, status) {
-  const badge =
-    status === "ongoing"
-      ? '<span class="pill live-pill">● Live now</span>'
-      : status === "upcoming"
-      ? '<span class="pill">Upcoming</span>'
-      : '<span class="pill">Completed</span>';
-  const actions = [];
-  if (status === "ongoing") {
-    if (p.embed) {
-      actions.push(`<button type="button" class="secondary-btn" data-watch="${idx}">Watch here</button>`);
-    }
-    if (p.url) {
-      actions.push(`<a class="secondary-btn" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">Open stream ↗</a>`);
-    }
-  } else if (status === "completed" && p.url) {
-    actions.push(`<a class="secondary-btn" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">Open recording ↗</a>`);
-  }
+function liveCard(p, status) {
+  const chipClass = status === "ongoing" ? "pill live-pill" : "pill";
+  const chipText =
+    status === "ongoing" ? "In Progress" : status === "upcoming" ? "Upcoming" : "Completed";
+  const title = p.url
+    ? `<a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.title)}</a>`
+    : escapeHtml(p.title);
   return `
     <div class="round-item live-card">
-      ${badge}
-      <h4>${escapeHtml(p.title)}</h4>
-      ${p.speaker ? `<p class="muted" style="margin:0 0 4px;">${escapeHtml(p.speaker)}</p>` : ""}
-      <p class="muted" style="margin:0 0 8px;">${escapeHtml(fmtRange(p))}</p>
-      ${actions.length ? `<div class="row-actions">${actions.join("")}</div>` : ""}
+      <span class="${chipClass}">${chipText}</span>
+      <h4>${title}</h4>
+      <p class="muted live-when">${escapeHtml(fmtRange(p))}</p>
     </div>`;
 }
 
 function renderLiveSections() {
   const now = Date.now();
   const groups = { ongoing: [], upcoming: [], completed: [] };
-  livePrograms.forEach((p, idx) => groups[statusOf(p, now)].push({ p, idx }));
+  livePrograms.forEach((p) => groups[statusOf(p, now)].push(p));
+
+  groups.upcoming.sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
+  groups.completed.sort((a, b) => Date.parse(b.end || b.start) - Date.parse(a.end || a.start));
 
   const emptyText = {
-    ongoing: "No session is live right now.",
+    ongoing: "No session is in progress right now.",
     upcoming: "No upcoming programs.",
     completed: "No completed programs yet."
   };
@@ -149,21 +109,9 @@ function renderLiveSections() {
     const el = document.getElementById(`live-${key}-list`);
     if (!el) return;
     el.innerHTML = groups[key].length
-      ? groups[key].map(({ p, idx }) => liveCard(p, idx, key)).join("")
+      ? groups[key].map((p) => liveCard(p, key)).join("")
       : `<p class="admin-note" style="margin:0;">${emptyText[key]}</p>`;
   });
-
-  document.querySelectorAll("[data-watch]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const p = livePrograms[Number(btn.dataset.watch)];
-      if (!p || !p.embed) return;
-      liveManualTitle = p.title;
-      renderStreamPlayer();
-      document.getElementById("stream-box").scrollIntoView({ behavior: "smooth", block: "center" });
-    });
-  });
-
-  renderStreamPlayer();
 }
 
 // Load event data from backend
@@ -183,7 +131,7 @@ async function loadEventData() {
     if (data.dateVenue) document.getElementById("date-venue").textContent = data.dateVenue;
     if (data.premise) document.getElementById("premise-quote").textContent = `“${data.premise}”`;
 
-    // Program PDF (admin-managed link)
+    // Program schedule PDF (admin-managed label + URL)
     const pdf = data.programPdf || {};
     if (pdf.url) {
       const pdfLink = document.getElementById("program-pdf-link");
@@ -192,13 +140,13 @@ async function loadEventData() {
       document.getElementById("program-pdf-box").classList.remove("hidden");
     }
 
-    // Feedback Google Form (admin-managed link)
+    // Feedback form (admin-managed label + URL)
     const fb = data.feedbackForm || {};
-    if (fb.note) document.getElementById("feedback-note").textContent = fb.note;
     const fbLink = document.getElementById("feedback-form-link");
     const fbSoon = document.getElementById("feedback-unavailable");
     if (fb.url) {
       fbLink.href = fb.url;
+      fbLink.textContent = fb.label || "Open Feedback Form";
       fbLink.classList.remove("hidden");
       fbSoon.classList.add("hidden");
     } else {
@@ -221,11 +169,6 @@ async function loadEventData() {
     if (Array.isArray(data.schedule)) {
       document.getElementById("schedule-body").innerHTML = data.schedule
         .map((s) => `<tr><td>${s.sno}</td><td>${escapeHtml(s.flow)}</td><td>${escapeHtml(s.time)}</td><td>${escapeHtml(s.lead)}</td></tr>`)
-        .join("");
-
-      const activeStep = Number(data.live?.activeStep || 1);
-      document.getElementById("live-tracker").innerHTML = data.schedule
-        .map((s) => `<li class="${s.sno === activeStep ? "active" : ""}"><strong>${s.sno}. ${escapeHtml(s.flow)}</strong><small>${escapeHtml(s.time)} · ${escapeHtml(s.lead)}</small></li>`)
         .join("");
     }
 
