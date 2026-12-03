@@ -387,18 +387,15 @@ fbForm.addEventListener("submit", async (e) => {
   }
 });
 
-// Theme toggle (light / dark) with persisted preference
+// Theme toggle (light / dark) — always starts dark; choice is per visit
 const themeToggle = document.getElementById("theme-toggle");
 if (themeToggle) {
   themeToggle.addEventListener("click", () => {
     const root = document.documentElement;
-    const isLight = root.getAttribute("data-theme") === "light";
-    if (isLight) {
+    if (root.getAttribute("data-theme") === "light") {
       root.removeAttribute("data-theme");
-      try { localStorage.setItem("nasi-theme", "dark"); } catch (e) {}
     } else {
       root.setAttribute("data-theme", "light");
-      try { localStorage.setItem("nasi-theme", "light"); } catch (e) {}
     }
   });
 }

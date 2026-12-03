@@ -4,18 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NASI NIB 2026 — Control Console</title>
+  <meta name="theme-color" content="#0a0f1c" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" href="/assets/nasi-crest.png" />
   <link rel="stylesheet" href="/styles.css" />
-  <script>
-    (function () {
-      try {
-        if (localStorage.getItem("nasi-theme") === "light") {
-          document.documentElement.setAttribute("data-theme", "light");
-        }
-      } catch (e) {}
-    })();
-  </script>
 </head>
 <body>
   <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle light/dark theme" title="Toggle light/dark">
@@ -267,16 +259,13 @@
     const pinError = document.getElementById("pin-error");
     const dbBadge = document.getElementById("db-badge");
 
-    // ---------- theme ----------
+    // ---------- theme (always starts dark) ----------
     document.getElementById("theme-toggle").addEventListener("click", () => {
       const root = document.documentElement;
-      const isLight = root.getAttribute("data-theme") === "light";
-      if (isLight) {
+      if (root.getAttribute("data-theme") === "light") {
         root.removeAttribute("data-theme");
-        try { localStorage.setItem("nasi-theme", "dark"); } catch (e) {}
       } else {
         root.setAttribute("data-theme", "light");
-        try { localStorage.setItem("nasi-theme", "light"); } catch (e) {}
       }
     });
 
