@@ -521,3 +521,71 @@ input:focus, select:focus, textarea:focus {
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 640px) {
+  .page-shell {
+    padding: 18px 12px 28px;
+  }
+
+  .crest-logo {
+    width: 58px;
+    height: 58px;
+  }
+
+  .center-card,
+  .panel-card {
+    padding: 16px;
+    border-radius: 14px;
+  }
+
+  .sub-box {
+    padding: 13px;
+  }
+
+  .option-btn {
+    padding: 13px 12px;
+    gap: 11px;
+  }
+
+  .option-icon {
+    width: 34px;
+    height: 34px;
+    font-size: 1.15rem;
+  }
+
+  .detail-topbar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .seg-tabs {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 6px;
+  }
+
+  .seg-btn {
+    min-width: 0;
+    width: 100%;
+    text-align: center;
+    padding: 9px 10px;
+    font-size: 0.85rem;
+  }
+
+  .table-wrap {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    font-size: 0.82rem;
+  }
+
+  th, td {
+    padding: 7px 6px;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+  }
+}
