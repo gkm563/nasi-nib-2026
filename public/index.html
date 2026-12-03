@@ -65,45 +65,79 @@
 
       <div class="panel-card">
         <img id="crest-banner" src="/assets/nasi-bhu-banner.jpg" alt="NASI · BHU · IIT (BHU)" class="banner-img mb-16" />
-        <img id="dialogue-banner" src="/assets/nib-dialogue-banner.jpg" alt="Nurturing Institution Builders (NIB)" class="banner-img mb-20" />
 
-        <h2 id="dialogue-title">Nurturing Institution Builders (NIB)</h2>
-        <p id="dialogue-subtitle" class="accent-sub">A Leadership Initiative for Creating World-Class Institutions</p>
-        <p id="date-venue" class="meta-line"></p>
+        <div class="seg-tabs" role="tablist" aria-label="Program Overview Sections">
+          <button type="button" class="seg-btn ov-tab active" data-ov="nib">NIB Dialogue (Dec 3)</button>
+          <button type="button" class="seg-btn ov-tab" data-ov="program">3-Day Schedule</button>
+          <button type="button" class="seg-btn ov-tab" data-ov="speakers">Invited Speakers</button>
+          <button type="button" class="seg-btn ov-tab" data-ov="fellows">Innovation Fellows</button>
+          <button type="button" class="seg-btn ov-tab" data-ov="ys">Young Scientists</button>
+        </div>
 
-        <blockquote id="premise-quote" class="premise-box"></blockquote>
+        <div id="ov-nib" class="ov-pane">
+          <img id="dialogue-banner" src="/assets/nib-dialogue-banner.jpg" alt="Nurturing Institution Builders (NIB)" class="banner-img mb-20" />
+          <h2 id="dialogue-title">Nurturing Institution Builders (NIB)</h2>
+          <p id="dialogue-subtitle" class="accent-sub">A Leadership Initiative for Creating World-Class Institutions</p>
+          <p id="date-venue" class="meta-line"></p>
 
-        <div class="two-col">
-          <div class="sub-box">
-            <h3>Leadership</h3>
-            <div id="leadership-list" class="stack-list"></div>
+          <blockquote id="premise-quote" class="premise-box"></blockquote>
+
+          <div class="two-col">
+            <div class="sub-box">
+              <h3>Leadership</h3>
+              <div id="leadership-list" class="stack-list"></div>
+            </div>
+            <div class="sub-box">
+              <h3>Distinguished Panelists</h3>
+              <ol id="panelists-list" class="clean-ol"></ol>
+            </div>
           </div>
-          <div class="sub-box">
-            <h3>Distinguished Panelists</h3>
-            <ol id="panelists-list" class="clean-ol"></ol>
+
+          <div class="sub-box mt-16">
+            <h3>Session Flow (Total: 117 min)</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>S.No</th>
+                    <th>Session Flow</th>
+                    <th>Time</th>
+                    <th>Lead / Panelists</th>
+                  </tr>
+                </thead>
+                <tbody id="schedule-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="sub-box mt-16">
+            <h3>Panel Discussion Rounds</h3>
+            <div id="rounds-grid" class="rounds-grid"></div>
           </div>
         </div>
 
-        <div class="sub-box mt-16">
-          <h3>Session Flow (Total: 117 min)</h3>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>S.No</th>
-                  <th>Session Flow</th>
-                  <th>Time</th>
-                  <th>Lead / Panelists</th>
-                </tr>
-              </thead>
-              <tbody id="schedule-body"></tbody>
-            </table>
-          </div>
+        <div id="ov-program" class="ov-pane hidden">
+          <h2>96th Annual Session — 3-Day Tentative Program</h2>
+          <p class="muted mb-16">Hosted by Banaras Hindu University &amp; Indian Institute of Technology (BHU), Varanasi</p>
+          <div id="three-day-list" class="stack-list"></div>
         </div>
 
-        <div class="sub-box mt-16">
-          <h3>Panel Discussion Rounds</h3>
-          <div id="rounds-grid" class="rounds-grid"></div>
+        <div id="ov-speakers" class="ov-pane hidden">
+          <h2>Invited Speakers</h2>
+          <p class="muted mb-16">Keynote, Foundation Day, Special Talk, and Sovereign AI Speakers</p>
+          <div id="speakers-grid" class="rounds-grid"></div>
+        </div>
+
+        <div id="ov-fellows" class="ov-pane hidden">
+          <h2>NASI Reliance Innovation Fellowship 2026</h2>
+          <p class="muted mb-16">Session 4 &amp; Session 5 Innovation Fellows Translating Science Faster</p>
+          <div id="fellows-grid" class="rounds-grid"></div>
+        </div>
+
+        <div id="ov-ys" class="ov-pane hidden">
+          <h2>NASI Young Scientist Talks</h2>
+          <p class="muted mb-16">Day 3 · December 5, 2026 (1:30 – 3:40 PM · 7+3 min each)</p>
+          <div id="ys-list" class="stack-list"></div>
         </div>
 
         <div id="docs-box" class="sub-box mt-16 hidden">
@@ -121,8 +155,10 @@
       </div>
 
       <div class="panel-card">
-        <h2>Live Conference — NIB Panel</h2>
-        <p class="muted mb-16">Watch the live session, track the active round, and submit questions for Audience Q&amp;A.</p>
+        <h2>Live Conference — NASI 96th Annual Session</h2>
+        <p class="muted mb-16">Select a session stream below, track the active round, and submit questions for Audience Q&amp;A.</p>
+
+        <div id="stream-switcher" class="seg-tabs"></div>
 
         <div id="stream-box" class="stream-box">
           <div class="stream-empty">

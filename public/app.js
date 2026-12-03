@@ -69,6 +69,17 @@ function escapeHtml(str) {
     .replaceAll("'", "&#39;");
 }
 
+// Program Overview sub-tabs
+document.querySelectorAll(".ov-tab").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".ov-tab").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    document.querySelectorAll(".ov-pane").forEach((pane) => {
+      pane.classList.toggle("hidden", pane.id !== `ov-${btn.dataset.ov}`);
+    });
+  });
+});
+
 // Load event data from backend
 async function loadEventData() {
   try {
@@ -115,6 +126,51 @@ async function loadEventData() {
         .join("");
     }
 
+    if (Array.isArray(data.threeDayProgram)) {
+      document.getElementById("three-day-list").innerHTML = data.threeDayProgram
+        .map((day) => `
+          <div class="sub-box">
+            <h3>${escapeHtml(day.day)}</h3>
+            <p class="muted" style="margin:0 0 12px;font-size:0.86rem;">Venue: ${escapeHtml(day.venue)}</p>
+            <div class="stack-list">
+              ${day.items.map((it) => `
+                <div class="round-item">
+                  <span>${escapeHtml(it.time)}</span>
+                  <h4>${escapeHtml(it.title)}</h4>
+                  ${it.detail ? `<p>${escapeHtml(it.detail)}</p>` : ""}
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `).join("");
+    }
+
+    const renderBioCards = (arr, targetId) => {
+      if (!Array.isArray(arr)) return;
+      document.getElementById(targetId).innerHTML = arr
+        .map((sp) => `
+          <article class="round-item">
+            <span>${escapeHtml(sp.affiliation)}</span>
+            <h4>${escapeHtml(sp.name)}</h4>
+            <p style="color:#cbd5e1;margin-bottom:6px;"><strong>Talk:</strong> ${escapeHtml(sp.talk)}</p>
+            <p>${escapeHtml(sp.bio)}</p>
+          </article>
+        `).join("");
+    };
+    renderBioCards(data.invitedSpeakers, "speakers-grid");
+    renderBioCards(data.innovationFellows, "fellows-grid");
+
+    if (Array.isArray(data.youngScientists)) {
+      document.getElementById("ys-list").innerHTML = data.youngScientists
+        .map((y, i) => `
+          <div class="round-item">
+            <span>#${i + 1} · ${escapeHtml(y.inst)}</span>
+            <h4>${escapeHtml(y.name)}</h4>
+            <p>${escapeHtml(y.talk)}</p>
+          </div>
+        `).join("");
+    }
+
     if (Array.isArray(data.documents) && data.documents.length > 0) {
       document.getElementById("docs-box").classList.remove("hidden");
       document.getElementById("docs-list").innerHTML = data.documents
@@ -125,13 +181,40 @@ async function loadEventData() {
     if (data.live?.status) {
       document.getElementById("live-status-badge").textContent = data.live.status;
     }
-    if (data.live?.streamEmbedUrl) {
-      document.getElementById("stream-box").innerHTML = `<iframe src="${escapeHtml(data.live.streamEmbedUrl)}" title="NASI Live Conference" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
-    } else if (data.live?.streamExternalUrl) {
-      const link = document.getElementById("external-stream-link");
-      link.href = data.live.streamExternalUrl;
-      link.classList.remove("hidden");
+
+    const setStreamView = (embedUrl, extUrl) => {
+      const box = document.getElementById("stream-box");
+      if (embedUrl) {
+        box.innerHTML = `<iframe src="${escapeHtml(embedUrl)}" title="NASI Live Conference" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+      } else {
+        box.innerHTML = `
+          <div class="stream-empty">
+            <div class="play-badge">▶</div>
+            <h3>Watch Live on NASI YouTube</h3>
+            <p class="muted">Click below to open this session's official livestream.</p>
+            ${extUrl ? `<a href="${escapeHtml(extUrl)}" target="_blank" rel="noopener noreferrer" class="primary-btn">Open Stream Link</a>` : ""}
+          </div>
+        `;
+      }
+    };
+
+    const streams = Array.isArray(data.live?.streams) ? data.live.streams : [];
+    const switcher = document.getElementById("stream-switcher");
+    if (streams.length > 0 && switcher) {
+      switcher.innerHTML = streams
+        .map((st, idx) => `<button type="button" class="seg-btn st-btn ${idx === 0 ? "active" : ""}" data-idx="${idx}">${escapeHtml(st.label)}</button>`)
+        .join("");
+      switcher.querySelectorAll(".st-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          switcher.querySelectorAll(".st-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const s = streams[Number(btn.dataset.idx)];
+          setStreamView(s.embed, s.url);
+        });
+      });
     }
+
+    setStreamView(data.live?.streamEmbedUrl, data.live?.streamExternalUrl);
   } catch (err) {
     console.error("Failed to load event data:", err);
   }
