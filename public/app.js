@@ -215,6 +215,74 @@ async function loadEventData() {
     }
 
     setStreamView(data.live?.streamEmbedUrl, data.live?.streamExternalUrl);
+
+    // ---- Editable landing content ----
+    const homeOptions = Array.isArray(data.homeOptions) ? data.homeOptions : [];
+    document.querySelectorAll(".option-btn").forEach((btn) => {
+      const opt = homeOptions[Number(btn.dataset.idx)];
+      if (!opt) return;
+      const iconEl = btn.querySelector(".option-icon");
+      const titleEl = btn.querySelector(".option-text strong");
+      const descEl = btn.querySelector(".option-text small");
+      if (iconEl && opt.icon) iconEl.textContent = opt.icon;
+      if (titleEl && opt.title) titleEl.textContent = opt.title;
+      if (descEl && opt.desc) descEl.textContent = opt.desc;
+    });
+
+    const announcement = data.announcement || {};
+    if (announcement.enabled && announcement.text) {
+      document.getElementById("announcement-text").textContent = announcement.text;
+      if (announcement.linkUrl) {
+        const link = document.getElementById("announcement-link");
+        link.href = announcement.linkUrl;
+        link.textContent = announcement.linkLabel || "Learn more →";
+        link.classList.remove("hidden");
+      }
+      document.getElementById("announcement-bar").classList.remove("hidden");
+    }
+
+    const renderLinkRow = (targetId, links) => {
+      const el = document.getElementById(targetId);
+      if (!el) return;
+      const valid = (Array.isArray(links) ? links : []).filter(
+        (l) => l && l.url && l.label
+      );
+      if (valid.length === 0) {
+        el.classList.add("hidden");
+        el.innerHTML = "";
+        return;
+      }
+      el.innerHTML = valid
+        .map(
+          (l) =>
+            `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)}</a>`
+        )
+        .join("");
+      el.classList.remove("hidden");
+    };
+
+    renderLinkRow("quick-links", data.quickLinks);
+    renderLinkRow("footer-links", data.navLinks);
+    renderLinkRow("footer-social", data.socialLinks);
+
+    if (data.footerNote) {
+      document.getElementById("footer-note-text").textContent = data.footerNote;
+    }
+
+    const contact = data.contact || {};
+    const contactBits = [];
+    if (contact.address) contactBits.push(escapeHtml(contact.address));
+    if (contact.email) {
+      contactBits.push(
+        `<a href="mailto:${escapeHtml(contact.email)}">${escapeHtml(contact.email)}</a>`
+      );
+    }
+    if (contact.phone) contactBits.push(escapeHtml(contact.phone));
+    const contactEl = document.getElementById("footer-contact");
+    if (contactBits.length > 0) {
+      contactEl.innerHTML = contactBits.join(" · ");
+      contactEl.classList.remove("hidden");
+    }
   } catch (err) {
     console.error("Failed to load event data:", err);
   }

@@ -136,5 +136,25 @@
       { "label": "Dec 5 (4:00–6:00 PM) · Felicitation & AGM", "embed": "https://www.youtube-nocookie.com/embed/MbPMzTJn4U8", "url": "https://www.youtube.com/live/MbPMzTJn4U8" }
     ]
   },
+  "announcement": {
+    "enabled": false,
+    "text": "Welcome to the 96th Annual Session of NASI · 3–5 December 2026",
+    "linkLabel": "",
+    "linkUrl": ""
+  },
+  "homeOptions": [
+    { "icon": "📋", "title": "Program Overview", "desc": "NIB Dialogue, Panelists, Schedule & Rounds" },
+    { "icon": "🎥", "title": "Live Conference", "desc": "Livestream, Active Round & Audience Q&A" },
+    { "icon": "💬", "title": "Feedback", "desc": "Speaker, Participant & Young Scientist Testimonials" }
+  ],
+  "quickLinks": [],
+  "navLinks": [],
+  "socialLinks": [],
+  "contact": {
+    "email": "",
+    "phone": "",
+    "address": "BHU & IIT (BHU), Varanasi"
+  },
+  "footerNote": "The National Academy of Sciences, India · 96th Annual Session & Symposium · Varanasi",
   "documents": []
 }

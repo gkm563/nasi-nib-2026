@@ -589,3 +589,205 @@ input:focus, select:focus, textarea:focus {
     font-size: 1.25rem;
   }
 }
+
+/* ---- Editable landing elements ---- */
+.announcement-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(126, 162, 255, 0.12);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+.announcement-bar a {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.quick-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card-inner);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.quick-links a:hover {
+  border-color: var(--accent);
+  background: #1b2740;
+}
+
+.footer-link-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.footer-link-row a {
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.82rem;
+}
+
+.footer-link-row a:hover {
+  text-decoration: underline;
+}
+
+.footer-contact {
+  margin-top: 8px;
+  font-size: 0.82rem;
+}
+
+.footer-contact a {
+  color: var(--accent);
+}
+
+/* ---- Admin console ---- */
+.db-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--card-inner);
+  color: var(--muted);
+}
+
+.db-badge.ok {
+  color: var(--green);
+  border-color: rgba(34, 197, 94, 0.4);
+}
+
+.db-badge.warn {
+  color: var(--danger);
+  border-color: rgba(248, 113, 113, 0.4);
+}
+
+.console-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px;
+  background: var(--card-inner);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin: 16px 0;
+}
+
+.console-tabs .seg-btn {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.admin-section {
+  display: grid;
+  gap: 12px;
+}
+
+.admin-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+.link-editor {
+  display: grid;
+  gap: 8px;
+}
+
+.link-row {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.link-row .remove-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--danger);
+  border-radius: 8px;
+  padding: 9px 12px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.link-row .remove-btn:hover {
+  border-color: var(--danger);
+}
+
+.row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.secondary-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--card-inner);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 9px 14px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+.secondary-btn:hover {
+  border-color: var(--accent);
+}
+
+.json-editor {
+  width: 100%;
+  min-height: 360px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  white-space: pre;
+}
+
+.tab-body {
+  display: grid;
+  gap: 16px;
+}
+
+@media (max-width: 640px) {
+  .link-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .link-row .remove-btn {
+    grid-column: 1 / -1;
+  }
+}

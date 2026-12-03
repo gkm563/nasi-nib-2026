@@ -12,6 +12,11 @@
 </head>
 <body>
   <div class="page-shell">
+    <div id="announcement-bar" class="announcement-bar hidden">
+      <span id="announcement-text"></span>
+      <a id="announcement-link" class="hidden" target="_blank" rel="noopener noreferrer"></a>
+    </div>
+
     <!-- Top Centered Crest + Title (Matches Check-in Design) -->
     <header class="hero-top">
       <img id="crest-logo" src="/assets/nasi-crest.png" alt="NASI Crest" class="crest-logo" />
@@ -28,7 +33,7 @@
       <p class="card-sub">96th Annual Session &amp; Symposium · BHU &amp; IIT (BHU), Varanasi</p>
 
       <div class="three-options" role="navigation" aria-label="Main Options">
-        <button type="button" class="option-btn" data-view="overview">
+        <button type="button" class="option-btn" data-view="overview" data-idx="0">
           <span class="option-icon">📋</span>
           <span class="option-text">
             <strong>Program Overview</strong>
@@ -37,7 +42,7 @@
           <span class="option-arrow">→</span>
         </button>
 
-        <button type="button" class="option-btn" data-view="live">
+        <button type="button" class="option-btn" data-view="live" data-idx="1">
           <span class="option-icon">🎥</span>
           <span class="option-text">
             <strong>Live Conference</strong>
@@ -46,7 +51,7 @@
           <span class="option-arrow">→</span>
         </button>
 
-        <button type="button" class="option-btn" data-view="feedback">
+        <button type="button" class="option-btn" data-view="feedback" data-idx="2">
           <span class="option-icon">💬</span>
           <span class="option-text">
             <strong>Feedback</strong>
@@ -55,6 +60,8 @@
           <span class="option-arrow">→</span>
         </button>
       </div>
+
+      <div id="quick-links" class="quick-links hidden"></div>
     </main>
 
     <!-- VIEW 1: PROGRAM OVERVIEW -->
@@ -260,7 +267,10 @@
     </section>
 
     <footer class="footer-note">
-      The National Academy of Sciences, India · 96th Annual Session &amp; Symposium · Varanasi
+      <p id="footer-note-text">The National Academy of Sciences, India · 96th Annual Session &amp; Symposium · Varanasi</p>
+      <div id="footer-contact" class="footer-contact hidden"></div>
+      <div id="footer-links" class="footer-link-row hidden"></div>
+      <div id="footer-social" class="footer-link-row hidden"></div>
     </footer>
   </div>
 
