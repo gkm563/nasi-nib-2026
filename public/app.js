@@ -271,9 +271,9 @@ function renderQuestions(roleKey) {
   });
 }
 
-document.querySelectorAll(".seg-btn").forEach((btn) => {
+document.querySelectorAll("#view-feedback .seg-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
-    document.querySelectorAll(".seg-btn").forEach((b) => b.classList.remove("active"));
+    document.querySelectorAll("#view-feedback .seg-btn").forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
     fbStatus.classList.add("hidden");
     renderQuestions(btn.dataset.role);
