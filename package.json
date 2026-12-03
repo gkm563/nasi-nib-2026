@@ -1,0 +1,18 @@
+{
+  "name": "nasi-nib-2026",
+  "version": "1.0.0",
+  "description": "Static web portal for the **Inaugural National Dialogue: Nurturing Institution Builders (NIB)** during the **96th Annual Session and Symposium of The National Academy of Sciences, India (NASI)** at BHU & IIT (BHU), Varanasi (3–5 December 2026).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "multer": "^2.5.0"
+  }
+}

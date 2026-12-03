@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NASI Annual Session 2026 | Nurturing Institution Builders (NIB)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Top Centered Crest + Title (Matches Check-in Design) -->
+    <header class="hero-top">
+      <img id="crest-logo" src="/assets/nasi-crest.png" alt="NASI Crest" class="crest-logo" />
+      <h1 id="site-title">NASI Annual Session 2026</h1>
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        <span id="status-pill-text">NIB Dialogue · 3 Dec 2026</span>
+      </div>
+    </header>
+
+    <!-- LANDING: ONLY 3 SIMPLE OPTIONS -->
+    <main id="landing-screen" class="center-card">
+      <h2 class="card-heading">Select an option</h2>
+      <p class="card-sub">96th Annual Session &amp; Symposium · BHU &amp; IIT (BHU), Varanasi</p>
+
+      <div class="three-options" role="navigation" aria-label="Main Options">
+        <button type="button" class="option-btn" data-view="overview">
+          <span class="option-icon">📋</span>
+          <span class="option-text">
+            <strong>Program Overview</strong>
+            <small>NIB Dialogue, Panelists, Schedule &amp; Rounds</small>
+          </span>
+          <span class="option-arrow">→</span>
+        </button>
+
+        <button type="button" class="option-btn" data-view="live">
+          <span class="option-icon">🎥</span>
+          <span class="option-text">
+            <strong>Live Conference</strong>
+            <small>Livestream, Active Round &amp; Audience Q&amp;A</small>
+          </span>
+          <span class="option-arrow">→</span>
+        </button>
+
+        <button type="button" class="option-btn" data-view="feedback">
+          <span class="option-icon">💬</span>
+          <span class="option-text">
+            <strong>Feedback</strong>
+            <small>Speaker, Participant &amp; Young Scientist Testimonials</small>
+          </span>
+          <span class="option-arrow">→</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- VIEW 1: PROGRAM OVERVIEW -->
+    <section id="view-overview" class="detail-panel hidden">
+      <div class="detail-topbar">
+        <button type="button" class="back-btn" data-back>← Back to options</button>
+        <span class="panel-tag">Program Overview</span>
+      </div>
+
+      <div class="panel-card">
+        <img id="crest-banner" src="/assets/nasi-bhu-banner.jpg" alt="NASI · BHU · IIT (BHU)" class="banner-img mb-16" />
+        <img id="dialogue-banner" src="/assets/nib-dialogue-banner.jpg" alt="Nurturing Institution Builders (NIB)" class="banner-img mb-20" />
+
+        <h2 id="dialogue-title">Nurturing Institution Builders (NIB)</h2>
+        <p id="dialogue-subtitle" class="accent-sub">A Leadership Initiative for Creating World-Class Institutions</p>
+        <p id="date-venue" class="meta-line"></p>
+
+        <blockquote id="premise-quote" class="premise-box"></blockquote>
+
+        <div class="two-col">
+          <div class="sub-box">
+            <h3>Leadership</h3>
+            <div id="leadership-list" class="stack-list"></div>
+          </div>
+          <div class="sub-box">
+            <h3>Distinguished Panelists</h3>
+            <ol id="panelists-list" class="clean-ol"></ol>
+          </div>
+        </div>
+
+        <div class="sub-box mt-16">
+          <h3>Session Flow (Total: 117 min)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>S.No</th>
+                  <th>Session Flow</th>
+                  <th>Time</th>
+                  <th>Lead / Panelists</th>
+                </tr>
+              </thead>
+              <tbody id="schedule-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="sub-box mt-16">
+          <h3>Panel Discussion Rounds</h3>
+          <div id="rounds-grid" class="rounds-grid"></div>
+        </div>
+
+        <div id="docs-box" class="sub-box mt-16 hidden">
+          <h3>Uploaded Documents &amp; Resources</h3>
+          <ul id="docs-list" class="docs-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: LIVE CONFERENCE -->
+    <section id="view-live" class="detail-panel hidden">
+      <div class="detail-topbar">
+        <button type="button" class="back-btn" data-back>← Back to options</button>
+        <span id="live-status-badge" class="panel-tag">Live Conference</span>
+      </div>
+
+      <div class="panel-card">
+        <h2>Live Conference — NIB Panel</h2>
+        <p class="muted mb-16">Watch the live session, track the active round, and submit questions for Audience Q&amp;A.</p>
+
+        <div id="stream-box" class="stream-box">
+          <div class="stream-empty">
+            <div class="play-badge">▶</div>
+            <h3>Stream Not Started Yet</h3>
+            <p class="muted">The live video feed will appear here once configured from the control portal.</p>
+            <a id="external-stream-link" href="#" target="_blank" rel="noopener noreferrer" class="primary-btn hidden">Open Stream Link</a>
+          </div>
+        </div>
+
+        <div class="two-col mt-16">
+          <div class="sub-box">
+            <h3>Session Progress</h3>
+            <ul id="live-tracker" class="tracker-list"></ul>
+          </div>
+
+          <div class="sub-box">
+            <h3>Audience Q&amp;A</h3>
+            <form id="qa-form" class="dark-form">
+              <label for="qa-name">Your Name &amp; Institution *</label>
+              <input id="qa-name" type="text" placeholder="e.g., Dr. A. Sharma, BHU" required />
+
+              <label for="qa-target">Directed To</label>
+              <select id="qa-target">
+                <option value="General / Any Panelist">General / Any Panelist</option>
+                <option value="Prof. Devang Khakhar (Chair)">Prof. Devang Khakhar (Chair)</option>
+                <option value="Dr. Deeksha Gupta (Co-Chair)">Dr. Deeksha Gupta (Co-Chair)</option>
+                <option value="Prof. P. Balaram">Prof. P. Balaram</option>
+                <option value="Prof. Manindra Agrawal">Prof. Manindra Agrawal</option>
+                <option value="Prof. Ajit Chaturvedi">Prof. Ajit Chaturvedi</option>
+                <option value="Prof. Sanghamitra Bandyopadhyay">Prof. Sanghamitra Bandyopadhyay</option>
+                <option value="Prof. Sourav Pal">Prof. Sourav Pal</option>
+              </select>
+
+              <label for="qa-question">Your Question *</label>
+              <textarea id="qa-question" rows="3" placeholder="Write your question for the panel..." required></textarea>
+
+              <button type="submit" class="primary-btn">Submit Question</button>
+              <p id="qa-status" class="form-msg hidden"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: FEEDBACK -->
+    <section id="view-feedback" class="detail-panel hidden">
+      <div class="detail-topbar">
+        <button type="button" class="back-btn" data-back>← Back to options</button>
+        <span class="panel-tag">Feedback &amp; Testimonials</span>
+      </div>
+
+      <div class="panel-card">
+        <h2>Share Your Testimonial &amp; Feedback</h2>
+        <p class="muted mb-16">Choose your category to answer the tailored NASI 96th Annual Session testimonial questions.</p>
+
+        <div class="seg-tabs" role="tablist">
+          <button type="button" class="seg-btn active" data-role="speaker">Speaker Testimonial</button>
+          <button type="button" class="seg-btn" data-role="participant">Participant Testimonial</button>
+          <button type="button" class="seg-btn" data-role="young_scientist">Young Scientist Testimonial</button>
+        </div>
+
+        <form id="feedback-form" class="dark-form">
+          <div class="two-col">
+            <div>
+              <label for="fb-name">Full Name *</label>
+              <input id="fb-name" type="text" placeholder="Enter your full name" required />
+            </div>
+            <div>
+              <label for="fb-affiliation">Institution / Affiliation *</label>
+              <input id="fb-affiliation" type="text" placeholder="e.g., BHU, IIT (BHU), NASI" required />
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div>
+              <label for="fb-email">Email (Optional)</label>
+              <input id="fb-email" type="email" placeholder="name@institution.ac.in" />
+            </div>
+            <div>
+              <label for="fb-rating">Overall Rating</label>
+              <select id="fb-rating">
+                <option value="5 - Excellent">5 / 5 — Excellent</option>
+                <option value="4 - Very Good">4 / 5 — Very Good</option>
+                <option value="3 - Good">3 / 5 — Good</option>
+                <option value="2 - Fair">2 / 5 — Fair</option>
+                <option value="1 - Needs Improvement">1 / 5 — Needs Improvement</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="dynamic-questions" class="questions-box"></div>
+
+          <button type="submit" class="primary-btn">Submit Testimonial</button>
+          <p id="fb-status" class="form-msg hidden"></p>
+        </form>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      The National Academy of Sciences, India · 96th Annual Session &amp; Symposium · Varanasi
+    </footer>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

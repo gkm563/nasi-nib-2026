@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NASI NIB 2026 — Control Console</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero-top">
+      <img src="/assets/nasi-crest.png" alt="NASI Crest" class="crest-logo" />
+      <h1>NASI Event Control Console</h1>
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        <span>Rate-Limited Protected Desk</span>
+      </div>
+    </header>
+
+    <!-- PIN Lock Screen -->
+    <main id="pin-screen" class="center-card">
+      <h2 class="card-heading">Enter Access PIN</h2>
+      <p class="card-sub">Authorized organizers only. Max 5 failed attempts per 15 minutes.</p>
+      <form id="pin-form" class="dark-form">
+        <div>
+          <label for="pin-input">6-Digit Access PIN</label>
+          <input id="pin-input" type="password" inputmode="numeric" placeholder="••••••" required />
+        </div>
+        <button type="submit" class="primary-btn">Unlock Console</button>
+        <p id="pin-error" class="form-msg error hidden"></p>
+      </form>
+    </main>
+
+    <!-- Unlocked Console -->
+    <section id="console-screen" class="detail-panel hidden">
+      <div class="detail-topbar">
+        <a href="/" class="back-btn" style="text-decoration:none;">← View Public Page</a>
+        <button id="logout-btn" type="button" class="back-btn">Lock Console</button>
+      </div>
+
+      <div class="two-col">
+        <!-- Live & Overview Controls -->
+        <div class="panel-card">
+          <h2>Live &amp; Program Settings</h2>
+          <form id="event-form" class="dark-form mt-16">
+            <div>
+              <label for="c-pill">Header Status Pill</label>
+              <input id="c-pill" type="text" />
+            </div>
+            <div>
+              <label for="c-live-status">Live Conference Status</label>
+              <input id="c-live-status" type="text" placeholder="e.g., Live Now · 3 Dec 2026" />
+            </div>
+            <div>
+              <label for="c-embed">Stream Embed URL (YouTube / Vimeo / Webcast)</label>
+              <input id="c-embed" type="url" placeholder="https://www.youtube.com/embed/..." />
+            </div>
+            <div>
+              <label for="c-ext">External Stream Link (Optional fallback)</label>
+              <input id="c-ext" type="url" placeholder="https://youtube.com/live/..." />
+            </div>
+            <div>
+              <label for="c-step">Active Session Step (1–8)</label>
+              <input id="c-step" type="number" min="1" max="8" value="1" />
+            </div>
+            <div>
+              <label for="c-venue">Date &amp; Venue</label>
+              <input id="c-venue" type="text" />
+            </div>
+            <div>
+              <label for="c-premise">Panel Premise</label>
+              <textarea id="c-premise" rows="3"></textarea>
+            </div>
+            <button type="submit" class="primary-btn">Save Changes</button>
+            <p id="event-save-msg" class="form-msg hidden"></p>
+          </form>
+        </div>
+
+        <!-- Upload Banner / Document -->
+        <div class="panel-card">
+          <h2>Upload Banner or Document</h2>
+          <form id="upload-form" class="dark-form mt-16">
+            <div>
+              <label for="u-kind">Upload Type</label>
+              <select id="u-kind">
+                <option value="banner">Replace Dialogue Banner (JPG/PNG/WEBP)</option>
+                <option value="document">Add Program Document / PDF</option>
+              </select>
+            </div>
+            <div>
+              <label for="u-title">Document Title (for PDF/Document)</label>
+              <input id="u-title" type="text" placeholder="e.g., NIB 2026 Brochure" />
+            </div>
+            <div>
+              <label for="u-file">Select File (Max 10 MB)</label>
+              <input id="u-file" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf" required />
+            </div>
+            <button type="submit" class="primary-btn">Upload File</button>
+            <p id="upload-msg" class="form-msg hidden"></p>
+          </form>
+
+          <hr style="border:0;border-top:1px solid var(--border);margin:24px 0;" />
+
+          <h2>Submissions (Q&amp;A &amp; Feedback)</h2>
+          <p class="muted" id="subs-summary">Loading...</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;">
+            <button id="refresh-subs" type="button" class="back-btn">Refresh</button>
+            <button id="export-subs" type="button" class="primary-btn">Export JSON</button>
+          </div>
+          <div id="subs-preview" class="stack-list mt-16" style="max-height:320px;overflow:auto;"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    let token = sessionStorage.getItem("nib_console_token") || "";
+    let cachedSubs = null;
+
+    const pinScreen = document.getElementById("pin-screen");
+    const consoleScreen = document.getElementById("console-screen");
+    const pinError = document.getElementById("pin-error");
+
+    function setUnlocked(unlocked) {
+      pinScreen.classList.toggle("hidden", unlocked);
+      consoleScreen.classList.toggle("hidden", !unlocked);
+      if (unlocked) {
+        loadCurrentEvent();
+        loadSubmissions();
+      }
+    }
+
+    if (token) setUnlocked(true);
+
+    document.getElementById("pin-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      pinError.classList.add("hidden");
+      const pin = document.getElementById("pin-input").value.trim();
+
+      const res = await fetch("/api/console/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ pin })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        pinError.textContent = data.error || "Invalid PIN";
+        pinError.classList.remove("hidden");
+        return;
+      }
+      token = data.token;
+      sessionStorage.setItem("nib_console_token", token);
+      document.getElementById("pin-input").value = "";
+      setUnlocked(true);
+    });
+
+    document.getElementById("logout-btn").addEventListener("click", () => {
+      sessionStorage.removeItem("nib_console_token");
+      token = "";
+      setUnlocked(false);
+    });
+
+    async function loadCurrentEvent() {
+      const res = await fetch("/api/public/event");
+      const d = await res.json();
+      document.getElementById("c-pill").value = d.statusPill || "";
+      document.getElementById("c-live-status").value = d.live?.status || "";
+      document.getElementById("c-embed").value = d.live?.streamEmbedUrl || "";
+      document.getElementById("c-ext").value = d.live?.streamExternalUrl || "";
+      document.getElementById("c-step").value = d.live?.activeStep || 1;
+      document.getElementById("c-venue").value = d.dateVenue || "";
+      document.getElementById("c-premise").value = d.premise || "";
+    }
+
+    document.getElementById("event-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("event-save-msg");
+      msg.classList.add("hidden");
+      msg.classList.remove("error");
+
+      const body = {
+        statusPill: document.getElementById("c-pill").value.trim(),
+        dateVenue: document.getElementById("c-venue").value.trim(),
+        premise: document.getElementById("c-premise").value.trim(),
+        live: {
+          status: document.getElementById("c-live-status").value.trim(),
+          streamEmbedUrl: document.getElementById("c-embed").value.trim(),
+          streamExternalUrl: document.getElementById("c-ext").value.trim(),
+          activeStep: Number(document.getElementById("c-step").value || 1)
+        }
+      };
+
+      const res = await fetch("/api/console/event", {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${token}`
+        },
+        body: JSON.stringify(body)
+      });
+      if (res.status === 401) {
+        document.getElementById("logout-btn").click();
+        return;
+      }
+      if (!res.ok) {
+        msg.textContent = "Failed to save changes.";
+        msg.classList.add("error");
+      } else {
+        msg.textContent = "Saved and published to public page!";
+      }
+      msg.classList.remove("hidden");
+    });
+
+    document.getElementById("upload-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("upload-msg");
+      msg.classList.add("hidden");
+      msg.classList.remove("error");
+
+      const fd = new FormData();
+      fd.append("kind", document.getElementById("u-kind").value);
+      fd.append("title", document.getElementById("u-title").value.trim());
+      fd.append("file", document.getElementById("u-file").files[0]);
+
+      const res = await fetch("/api/console/upload", {
+        method: "POST",
+        headers: { "Authorization": `Bearer ${token}` },
+        body: fd
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        msg.textContent = data.error || "Upload failed.";
+        msg.classList.add("error");
+      } else {
+        msg.textContent = `Uploaded: ${data.url}`;
+        document.getElementById("upload-form").reset();
+      }
+      msg.classList.remove("hidden");
+    });
+
+    async function loadSubmissions() {
+      const res = await fetch("/api/console/submissions", {
+        headers: { "Authorization": `Bearer ${token}` }
+      });
+      if (res.status === 401) {
+        document.getElementById("logout-btn").click();
+        return;
+      }
+      cachedSubs = await res.json();
+      const qaCount = cachedSubs.qa?.length || 0;
+      const fbCount = cachedSubs.feedback?.length || 0;
+      document.getElementById("subs-summary").textContent = `${qaCount} Q&A questions · ${fbCount} Testimonials`;
+
+      const items = [
+        ...(cachedSubs.qa || []).slice(0, 5).map((q) => `<div class="sub-box"><strong>Q&amp;A: ${q.name}</strong><br/><small class="muted">${q.question}</small></div>`),
+        ...(cachedSubs.feedback || []).slice(0, 5).map((f) => `<div class="sub-box"><strong>${f.track}: ${f.name}</strong><br/><small class="muted">${f.affiliation} · ${f.rating}</small></div>`)
+      ];
+      document.getElementById("subs-preview").innerHTML = items.join("") || `<p class="muted">No submissions yet.</p>`;
+    }
+
+    document.getElementById("refresh-subs").addEventListener("click", loadSubmissions);
+    document.getElementById("export-subs").addEventListener("click", () => {
+      if (!cachedSubs) return;
+      const blob = new Blob([JSON.stringify(cachedSubs, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "nasi-nib-2026-submissions.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>

@@ -1,16 +1,20 @@
 # NASI 96th Annual Session & Symposium — Nurturing Institution Builders (NIB) 2026
 
-Static web portal for the **Inaugural National Dialogue: Nurturing Institution Builders (NIB)** during the **96th Annual Session and Symposium of The National Academy of Sciences, India (NASI)** at BHU & IIT (BHU), Varanasi (3–5 December 2026).
+Dark-navy portal with a 3-option public landing page (**Program Overview**, **Live Conference**, **Feedback**) and a rate-limited, non-guessable organizer control console.
 
 ## Features
-- **Program Overview**: Event banners, Patron/Convenor/Co-Convenor details, Date & Venue, Distinguished Panelists, 117-minute Session Flow table, and Panel Rounds 1–4 guiding questions.
-- **Live Conference**: Livestream embed container (`CONFIG.streamEmbedUrl` in `app.js`), interactive Session Flow tracker, and Audience Q&A submission box.
-- **Feedback & Testimonials**: Role-based testimonial form supporting:
-  - *NASI Annual Session — Speaker Testimonial*
-  - *NASI Annual Session — Participant Testimonial*
-  - *NASI Young Scientist — Testimonial Interview*
+- **Public Landing (`/`)**: Opens directly to 3 clean options matching the NASI 2026 dark-navy UI.
+  1. **Program Overview**: Event banners, leadership (Patron, Convenor, Co-Convenor), 5 panelists, 117-min schedule, Rounds 1–4, and uploaded documents.
+  2. **Live Conference**: Livestream embed, live session progress tracker, and Audience Q&A submission.
+  3. **Feedback**: Role-based testimonials (**Speaker**, **Participant**, **Young Scientist**) with tailored NASI questions.
+- **Secret Control Console (`/nib-console-9x4k` by default)**:
+  - Non-guessable route (`CONSOLE_PATH` env var; `/admin`, `/desk`, `/login` return `404`).
+  - **Rate-limited PIN auth** (`express-rate-limit`: max 5 failed attempts per 15 min per IP -> HTTP `429`).
+  - Update Live Stream URL, active session round, Program Overview text, upload banners/PDFs, and export Q&A + Testimonials as JSON.
 
-## Deploying to GitHub Pages
-1. Create a new repository on GitHub (e.g. `nasi-nib-2026`) and push this repo.
-2. Go to **Settings → Pages → Build and deployment → Deploy from a branch** (`main` / `/ (root)`).
-3. To enable a livestream or remote feedback webhook, update `CONFIG` at the top of `app.js`.
+## Run Locally
+```bash
+npm install
+npm start
+```
+Set `CONSOLE_PATH` and `CONSOLE_PIN` via environment variables (see `.env.example`) before deploying to Render, Railway, Fly.io, or a VPS.

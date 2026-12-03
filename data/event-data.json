@@ -1,0 +1,64 @@
+{
+  "eyebrow": "THE NATIONAL ACADEMY OF SCIENCES, INDIA",
+  "title": "NASI Annual Session 2026",
+  "subtitle": "96th Annual Session & Symposium · NASI Reliance Innovation Fellowship 2026 · 3–5 December 2026 · BHU & IIT (BHU), Varanasi",
+  "statusPill": "NIB Dialogue · 3 Dec 2026",
+  "crestLogo": "/assets/nasi-crest.png",
+  "crestBanner": "/assets/nasi-bhu-banner.jpg",
+  "dialogueBanner": "/assets/nib-dialogue-banner.jpg",
+  "dialogueTitle": "Nurturing Institution Builders (NIB)",
+  "dialogueSubtitle": "A Leadership Initiative for Creating World-Class Institutions",
+  "dateVenue": "3 December 2026 · 5:30 – 7:30 PM IST · Hotel Ramada by Wyndham Varanasi Katesar, Ramnagar Road",
+  "premise": "Nurturing Institution Builders is built on one premise: world-class institutions don’t emerge from policy or funding alone. They’re made by people who choose to build them. Today’s panel asks what those builders need, in culture, people and systems, to succeed in an AI-shaped, sovereignty-minded India.",
+  "leadership": [
+    { "role": "Patron", "name": "Prof. Vinod Kumar Singh", "detail": "President – NASI" },
+    { "role": "Convenor & Chair", "name": "Professor Devang Khakhar", "detail": "IIT Bombay · Vice President, NASI" },
+    { "role": "Co-Convenor & Co-Chair", "name": "Dr. Deeksha Gupta", "detail": "Director, Global Strategy for Society Programs (GSSP), American Chemical Society (ACSII)" }
+  ],
+  "panelists": [
+    "Professor P. Balaram",
+    "Professor Manindra Agrawal",
+    "Professor Ajit Chaturvedi",
+    "Professor Sanghamitra Bandyopadhyay",
+    "Professor Sourav Pal"
+  ],
+  "schedule": [
+    { "sno": 1, "flow": "Introduction of Chairperson and Panelists + Context Setting", "time": "8 min", "lead": "Dr. Deeksha Gupta (Co-Chair)" },
+    { "sno": 2, "flow": "Opening Remarks by Chairperson", "time": "8 min", "lead": "Prof. Devang Khakhar (Chair)" },
+    { "sno": 3, "flow": "Round 1: Culture, people and systems (4 mins each)", "time": "20 min", "lead": "Panelists (5)" },
+    { "sno": 4, "flow": "Round 2: What goes into making a builder (4 mins each)", "time": "20 min", "lead": "Panelists (5)" },
+    { "sno": 5, "flow": "Round 3: Key personas an institution needs (4 mins each)", "time": "20 min", "lead": "Panelists (5)" },
+    { "sno": 6, "flow": "Round 4: Closing reflection (~2 mins each)", "time": "10 min", "lead": "Panelists (5)" },
+    { "sno": 7, "flow": "Audience Q&A", "time": "25 min", "lead": "Prof. Devang Khakhar / Dr. Deeksha Gupta" },
+    { "sno": 8, "flow": "Closing Remarks & Group Photo (5 min + 1 min)", "time": "6 min", "lead": "Prof. Devang Khakhar / Dr. Deeksha Gupta" }
+  ],
+  "rounds": [
+    {
+      "tag": "Round 1 · 5 mins each",
+      "title": "Culture, people and systems",
+      "prompt": "What cultural traits distinguish a world-class institution from a merely well-funded one (psychological safety, meritocracy, a bias to action, comfort with dissent)? What does it take to transform an institution that already has history, legacy and inertia? What should a leader never try to change?"
+    },
+    {
+      "tag": "Round 2 · 5 mins each",
+      "title": "What goes into making a builder",
+      "prompt": "Can institution-building be taught, or is it only learned by doing? What would a serious apprenticeship look like? What early experiences made you a builder: a mentor, a failure, a role with real responsibility at a young age? How do you build resilience in builders? Institution-building is a long, lonely and often thankless path."
+    },
+    {
+      "tag": "Round 3 · 5 mins each",
+      "title": "Key personas an institution needs",
+      "prompt": "Which persona is most underrepresented in Indian institutions today, and what does that absence cost us? Scientists often become institutional leaders by default after seniority. What goes wrong when a great scientist is made a poor administrator, and how can we design alternatives?"
+    },
+    {
+      "tag": "Round 4 · 2 mins each",
+      "title": "Closing reflection",
+      "prompt": "How to identify the right talent? How should we recognize and reward institution building, which is rarely visible in citations or promotions? When you look at a young scientist or professional, what signals tell you, “this person could build an institution” rather than “this person will be an excellent individual contributor”?"
+    }
+  ],
+  "live": {
+    "status": "Upcoming · 3 Dec 2026, 5:30 PM IST",
+    "streamEmbedUrl": "",
+    "streamExternalUrl": "",
+    "activeStep": 1
+  },
+  "documents": []
+}
