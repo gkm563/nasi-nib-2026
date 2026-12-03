@@ -8,18 +8,23 @@ const multer = require("multer");
 const app = express();
 app.set("trust proxy", 1);
 
+const IS_VERCEL = Boolean(process.env.VERCEL);
 const PORT = Number(process.env.PORT) || 3000;
 const CONSOLE_PATH = process.env.CONSOLE_PATH || "/nib-console-9x4k";
 const CONSOLE_PIN = String(process.env.CONSOLE_PIN || "896828");
 
-const DATA_DIR = path.join(__dirname, "data");
+const SEED_EVENT_FILE = path.join(__dirname, "data", "event-data.json");
+const DATA_DIR = IS_VERCEL ? path.join("/tmp", "nasi-nib-data") : path.join(__dirname, "data");
 const EVENT_FILE = path.join(DATA_DIR, "event-data.json");
 const SUBMISSIONS_FILE = path.join(DATA_DIR, "submissions.json");
-const UPLOADS_DIR = path.join(__dirname, "public", "uploads");
+const UPLOADS_DIR = IS_VERCEL ? path.join("/tmp", "nasi-nib-uploads") : path.join(__dirname, "public", "uploads");
 
 fs.mkdirSync(DATA_DIR, { recursive: true });
 fs.mkdirSync(UPLOADS_DIR, { recursive: true });
 
+if (!fs.existsSync(EVENT_FILE) && fs.existsSync(SEED_EVENT_FILE)) {
+  fs.copyFileSync(SEED_EVENT_FILE, EVENT_FILE);
+}
 if (!fs.existsSync(SUBMISSIONS_FILE)) {
   fs.writeFileSync(SUBMISSIONS_FILE, JSON.stringify({ qa: [], feedback: [] }, null, 2));
 }
@@ -94,7 +99,8 @@ app.use(["/admin", "/admin.html", "/desk", "/login", "/dashboard"], (_req, res) 
   res.status(404).send("Not Found");
 });
 
-// Serve static public assets
+// Serve static public assets and /tmp uploads on Vercel
+app.use("/uploads", express.static(UPLOADS_DIR));
 app.use(express.static(path.join(__dirname, "public")));
 
 // Serve secret non-guessable control portal
@@ -233,7 +239,11 @@ app.use((err, _req, res, _next) => {
   res.status(400).json({ error: err.message || "Bad request" });
 });
 
-app.listen(PORT, () => {
-  console.log(`NASI NIB 2026 server running on http://localhost:${PORT}`);
-  console.log(`Control portal path: ${CONSOLE_PATH}`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`NASI NIB 2026 server running on http://localhost:${PORT}`);
+    console.log(`Control portal path: ${CONSOLE_PATH}`);
+  });
+}
+
+module.exports = app;
