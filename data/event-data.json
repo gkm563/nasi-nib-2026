@@ -3,6 +3,45 @@
   "title": "NASI Annual Session 2026",
   "subtitle": "96th Annual Session & Symposium · NASI Reliance Innovation Fellowship 2026 · 3–5 December 2026 · BHU & IIT (BHU), Varanasi",
   "statusPill": "96th Annual Session · 3–5 Dec 2026",
+  "programPdf": { "url": "", "label": "Open Program PDF" },
+  "feedbackForm": {
+    "url": "",
+    "note": "Feedback for the 96th Annual Session is collected through the official NASI Google Form."
+  },
+  "livePrograms": [
+    {
+      "title": "NIB Dialogue — Nurturing Institution Builders",
+      "speaker": "Prof. Devang Khakhar & Dr. Deeksha Gupta",
+      "start": "2026-12-03T17:30:00+05:30",
+      "end": "2026-12-03T19:30:00+05:30",
+      "embed": "https://www.youtube-nocookie.com/embed/tZBtkqmL6_0",
+      "url": "https://www.youtube.com/live/tZBtkqmL6_0"
+    },
+    {
+      "title": "Scientific Session — Day 2",
+      "speaker": "Invited Speakers & NASI Fellows",
+      "start": "2026-12-04T09:30:00+05:30",
+      "end": "2026-12-04T17:30:00+05:30",
+      "embed": "https://www.youtube-nocookie.com/embed/sZ6S3q-EuWc",
+      "url": "https://www.youtube.com/live/sZ6S3q-EuWc"
+    },
+    {
+      "title": "Scientific Session — Day 3",
+      "speaker": "Young Scientist Talks & Innovation Fellows",
+      "start": "2026-12-05T09:30:00+05:30",
+      "end": "2026-12-05T15:30:00+05:30",
+      "embed": "https://www.youtube-nocookie.com/embed/gXbhIBevDJw",
+      "url": "https://www.youtube.com/live/gXbhIBevDJw"
+    },
+    {
+      "title": "Felicitation & Annual General Meeting",
+      "speaker": "NASI Leadership",
+      "start": "2026-12-05T16:00:00+05:30",
+      "end": "2026-12-05T18:00:00+05:30",
+      "embed": "https://www.youtube-nocookie.com/embed/MbPMzTJn4U8",
+      "url": "https://www.youtube.com/live/MbPMzTJn4U8"
+    }
+  ],
   "crestLogo": "/assets/nasi-crest.png",
   "crestBanner": "/assets/nasi-bhu-banner.jpg",
   "dialogueBanner": "/assets/nib-dialogue-banner.jpg",

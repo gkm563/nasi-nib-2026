@@ -1,41 +1,3 @@
-const TESTIMONIAL_QUESTIONS = {
-  speaker: {
-    title: "NASI Annual Session — Speaker Testimonial",
-    questions: [
-      "How would you describe your experience participating in the 96th Annual Session of NASI?",
-      "What made the scientific discussions or interactions at this event particularly meaningful to you?",
-      "How important are platforms like NASI's Annual Session in bringing together scientists from different disciplines and institutions?",
-      "What role do you think NASI can play in connecting scientific research with India's wider societal and developmental priorities?",
-      "What message would you like to share with young researchers and students who are aspiring to contribute to Indian science?"
-    ]
-  },
-  participant: {
-    title: "NASI Annual Session — Participant Testimonial",
-    questions: [
-      "Could you briefly introduce yourself and tell us what brought you to the NASI Annual Session?",
-      "Which session, discussion or interaction did you find most valuable?",
-      "What is one idea or learning from the event that you will carry forward in your research or professional journey?",
-      "Did the event help you connect with scientists, discover new research areas or explore collaboration opportunities?",
-      "How would you describe the value of attending a scientific gathering like NASI's Annual Session?",
-      "Would you recommend NASI's scientific programmes to other students or researchers? Why?"
-    ]
-  },
-  young_scientist: {
-    title: "NASI Young Scientist — Testimonial Interview",
-    questions: [
-      "Could you briefly introduce yourself, your institution and your research area?",
-      "What scientific question or problem are you trying to address through your research?",
-      "What inspired you to work on this particular research problem?",
-      "What is the most interesting or promising aspect of your research that you would like people to understand?",
-      "What has been the biggest challenge in your research journey so far, and what has it taught you?",
-      "What does being selected to present at the NASI Young Scientist Talks mean to you?",
-      "How do you see your research contributing to science, society or India's future scientific priorities?",
-      "What opportunities do platforms like NASI create for young researchers to interact with senior scientists and the wider scientific community?",
-      "What advice would you give to students and early-career researchers who are beginning their own research journey?"
-    ]
-  }
-};
-
 const landingScreen = document.getElementById("landing-screen");
 const views = {
   overview: document.getElementById("view-overview"),
@@ -80,6 +42,130 @@ document.querySelectorAll(".ov-tab").forEach((btn) => {
   });
 });
 
+// ---- Live programs: automatic Upcoming -> Live -> Completed ----
+let livePrograms = [];
+let liveManualTitle = null;
+let liveTimerStarted = false;
+
+const IST_TIME = new Intl.DateTimeFormat("en-IN", {
+  day: "numeric",
+  month: "short",
+  hour: "numeric",
+  minute: "2-digit",
+  hour12: true,
+  timeZone: "Asia/Kolkata"
+});
+
+function fmtStamp(iso) {
+  if (!iso) return "Time TBA";
+  const d = new Date(iso);
+  return isNaN(d) ? "Time TBA" : IST_TIME.format(d);
+}
+
+function fmtRange(p) {
+  const s = fmtStamp(p.start);
+  const e = fmtStamp(p.end);
+  return e === "Time TBA" ? `${s} IST` : `${s} – ${e} IST`;
+}
+
+function statusOf(p, now) {
+  const s = Date.parse(p.start);
+  const e = Date.parse(p.end);
+  if (!isFinite(s)) return "upcoming";
+  if (now < s) return "upcoming";
+  if (!isFinite(e) || now < e) return "ongoing";
+  return "completed";
+}
+
+function renderStreamPlayer() {
+  const box = document.getElementById("stream-box");
+  if (!box) return;
+  const now = Date.now();
+  const ongoing = livePrograms.filter((p) => statusOf(p, now) === "ongoing");
+  const pick =
+    ongoing.find((p) => p.title === liveManualTitle && p.embed) ||
+    ongoing.find((p) => p.embed);
+
+  if (pick) {
+    if (box.dataset.src !== pick.embed) {
+      box.dataset.src = pick.embed;
+      box.innerHTML = `<iframe src="${escapeHtml(pick.embed)}" title="${escapeHtml(pick.title)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+    }
+    return;
+  }
+
+  box.dataset.src = "";
+  const next = livePrograms
+    .filter((p) => statusOf(p, now) === "upcoming")
+    .sort((a, b) => Date.parse(a.start) - Date.parse(b.start))[0];
+  box.innerHTML = `
+    <div class="stream-empty">
+      <div class="play-badge">▶</div>
+      <h3>No Session Live Right Now</h3>
+      <p class="muted">The stream appears here automatically when a program goes live.</p>
+      ${next ? `<p class="muted" style="margin:8px 0 0;">Next up: <strong>${escapeHtml(next.title)}</strong> · ${escapeHtml(fmtStamp(next.start))} IST</p>` : ""}
+    </div>`;
+}
+
+function liveCard(p, idx, status) {
+  const badge =
+    status === "ongoing"
+      ? '<span class="pill live-pill">● Live now</span>'
+      : status === "upcoming"
+      ? '<span class="pill">Upcoming</span>'
+      : '<span class="pill">Completed</span>';
+  const actions = [];
+  if (status === "ongoing") {
+    if (p.embed) {
+      actions.push(`<button type="button" class="secondary-btn" data-watch="${idx}">Watch here</button>`);
+    }
+    if (p.url) {
+      actions.push(`<a class="secondary-btn" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">Open stream ↗</a>`);
+    }
+  } else if (status === "completed" && p.url) {
+    actions.push(`<a class="secondary-btn" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">Open recording ↗</a>`);
+  }
+  return `
+    <div class="round-item live-card">
+      ${badge}
+      <h4>${escapeHtml(p.title)}</h4>
+      ${p.speaker ? `<p class="muted" style="margin:0 0 4px;">${escapeHtml(p.speaker)}</p>` : ""}
+      <p class="muted" style="margin:0 0 8px;">${escapeHtml(fmtRange(p))}</p>
+      ${actions.length ? `<div class="row-actions">${actions.join("")}</div>` : ""}
+    </div>`;
+}
+
+function renderLiveSections() {
+  const now = Date.now();
+  const groups = { ongoing: [], upcoming: [], completed: [] };
+  livePrograms.forEach((p, idx) => groups[statusOf(p, now)].push({ p, idx }));
+
+  const emptyText = {
+    ongoing: "No session is live right now.",
+    upcoming: "No upcoming programs.",
+    completed: "No completed programs yet."
+  };
+  ["ongoing", "upcoming", "completed"].forEach((key) => {
+    const el = document.getElementById(`live-${key}-list`);
+    if (!el) return;
+    el.innerHTML = groups[key].length
+      ? groups[key].map(({ p, idx }) => liveCard(p, idx, key)).join("")
+      : `<p class="admin-note" style="margin:0;">${emptyText[key]}</p>`;
+  });
+
+  document.querySelectorAll("[data-watch]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const p = livePrograms[Number(btn.dataset.watch)];
+      if (!p || !p.embed) return;
+      liveManualTitle = p.title;
+      renderStreamPlayer();
+      document.getElementById("stream-box").scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  });
+
+  renderStreamPlayer();
+}
+
 // Load event data from backend
 async function loadEventData() {
   try {
@@ -96,6 +182,29 @@ async function loadEventData() {
     if (data.dialogueSubtitle) document.getElementById("dialogue-subtitle").textContent = data.dialogueSubtitle;
     if (data.dateVenue) document.getElementById("date-venue").textContent = data.dateVenue;
     if (data.premise) document.getElementById("premise-quote").textContent = `“${data.premise}”`;
+
+    // Program PDF (admin-managed link)
+    const pdf = data.programPdf || {};
+    if (pdf.url) {
+      const pdfLink = document.getElementById("program-pdf-link");
+      pdfLink.href = pdf.url;
+      pdfLink.textContent = pdf.label || "Open Program PDF";
+      document.getElementById("program-pdf-box").classList.remove("hidden");
+    }
+
+    // Feedback Google Form (admin-managed link)
+    const fb = data.feedbackForm || {};
+    if (fb.note) document.getElementById("feedback-note").textContent = fb.note;
+    const fbLink = document.getElementById("feedback-form-link");
+    const fbSoon = document.getElementById("feedback-unavailable");
+    if (fb.url) {
+      fbLink.href = fb.url;
+      fbLink.classList.remove("hidden");
+      fbSoon.classList.add("hidden");
+    } else {
+      fbLink.classList.add("hidden");
+      fbSoon.classList.remove("hidden");
+    }
 
     if (Array.isArray(data.leadership)) {
       document.getElementById("leadership-list").innerHTML = data.leadership
@@ -182,39 +291,14 @@ async function loadEventData() {
       document.getElementById("live-status-badge").textContent = data.live.status;
     }
 
-    const setStreamView = (embedUrl, extUrl) => {
-      const box = document.getElementById("stream-box");
-      if (embedUrl) {
-        box.innerHTML = `<iframe src="${escapeHtml(embedUrl)}" title="NASI Live Conference" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
-      } else {
-        box.innerHTML = `
-          <div class="stream-empty">
-            <div class="play-badge">▶</div>
-            <h3>Watch Live on NASI YouTube</h3>
-            <p class="muted">Click below to open this session's official livestream.</p>
-            ${extUrl ? `<a href="${escapeHtml(extUrl)}" target="_blank" rel="noopener noreferrer" class="primary-btn">Open Stream Link</a>` : ""}
-          </div>
-        `;
-      }
-    };
-
-    const streams = Array.isArray(data.live?.streams) ? data.live.streams : [];
-    const switcher = document.getElementById("stream-switcher");
-    if (streams.length > 0 && switcher) {
-      switcher.innerHTML = streams
-        .map((st, idx) => `<button type="button" class="seg-btn st-btn ${idx === 0 ? "active" : ""}" data-idx="${idx}">${escapeHtml(st.label)}</button>`)
-        .join("");
-      switcher.querySelectorAll(".st-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          switcher.querySelectorAll(".st-btn").forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          const s = streams[Number(btn.dataset.idx)];
-          setStreamView(s.embed, s.url);
-        });
-      });
+    livePrograms = Array.isArray(data.livePrograms)
+      ? data.livePrograms.filter((p) => p && p.title)
+      : [];
+    renderLiveSections();
+    if (!liveTimerStarted) {
+      liveTimerStarted = true;
+      setInterval(renderLiveSections, 20000);
     }
-
-    setStreamView(data.live?.streamEmbedUrl, data.live?.streamExternalUrl);
 
     // ---- Editable landing content ----
     const homeOptions = Array.isArray(data.homeOptions) ? data.homeOptions : [];
@@ -318,72 +402,6 @@ qaForm.addEventListener("submit", async (e) => {
     qaStatus.textContent = err.message;
     qaStatus.classList.add("error");
     qaStatus.classList.remove("hidden");
-  }
-});
-
-// Feedback Role Selector & Submit
-let currentRole = "speaker";
-const dynamicQuestionsEl = document.getElementById("dynamic-questions");
-const fbForm = document.getElementById("feedback-form");
-const fbStatus = document.getElementById("fb-status");
-
-function renderQuestions(roleKey) {
-  currentRole = roleKey;
-  const set = TESTIMONIAL_QUESTIONS[roleKey];
-  dynamicQuestionsEl.innerHTML = `<h3 style="margin:0;">${set.title}</h3>`;
-  set.questions.forEach((qText, idx) => {
-    const id = `q-${roleKey}-${idx + 1}`;
-    const div = document.createElement("div");
-    div.innerHTML = `<label for="${id}">${idx + 1}. ${escapeHtml(qText)}</label><textarea id="${id}" rows="3" placeholder="Write your response..."></textarea>`;
-    dynamicQuestionsEl.appendChild(div);
-  });
-}
-
-document.querySelectorAll("#view-feedback .seg-btn").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll("#view-feedback .seg-btn").forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-    fbStatus.classList.add("hidden");
-    renderQuestions(btn.dataset.role);
-  });
-});
-
-renderQuestions("speaker");
-
-fbForm.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  fbStatus.classList.add("hidden");
-  fbStatus.classList.remove("error");
-
-  const set = TESTIMONIAL_QUESTIONS[currentRole];
-  const responses = set.questions.map((qText, idx) => ({
-    question: qText,
-    answer: document.getElementById(`q-${currentRole}-${idx + 1}`).value.trim()
-  }));
-
-  const payload = {
-    track: set.title,
-    name: document.getElementById("fb-name").value.trim(),
-    affiliation: document.getElementById("fb-affiliation").value.trim(),
-    email: document.getElementById("fb-email").value.trim(),
-    rating: document.getElementById("fb-rating").value,
-    responses
-  };
-
-  try {
-    const res = await fetch("/api/public/feedback", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
-    });
-    if (!res.ok) throw new Error("Could not submit feedback.");
-    fbForm.reset();
-    fbStatus.textContent = "Thank you! Your testimonial has been recorded.";
-    fbStatus.classList.remove("hidden");
-  } catch (err) {
-    fbStatus.textContent = err.message;
-    fbStatus.classList.add("error");
-    fbStatus.classList.remove("hidden");
   }
 });
 

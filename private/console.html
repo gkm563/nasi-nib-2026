@@ -48,46 +48,42 @@
       </div>
 
       <div class="console-tabs" role="tablist">
-        <button type="button" class="seg-btn admin-tab active" data-tab="content">Content</button>
-        <button type="button" class="seg-btn admin-tab" data-tab="blocks">Content Blocks</button>
-        <button type="button" class="seg-btn admin-tab" data-tab="links">Links &amp; Contact</button>
-        <button type="button" class="seg-btn admin-tab" data-tab="live">Live &amp; Streams</button>
+        <button type="button" class="seg-btn admin-tab active" data-tab="program">Program</button>
+        <button type="button" class="seg-btn admin-tab" data-tab="announce">Announcement</button>
+        <button type="button" class="seg-btn admin-tab" data-tab="live">Live Programs</button>
+        <button type="button" class="seg-btn admin-tab" data-tab="feedback">Feedback Form</button>
         <button type="button" class="seg-btn admin-tab" data-tab="docs">Media &amp; Documents</button>
-        <button type="button" class="seg-btn admin-tab" data-tab="subs">Q&amp;A / Feedback</button>
-        <button type="button" class="seg-btn admin-tab" data-tab="json">Advanced JSON</button>
+        <button type="button" class="seg-btn admin-tab" data-tab="subs">Q&amp;A / Submissions</button>
       </div>
 
-      <!-- ================= CONTENT ================= -->
-      <div id="tab-content" class="tab-pane panel-card tab-body">
+      <!-- ================= PROGRAM ================= -->
+      <div id="tab-program" class="tab-pane panel-card tab-body">
         <div class="admin-section">
-          <h2>Main Text &amp; Headings</h2>
-          <p class="admin-note">These fields appear on the public page. Save → stored in database → live on refresh.</p>
+          <h2>Program PDF</h2>
+          <p class="admin-note">Visitors see an “Open Program PDF” button in Program Overview that opens this link.</p>
           <div class="dark-form">
-            <div><label for="f-eyebrow">Eyebrow</label><input id="f-eyebrow" type="text" /></div>
-            <div><label for="f-title">Site / Header Title</label><input id="f-title" type="text" /></div>
-            <div><label for="f-subtitle">Header Subtitle</label><input id="f-subtitle" type="text" /></div>
-            <div><label for="f-statusPill">Status Pill Text</label><input id="f-statusPill" type="text" /></div>
-            <div><label for="f-dialogueTitle">Dialogue Title</label><input id="f-dialogueTitle" type="text" /></div>
-            <div><label for="f-dialogueSubtitle">Dialogue Subtitle</label><input id="f-dialogueSubtitle" type="text" /></div>
-            <div><label for="f-dateVenue">Date &amp; Venue</label><input id="f-dateVenue" type="text" /></div>
-            <div><label for="f-premise">Panel Premise</label><textarea id="f-premise" rows="4"></textarea></div>
-            <div><label for="f-footerNote">Footer Note</label><input id="f-footerNote" type="text" /></div>
+            <div><label for="f-pdf-url">PDF URL</label><input id="f-pdf-url" type="url" placeholder="https://... .pdf" /></div>
+            <div><label for="f-pdf-label">Button Label</label><input id="f-pdf-label" type="text" placeholder="Open Program PDF" /></div>
           </div>
-          <button type="button" class="primary-btn" data-save>Save Content</button>
+          <div class="row-actions" style="align-items:center;">
+            <input id="u-pdf-file" type="file" accept=".pdf,application/pdf" style="max-width:280px;" />
+            <button id="u-pdf-btn" type="button" class="secondary-btn">Upload PDF &amp; Use Link</button>
+          </div>
+          <p id="pdf-msg" class="form-msg hidden"></p>
+        </div>
+
+        <div class="admin-section">
+          <h2>Program Schedule (3-Day)</h2>
+          <p class="admin-note">Shown on the public “3-Day Schedule” tab. Add days and session items.</p>
+          <div id="schedule-editor" class="stack-list"></div>
+          <div class="row-actions"><button id="add-day" type="button" class="secondary-btn">+ Add day</button></div>
+          <button type="button" class="primary-btn" data-save>Save Program</button>
           <p class="form-msg hidden" data-msg></p>
         </div>
       </div>
 
-      <!-- ================= CONTENT BLOCKS ================= -->
-      <div id="tab-blocks" class="tab-pane panel-card tab-body hidden">
-        <p class="admin-note">Full CRUD for every list: add, edit, reorder (↑ ↓), remove (✕). Works for panelists, schedule, rounds, speakers, fellows, young scientists, the 3-day program and landing cards.</p>
-        <div id="blocks-container"></div>
-        <button type="button" class="primary-btn" data-save>Save All Content Blocks</button>
-        <p class="form-msg hidden" data-msg></p>
-      </div>
-
-      <!-- ================= LINKS & CONTACT ================= -->
-      <div id="tab-links" class="tab-pane panel-card tab-body hidden">
+      <!-- ================= ANNOUNCEMENT ================= -->
+      <div id="tab-announce" class="tab-pane panel-card tab-body hidden">
         <div class="admin-section">
           <h2>Announcement Bar</h2>
           <div class="dark-form">
@@ -99,60 +95,35 @@
             <div><label for="f-ann-linkLabel">Link Label (optional)</label><input id="f-ann-linkLabel" type="text" /></div>
             <div><label for="f-ann-linkUrl">Link URL (optional)</label><input id="f-ann-linkUrl" type="url" /></div>
           </div>
+          <button type="button" class="primary-btn" data-save>Save Announcement</button>
+          <p class="form-msg hidden" data-msg></p>
         </div>
-
-        <div class="admin-section">
-          <h2>Contact Details</h2>
-          <div class="dark-form">
-            <div><label for="f-contact-email">Email</label><input id="f-contact-email" type="email" /></div>
-            <div><label for="f-contact-phone">Phone</label><input id="f-contact-phone" type="text" /></div>
-            <div><label for="f-contact-address">Address</label><input id="f-contact-address" type="text" /></div>
-          </div>
-        </div>
-
-        <div class="admin-section">
-          <h2>Quick Links</h2>
-          <p class="admin-note">Pill buttons on the home screen.</p>
-          <div id="quick-editor" class="link-editor"></div>
-          <div class="row-actions"><button type="button" class="secondary-btn" data-add="quickLinks">+ Add quick link</button></div>
-        </div>
-
-        <div class="admin-section">
-          <h2>Footer Links</h2>
-          <div id="nav-editor" class="link-editor"></div>
-          <div class="row-actions"><button type="button" class="secondary-btn" data-add="navLinks">+ Add footer link</button></div>
-        </div>
-
-        <div class="admin-section">
-          <h2>Social Links</h2>
-          <div id="social-editor" class="link-editor"></div>
-          <div class="row-actions"><button type="button" class="secondary-btn" data-add="socialLinks">+ Add social link</button></div>
-        </div>
-
-        <button type="button" class="primary-btn" data-save>Save Links &amp; Contact</button>
-        <p class="form-msg hidden" data-msg></p>
       </div>
 
-      <!-- ================= LIVE ================= -->
+      <!-- ================= LIVE PROGRAMS ================= -->
       <div id="tab-live" class="tab-pane panel-card tab-body hidden">
         <div class="admin-section">
-          <h2>Livestream Settings</h2>
-          <div class="dark-form">
-            <div><label for="f-live-status">Live Status Text</label><input id="f-live-status" type="text" /></div>
-            <div><label for="f-live-embed">Primary Embed URL</label><input id="f-live-embed" type="url" placeholder="https://www.youtube.com/embed/..." /></div>
-            <div><label for="f-live-ext">External Stream Link</label><input id="f-live-ext" type="url" placeholder="https://youtube.com/live/..." /></div>
-            <div><label for="f-live-step">Active Session Step (1–8)</label><input id="f-live-step" type="number" min="1" max="8" /></div>
-          </div>
+          <h2>Live Programs</h2>
+          <p class="admin-note">Each program moves automatically: Upcoming → Live → Completed, based on its start and end time. Public page groups them into three sections and refreshes itself.</p>
+          <div id="programs-editor" class="stack-list"></div>
+          <div class="row-actions"><button id="add-program" type="button" class="secondary-btn">+ Add program</button></div>
+          <button type="button" class="primary-btn" data-save>Save Live Programs</button>
+          <p class="form-msg hidden" data-msg></p>
         </div>
+      </div>
 
+      <!-- ================= FEEDBACK ================= -->
+      <div id="tab-feedback" class="tab-pane panel-card tab-body hidden">
         <div class="admin-section">
-          <h2>Session Streams</h2>
-          <div id="streams-editor" class="link-editor"></div>
-          <div class="row-actions"><button type="button" class="secondary-btn" data-add-stream>+ Add stream</button></div>
+          <h2>Google Feedback Form</h2>
+          <p class="admin-note">The public “Feedback” option shows a button that opens this Google Form. Leave the URL empty to show “will be added shortly”.</p>
+          <div class="dark-form">
+            <div><label for="f-fb-url">Google Form URL</label><input id="f-fb-url" type="url" placeholder="https://forms.gle/..." /></div>
+            <div><label for="f-fb-note">Note Text</label><textarea id="f-fb-note" rows="2" placeholder="Feedback for the 96th Annual Session is collected through the official NASI Google Form."></textarea></div>
+          </div>
+          <button type="button" class="primary-btn" data-save>Save Feedback Form</button>
+          <p class="form-msg hidden" data-msg></p>
         </div>
-
-        <button type="button" class="primary-btn" data-save>Save Live Settings</button>
-        <p class="form-msg hidden" data-msg></p>
       </div>
 
       <!-- ================= MEDIA & DOCUMENTS ================= -->
@@ -177,7 +148,7 @@
                 <option value="dialogueBanner">Dialogue Banner</option>
                 <option value="crestBanner">Top Banner</option>
                 <option value="crestLogo">Crest Logo</option>
-                <option value="document">Program Document / PDF (adds to list)</option>
+                <option value="document">Document (adds to resources list)</option>
               </select>
             </div>
             <div><label for="u-title">Document Title (only for documents)</label><input id="u-title" type="text" /></div>
@@ -217,31 +188,9 @@
           <div id="qa-list" class="sub-list"></div>
         </div>
         <div class="admin-section">
-          <h3>Feedback &amp; Testimonials</h3>
+          <h3>Feedback Submissions</h3>
+          <p class="admin-note">New feedback is collected through the Google Form; only earlier in-site submissions appear here.</p>
           <div id="fb-list" class="sub-list"></div>
-        </div>
-      </div>
-
-      <!-- ================= ADVANCED JSON ================= -->
-      <div id="tab-json" class="tab-pane panel-card tab-body hidden">
-        <div class="admin-section">
-          <h2>Advanced — Raw Content JSON</h2>
-          <p class="admin-note">Full control. Add any field/array. Invalid JSON is rejected.</p>
-          <textarea id="json-editor" class="json-editor" spellcheck="false"></textarea>
-          <div class="row-actions">
-            <button id="json-reload" type="button" class="secondary-btn">Reload From Server</button>
-            <button id="json-format" type="button" class="secondary-btn">Format</button>
-            <button id="json-save" type="button" class="primary-btn">Validate &amp; Save</button>
-          </div>
-          <p id="json-msg" class="form-msg hidden"></p>
-        </div>
-        <div class="admin-section">
-          <h2>Security</h2>
-          <p class="admin-note">
-            PIN-protected console · max 5 wrong attempts per 15 minutes · 12-hour sessions ·
-            signed (HMAC) session tokens · every admin API requires a valid token ·
-            uploaded files served from managed cloud storage.
-          </p>
         </div>
       </div>
     </section>
@@ -253,6 +202,7 @@
     let dbConnected = false;
     let blobEnabled = false;
     let cachedSubs = null;
+    let programPills = [];
 
     const pinScreen = document.getElementById("pin-screen");
     const consoleScreen = document.getElementById("console-screen");
@@ -290,6 +240,16 @@
       }
       o[keys[keys.length - 1]] = val;
     }
+    function ensurePath(path) {
+      const keys = path.split(".");
+      let o = site;
+      for (let i = 0; i < keys.length - 1; i++) {
+        if (typeof o[keys[i]] !== "object" || o[keys[i]] === null) o[keys[i]] = {};
+        o = o[keys[i]];
+      }
+      if (o[keys[keys.length - 1]] == null) o[keys[keys.length - 1]] = "";
+      return o;
+    }
     function bindText(id, path, type) {
       const el = document.getElementById(id);
       if (!el) return;
@@ -300,7 +260,9 @@
         const v = getPath(site, path);
         el.value = v == null ? "" : v;
         el.addEventListener("input", () => {
-          setPath(site, path, type === "number" ? (Number(el.value) || 0) : el.value);
+          const parent = path.split(".").slice(0, -1).join(".");
+          if (parent) ensurePath(parent);
+          setPath(site, path, el.value);
         });
       }
     }
@@ -332,6 +294,40 @@
       el.classList.toggle("error", Boolean(isError));
       el.classList.remove("hidden");
       setTimeout(() => el.classList.add("hidden"), 7000);
+    }
+
+    // ---------- program timing helpers ----------
+    function pad2(n) {
+      return String(n).padStart(2, "0");
+    }
+    function isoToInput(iso) {
+      if (!iso) return "";
+      const d = new Date(iso);
+      if (isNaN(d)) return "";
+      return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()) +
+        "T" + pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+    }
+    function inputToIso(v) {
+      if (!v) return "";
+      const d = new Date(v);
+      return isNaN(d) ? "" : d.toISOString();
+    }
+    function statusOf(p, now) {
+      now = now || Date.now();
+      const s = Date.parse(p.start);
+      const e = Date.parse(p.end);
+      if (!isFinite(s)) return "upcoming";
+      if (now < s) return "upcoming";
+      if (!isFinite(e) || now < e) return "ongoing";
+      return "completed";
+    }
+    function statusText(s) {
+      return s === "ongoing" ? "● Live now" : s === "upcoming" ? "Upcoming" : "Completed";
+    }
+    function applyPill(pill, p) {
+      const s = statusOf(p);
+      pill.textContent = statusText(s);
+      pill.className = "pill" + (s === "ongoing" ? " live-pill" : "");
     }
 
     // ---------- auth ----------
@@ -367,9 +363,6 @@
         document.querySelectorAll(".tab-pane").forEach((p) => {
           p.classList.toggle("hidden", p.id !== "tab-" + btn.dataset.tab);
         });
-        if (btn.dataset.tab === "json") {
-          document.getElementById("json-editor").value = JSON.stringify(site, null, 2);
-        }
         if (btn.dataset.tab === "subs") loadSubmissions();
       });
     });
@@ -400,91 +393,253 @@
     }
 
     function renderAll() {
-      bindText("f-eyebrow", "eyebrow");
-      bindText("f-title", "title");
-      bindText("f-subtitle", "subtitle");
-      bindText("f-statusPill", "statusPill");
-      bindText("f-dialogueTitle", "dialogueTitle");
-      bindText("f-dialogueSubtitle", "dialogueSubtitle");
-      bindText("f-dateVenue", "dateVenue");
-      bindText("f-premise", "premise");
-      bindText("f-footerNote", "footerNote");
+      bindText("f-pdf-url", "programPdf.url");
+      bindText("f-pdf-label", "programPdf.label");
 
       bindText("f-ann-enabled", "announcement.enabled", "bool");
       bindText("f-ann-text", "announcement.text");
       bindText("f-ann-linkLabel", "announcement.linkLabel");
       bindText("f-ann-linkUrl", "announcement.linkUrl");
-      bindText("f-contact-email", "contact.email");
-      bindText("f-contact-phone", "contact.phone");
-      bindText("f-contact-address", "contact.address");
-      renderPairs("quick-editor", "quickLinks", "Label", "https://...");
-      renderPairs("nav-editor", "navLinks", "Label", "https://...");
-      renderPairs("social-editor", "socialLinks", "Label", "https://...");
 
-      bindText("f-live-status", "live.status");
-      bindText("f-live-embed", "live.streamEmbedUrl");
-      bindText("f-live-ext", "live.streamExternalUrl");
-      bindText("f-live-step", "live.activeStep", "number");
-      renderStreams();
+      bindText("f-fb-url", "feedbackForm.url");
+      bindText("f-fb-note", "feedbackForm.note");
 
       bindText("f-crestLogo", "crestLogo");
       bindText("f-crestBanner", "crestBanner");
       bindText("f-dialogueBanner", "dialogueBanner");
+
+      renderSchedule();
+      renderPrograms();
       renderDocs();
-
-      renderBlocks();
     }
 
-    // ---------- generic list editors ----------
-    function renderPairs(containerId, arrName, labelPh, urlPh) {
-      const container = document.getElementById(containerId);
-      if (!Array.isArray(site[arrName])) site[arrName] = [];
-      const arr = site[arrName];
+    // ---------- program schedule editor ----------
+    function renderSchedule() {
+      if (!Array.isArray(site.threeDayProgram)) site.threeDayProgram = [];
+      const arr = site.threeDayProgram;
+      const container = document.getElementById("schedule-editor");
       container.innerHTML = "";
-      arr.forEach((item, idx) => {
-        const row = document.createElement("div");
-        row.className = "link-row";
-        const l = document.createElement("input");
-        l.value = item.label || ""; l.placeholder = labelPh;
-        l.addEventListener("input", () => (item.label = l.value));
-        const u = document.createElement("input");
-        u.value = item.url || ""; u.placeholder = urlPh;
-        u.addEventListener("input", () => (item.url = u.value));
-        const rm = document.createElement("button");
-        rm.type = "button"; rm.className = "remove-btn"; rm.textContent = "Remove";
-        rm.addEventListener("click", () => { arr.splice(idx, 1); renderPairs(containerId, arrName, labelPh, urlPh); });
-        row.append(l, u, rm);
-        container.appendChild(row);
+      if (!arr.length) {
+        container.innerHTML = '<p class="admin-note">No days yet — click “Add day”.</p>';
+        return;
+      }
+      arr.forEach((day, di) => {
+        if (typeof day !== "object" || day === null) arr[di] = day = {};
+        if (!Array.isArray(day.items)) day.items = [];
+        const card = document.createElement("div");
+        card.className = "editor-card";
+
+        const head = document.createElement("div");
+        head.className = "editor-card-head";
+        const title = document.createElement("span");
+        title.className = "editor-card-title";
+        title.textContent = "Day " + (di + 1);
+        const actions = document.createElement("div");
+        actions.className = "editor-actions";
+        const up = document.createElement("button");
+        up.type = "button"; up.className = "mini-btn"; up.textContent = "↑";
+        up.addEventListener("click", () => {
+          if (di > 0) { arr.splice(di - 1, 0, arr.splice(di, 1)[0]); renderSchedule(); }
+        });
+        const down = document.createElement("button");
+        down.type = "button"; down.className = "mini-btn"; down.textContent = "↓";
+        down.addEventListener("click", () => {
+          if (di < arr.length - 1) { arr.splice(di + 1, 0, arr.splice(di, 1)[0]); renderSchedule(); }
+        });
+        const rem = document.createElement("button");
+        rem.type = "button"; rem.className = "mini-btn danger"; rem.textContent = "✕";
+        rem.addEventListener("click", () => { arr.splice(di, 1); renderSchedule(); });
+        actions.append(up, down, rem);
+        head.append(title, actions);
+
+        const grid = document.createElement("div");
+        grid.className = "editor-fields";
+        const dayField = document.createElement("div");
+        dayField.className = "editor-field full";
+        const dayLabel = document.createElement("label");
+        dayLabel.textContent = "Day title";
+        const dayInput = document.createElement("input");
+        dayInput.value = day.day || "";
+        dayInput.placeholder = "Day 1 · December 3, 2026";
+        dayInput.addEventListener("input", () => (day.day = dayInput.value));
+        dayField.append(dayLabel, dayInput);
+
+        const venueField = document.createElement("div");
+        venueField.className = "editor-field full";
+        const venueLabel = document.createElement("label");
+        venueLabel.textContent = "Venue";
+        const venueInput = document.createElement("input");
+        venueInput.value = day.venue || "";
+        venueInput.placeholder = "Swatantrata Bhavan, BHU";
+        venueInput.addEventListener("input", () => (day.venue = venueInput.value));
+        venueField.append(venueLabel, venueInput);
+        grid.append(dayField, venueField);
+
+        const itemsHead = document.createElement("label");
+        itemsHead.textContent = "Session items";
+
+        const itemsWrap = document.createElement("div");
+        itemsWrap.className = "nested-list";
+        day.items.forEach((item, ii) => {
+          if (typeof item !== "object" || item === null) day.items[ii] = item = {};
+          const scard = document.createElement("div");
+          scard.className = "nested-card";
+          const shead = document.createElement("div");
+          shead.className = "editor-card-head";
+          const st = document.createElement("strong");
+          st.textContent = "Item " + (ii + 1);
+          const srem = document.createElement("button");
+          srem.type = "button"; srem.className = "mini-btn danger"; srem.textContent = "✕";
+          srem.addEventListener("click", () => { day.items.splice(ii, 1); renderSchedule(); });
+          shead.append(st, srem);
+
+          const sgrid = document.createElement("div");
+          sgrid.className = "editor-fields";
+          const mk = (labelText, key, ph, full, textarea) => {
+            const wrap = document.createElement("div");
+            wrap.className = "editor-field" + (full ? " full" : "");
+            const l = document.createElement("label");
+            l.textContent = labelText;
+            wrap.appendChild(l);
+            let inp;
+            if (textarea) {
+              inp = document.createElement("textarea");
+              inp.rows = 2;
+            } else {
+              inp = document.createElement("input");
+            }
+            inp.value = item[key] || "";
+            inp.placeholder = ph || "";
+            inp.addEventListener("input", () => (item[key] = inp.value));
+            wrap.appendChild(inp);
+            return wrap;
+          };
+          sgrid.append(
+            mk("Time", "time", "10:00 AM – 01:00 PM"),
+            mk("Title", "title", "Session title"),
+            mk("Detail", "detail", "Details…", true, true)
+          );
+          scard.append(shead, sgrid);
+          itemsWrap.appendChild(scard);
+        });
+
+        const addItem = document.createElement("button");
+        addItem.type = "button"; addItem.className = "secondary-btn";
+        addItem.textContent = "+ Add item";
+        addItem.addEventListener("click", () => {
+          day.items.push({ time: "", title: "", detail: "" });
+          renderSchedule();
+        });
+
+        card.append(head, grid, itemsHead, itemsWrap, addItem);
+        container.appendChild(card);
       });
     }
+    document.getElementById("add-day").addEventListener("click", () => {
+      if (!Array.isArray(site.threeDayProgram)) site.threeDayProgram = [];
+      site.threeDayProgram.push({ day: "", venue: "", items: [] });
+      renderSchedule();
+    });
 
-    function renderStreams() {
-      const container = document.getElementById("streams-editor");
-      if (!site.live || typeof site.live !== "object") site.live = {};
-      if (!Array.isArray(site.live.streams)) site.live.streams = [];
-      const arr = site.live.streams;
+    // ---------- live programs editor ----------
+    function renderPrograms() {
+      if (!Array.isArray(site.livePrograms)) site.livePrograms = [];
+      const arr = site.livePrograms;
+      const container = document.getElementById("programs-editor");
+      programPills = [];
       container.innerHTML = "";
-      arr.forEach((item, idx) => {
-        const wrap = document.createElement("div");
-        wrap.className = "link-row";
-        wrap.style.gridTemplateColumns = "1fr 1.4fr 1.4fr auto";
-        const label = document.createElement("input");
-        label.value = item.label || ""; label.placeholder = "Label";
-        label.addEventListener("input", () => (item.label = label.value));
-        const embed = document.createElement("input");
-        embed.value = item.embed || ""; embed.placeholder = "embed URL";
-        embed.addEventListener("input", () => (item.embed = embed.value));
-        const url = document.createElement("input");
-        url.value = item.url || ""; url.placeholder = "watch URL";
-        url.addEventListener("input", () => (item.url = url.value));
-        const rm = document.createElement("button");
-        rm.type = "button"; rm.className = "remove-btn"; rm.textContent = "Remove";
-        rm.addEventListener("click", () => { arr.splice(idx, 1); renderStreams(); });
-        wrap.append(label, embed, url, rm);
-        container.appendChild(wrap);
+      if (!arr.length) {
+        container.innerHTML = '<p class="admin-note">No programs yet — click “Add program”.</p>';
+        return;
+      }
+      arr.forEach((p, idx) => {
+        if (typeof p !== "object" || p === null) arr[idx] = p = {};
+        const card = document.createElement("div");
+        card.className = "editor-card";
+
+        const head = document.createElement("div");
+        head.className = "editor-card-head";
+        const left = document.createElement("div");
+        left.style.display = "flex";
+        left.style.alignItems = "center";
+        left.style.gap = "8px";
+        const title = document.createElement("span");
+        title.className = "editor-card-title";
+        title.textContent = "#" + (idx + 1) + (p.title ? " · " + String(p.title).slice(0, 40) : "");
+        const pill = document.createElement("span");
+        pill.className = "pill";
+        applyPill(pill, p);
+        programPills.push(() => applyPill(pill, p));
+        left.append(title, pill);
+        const actions = document.createElement("div");
+        actions.className = "editor-actions";
+        const up = document.createElement("button");
+        up.type = "button"; up.className = "mini-btn"; up.textContent = "↑";
+        up.addEventListener("click", () => {
+          if (idx > 0) { arr.splice(idx - 1, 0, arr.splice(idx, 1)[0]); renderPrograms(); }
+        });
+        const down = document.createElement("button");
+        down.type = "button"; down.className = "mini-btn"; down.textContent = "↓";
+        down.addEventListener("click", () => {
+          if (idx < arr.length - 1) { arr.splice(idx + 1, 0, arr.splice(idx, 1)[0]); renderPrograms(); }
+        });
+        const rem = document.createElement("button");
+        rem.type = "button"; rem.className = "mini-btn danger"; rem.textContent = "✕";
+        rem.addEventListener("click", () => { arr.splice(idx, 1); renderPrograms(); });
+        actions.append(up, down, rem);
+        head.append(left, actions);
+
+        const grid = document.createElement("div");
+        grid.className = "editor-fields";
+        const mk = (labelText, key, type, ph, full) => {
+          const wrap = document.createElement("div");
+          wrap.className = "editor-field" + (full ? " full" : "");
+          const l = document.createElement("label");
+          l.textContent = labelText;
+          wrap.appendChild(l);
+          const inp = document.createElement("input");
+          if (type === "datetime-local") {
+            inp.type = "datetime-local";
+            inp.value = isoToInput(p[key]);
+            inp.addEventListener("input", () => {
+              p[key] = inputToIso(inp.value);
+              applyPill(pill, p);
+            });
+          } else {
+            inp.type = "url";
+            inp.value = p[key] || "";
+            inp.placeholder = ph || "";
+            inp.addEventListener("input", () => (p[key] = inp.value));
+          }
+          wrap.appendChild(inp);
+          return wrap;
+        };
+        grid.append(
+          mk("Title", "title", "text", "NIB Dialogue", true),
+          mk("Speaker / Host", "speaker", "text", "Prof. …", true),
+          mk("Starts (local time)", "start", "datetime-local"),
+          mk("Ends (local time)", "end", "datetime-local"),
+          mk("Embed URL", "embed", "url", "https://www.youtube.com/embed/…"),
+          mk("Watch URL", "url", "url", "https://youtube.com/live/…")
+        );
+
+        const titleInput = grid.querySelector("input");
+        titleInput.addEventListener("input", () => {
+          title.textContent = "#" + (idx + 1) + (titleInput.value ? " · " + titleInput.value.slice(0, 40) : "");
+        });
+
+        card.append(head, grid);
+        container.appendChild(card);
       });
     }
+    document.getElementById("add-program").addEventListener("click", () => {
+      if (!Array.isArray(site.livePrograms)) site.livePrograms = [];
+      site.livePrograms.push({ title: "", speaker: "", start: "", end: "", embed: "", url: "" });
+      renderPrograms();
+    });
+    setInterval(() => programPills.forEach((fn) => fn()), 30000);
 
+    // ---------- docs editor ----------
     function renderDocs() {
       const container = document.getElementById("docs-editor");
       if (!Array.isArray(site.documents)) site.documents = [];
@@ -506,262 +661,6 @@
         container.appendChild(row);
       });
     }
-
-    const BLOCK_SPECS = [
-      { key: "homeOptions", title: "Landing Cards", fields: [
-        { k: "icon", label: "Icon", ph: "📋" },
-        { k: "title", label: "Title", ph: "Program Overview" },
-        { k: "desc", label: "Description", ph: "Short description", full: true }
-      ]},
-      { key: "leadership", title: "Leadership", fields: [
-        { k: "role", label: "Role", ph: "Patron" },
-        { k: "name", label: "Name", ph: "Prof. ..." },
-        { k: "detail", label: "Detail", ph: "President – NASI", full: true }
-      ]},
-      { key: "panelists", title: "Panelists", type: "string", ph: "Panelist name" },
-      { key: "schedule", title: "Session Flow (Schedule)", fields: [
-        { k: "sno", label: "S.No", type: "number" },
-        { k: "flow", label: "Session Flow", ph: "Introduction ..." },
-        { k: "time", label: "Time", ph: "8 min" },
-        { k: "lead", label: "Lead / Panelists", ph: "Dr. ..." }
-      ]},
-      { key: "rounds", title: "Discussion Rounds", fields: [
-        { k: "tag", label: "Tag", ph: "Round 1 · 5 mins each" },
-        { k: "title", label: "Title", ph: "Culture, people and systems" },
-        { k: "prompt", label: "Prompt", type: "textarea", full: true }
-      ]},
-      { key: "threeDayProgram", title: "3-Day Program", fields: [
-        { k: "day", label: "Day", ph: "Day 1 · December 3, 2026", full: true },
-        { k: "venue", label: "Venue", ph: "Swatantrata Bhavan", full: true },
-        { k: "items", label: "Items", type: "array", itemLabel: "item", fields: [
-          { k: "time", label: "Time", ph: "10:00 AM – 01:00 PM" },
-          { k: "title", label: "Title", ph: "Session title" },
-          { k: "detail", label: "Detail", type: "textarea", ph: "Details ..." }
-        ]}
-      ]},
-      { key: "invitedSpeakers", title: "Invited Speakers", fields: [
-        { k: "name", label: "Name", ph: "Prof. ..." },
-        { k: "affiliation", label: "Affiliation", ph: "TIFR, Mumbai" },
-        { k: "talk", label: "Talk", ph: "Talk title", full: true },
-        { k: "bio", label: "Bio", type: "textarea", full: true }
-      ]},
-      { key: "innovationFellows", title: "Innovation Fellows", fields: [
-        { k: "name", label: "Name" },
-        { k: "affiliation", label: "Affiliation" },
-        { k: "talk", label: "Talk", full: true },
-        { k: "bio", label: "Bio", type: "textarea", full: true }
-      ]},
-      { key: "youngScientists", title: "Young Scientists", fields: [
-        { k: "name", label: "Name" },
-        { k: "inst", label: "Institution" },
-        { k: "talk", label: "Talk", type: "textarea", full: true }
-      ]}
-    ];
-
-    function blankFrom(fields) {
-      const o = {};
-      fields.forEach((f) => {
-        o[f.k] = f.type === "array" ? [] : f.type === "number" ? 0 : "";
-      });
-      return o;
-    }
-
-    function renderBlocks() {
-      const container = document.getElementById("blocks-container");
-      container.innerHTML = "";
-      BLOCK_SPECS.forEach((spec) => {
-        if (!Array.isArray(site[spec.key])) site[spec.key] = [];
-        const section = document.createElement("div");
-        section.className = "admin-section";
-
-        const h = document.createElement("h3");
-        h.textContent = spec.title;
-        const addBtn = document.createElement("button");
-        addBtn.type = "button";
-        addBtn.className = "secondary-btn";
-        addBtn.textContent = "+ Add " + spec.title.replace(/ \(.*\)$/, "");
-        addBtn.addEventListener("click", () => {
-          site[spec.key].push(spec.type === "string" ? "" : blankFrom(spec.fields));
-          renderArrayBlock(spec);
-        });
-
-        const body = document.createElement("div");
-        body.id = "block-" + spec.key;
-
-        section.append(h, body, addBtn);
-        container.appendChild(section);
-        renderArrayBlockInto(body, spec);
-      });
-    }
-
-    function renderArrayBlock(spec) {
-      const body = document.getElementById("block-" + spec.key);
-      if (body) renderArrayBlockInto(body, spec);
-    }
-
-    function renderArrayBlockInto(body, spec) {
-      const arr = site[spec.key];
-      body.innerHTML = "";
-      if (!arr.length) {
-        const p = document.createElement("p");
-        p.className = "admin-note";
-        p.textContent = "None yet — click “Add”.";
-        body.appendChild(p);
-      }
-      arr.forEach((item, idx) => {
-        const card = document.createElement("div");
-        card.className = "editor-card";
-
-        const head = document.createElement("div");
-        head.className = "editor-card-head";
-        let labelVal = "";
-        if (spec.type === "string") labelVal = item;
-        else {
-          const candidate = spec.fields.map((f) => item[f.k]).find((v) => typeof v === "string" && v.trim());
-          labelVal = candidate || "";
-        }
-        const title = document.createElement("span");
-        title.className = "editor-card-title";
-        title.textContent = "#" + (idx + 1) + (labelVal ? " · " + String(labelVal).slice(0, 46) : "");
-
-        const actions = document.createElement("div");
-        actions.className = "editor-actions";
-        const up = document.createElement("button");
-        up.type = "button"; up.className = "mini-btn"; up.textContent = "↑"; up.title = "Move up";
-        up.addEventListener("click", () => {
-          if (idx > 0) { arr.splice(idx - 1, 0, arr.splice(idx, 1)[0]); renderArrayBlock(spec); }
-        });
-        const down = document.createElement("button");
-        down.type = "button"; down.className = "mini-btn"; down.textContent = "↓"; down.title = "Move down";
-        down.addEventListener("click", () => {
-          if (idx < arr.length - 1) { arr.splice(idx + 1, 0, arr.splice(idx, 1)[0]); renderArrayBlock(spec); }
-        });
-        const rem = document.createElement("button");
-        rem.type = "button"; rem.className = "mini-btn danger"; rem.textContent = "✕"; rem.title = "Remove";
-        rem.addEventListener("click", () => { arr.splice(idx, 1); renderArrayBlock(spec); });
-        actions.append(up, down, rem);
-        head.append(title, actions);
-        card.appendChild(head);
-
-        if (spec.type === "string") {
-          const inp = document.createElement("input");
-          inp.value = item || ""; inp.placeholder = spec.ph || "";
-          inp.addEventListener("input", () => { arr[idx] = inp.value; });
-          card.appendChild(inp);
-        } else {
-          const grid = document.createElement("div");
-          grid.className = "editor-fields";
-          spec.fields.forEach((f) => grid.appendChild(renderField(item, f, () => renderArrayBlock(spec))));
-          card.appendChild(grid);
-        }
-        body.appendChild(card);
-      });
-    }
-
-    function renderField(obj, f, rerenderParent) {
-      const wrap = document.createElement("div");
-      wrap.className = "editor-field" + (f.full ? " full" : "");
-      const label = document.createElement("label");
-      label.textContent = f.label || f.k;
-
-      if (f.type === "array") {
-        wrap.appendChild(label);
-        if (!Array.isArray(obj[f.k])) obj[f.k] = [];
-        const nArr = obj[f.k];
-        const list = document.createElement("div");
-        list.className = "nested-list";
-        if (!nArr.length) {
-          const p = document.createElement("p");
-          p.className = "admin-note";
-          p.textContent = "No items yet.";
-          list.appendChild(p);
-        }
-        nArr.forEach((sub, si) => {
-          const scard = document.createElement("div");
-          scard.className = "nested-card";
-          const shead = document.createElement("div");
-          shead.className = "editor-card-head";
-          const st = document.createElement("strong");
-          st.textContent = "#" + (si + 1);
-          const srem = document.createElement("button");
-          srem.type = "button"; srem.className = "mini-btn danger"; srem.textContent = "✕";
-          srem.addEventListener("click", () => { nArr.splice(si, 1); rerenderParent(); });
-          shead.append(st, srem);
-          scard.appendChild(shead);
-          const sgrid = document.createElement("div");
-          sgrid.className = "editor-fields";
-          f.fields.forEach((sf) => {
-            const sw = document.createElement("div");
-            sw.className = "editor-field" + (sf.full ? " full" : "");
-            const sl = document.createElement("label");
-            sl.textContent = sf.label || sf.k;
-            sw.appendChild(sl);
-            if (sf.type === "textarea") {
-              const ta = document.createElement("textarea");
-              ta.rows = 2; ta.value = sub[sf.k] || "";
-              ta.addEventListener("input", () => (sub[sf.k] = ta.value));
-              sw.appendChild(ta);
-            } else {
-              const inp = document.createElement("input");
-              inp.value = sub[sf.k] == null ? "" : sub[sf.k];
-              inp.placeholder = sf.ph || "";
-              inp.addEventListener("input", () => (sub[sf.k] = inp.value));
-              sw.appendChild(inp);
-            }
-            sgrid.appendChild(sw);
-          });
-          scard.appendChild(sgrid);
-          list.appendChild(scard);
-        });
-        wrap.appendChild(list);
-        const add = document.createElement("button");
-        add.type = "button"; add.className = "secondary-btn";
-        add.textContent = "+ Add " + (f.itemLabel || "item");
-        add.addEventListener("click", () => { nArr.push(blankFrom(f.fields)); rerenderParent(); });
-        wrap.appendChild(add);
-        return wrap;
-      }
-
-      wrap.appendChild(label);
-      if (f.type === "textarea") {
-        const ta = document.createElement("textarea");
-        ta.rows = 3; ta.value = obj[f.k] == null ? "" : obj[f.k];
-        ta.placeholder = f.ph || "";
-        ta.addEventListener("input", () => (obj[f.k] = ta.value));
-        wrap.appendChild(ta);
-      } else if (f.type === "number") {
-        const inp = document.createElement("input");
-        inp.type = "number"; inp.value = obj[f.k] == null ? "" : obj[f.k];
-        inp.addEventListener("input", () => (obj[f.k] = Number(inp.value) || 0));
-        wrap.appendChild(inp);
-      } else {
-        const inp = document.createElement("input");
-        inp.value = obj[f.k] == null ? "" : obj[f.k];
-        inp.placeholder = f.ph || "";
-        inp.addEventListener("input", () => (obj[f.k] = inp.value));
-        wrap.appendChild(inp);
-      }
-      return wrap;
-    }
-
-    // add buttons for pairs / streams / docs
-    document.querySelectorAll("[data-add]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const key = btn.dataset.add;
-        if (!Array.isArray(site[key])) site[key] = [];
-        site[key].push({ label: "", url: "" });
-        renderPairs(
-          key === "quickLinks" ? "quick-editor" : key === "navLinks" ? "nav-editor" : "social-editor",
-          key, "Label", "https://..."
-        );
-      });
-    });
-    document.querySelector("[data-add-stream]").addEventListener("click", () => {
-      if (!site.live) site.live = {};
-      if (!Array.isArray(site.live.streams)) site.live.streams = [];
-      site.live.streams.push({ label: "", embed: "", url: "" });
-      renderStreams();
-    });
     document.querySelector("[data-add-doc]").addEventListener("click", () => {
       if (!Array.isArray(site.documents)) site.documents = [];
       site.documents.push({ title: "", url: "" });
@@ -772,17 +671,25 @@
     function cleanSite(obj) {
       const clone = JSON.parse(JSON.stringify(obj));
       const cleanArr = (arr) =>
-        (Array.isArray(arr) ? arr : [])
-          .filter((x) => x && (x.url || x.embed || x.title || x.label || x.name || x.flow))
-          .map((x) => {
-            if (x.url !== undefined && !x.label && x.url) x.label = x.url;
-            return x;
-          });
-      clone.quickLinks = cleanArr(clone.quickLinks);
-      clone.navLinks = cleanArr(clone.navLinks);
-      clone.socialLinks = cleanArr(clone.socialLinks);
+        (Array.isArray(arr) ? arr : []).filter((x) => x && (x.url || x.title || x.label));
       clone.documents = cleanArr(clone.documents);
-      if (clone.live && clone.live.streams) clone.live.streams = cleanArr(clone.live.streams);
+      clone.livePrograms = (Array.isArray(clone.livePrograms) ? clone.livePrograms : [])
+        .map((p) => ({
+          title: p.title || "",
+          speaker: p.speaker || "",
+          start: p.start || "",
+          end: p.end || "",
+          embed: p.embed || "",
+          url: p.url || ""
+        }))
+        .filter((p) => p.title || p.start || p.end);
+      clone.threeDayProgram = (Array.isArray(clone.threeDayProgram) ? clone.threeDayProgram : [])
+        .filter((d) => d && (d.day || (d.items && d.items.length)))
+        .map((d) => ({
+          day: d.day || "",
+          venue: d.venue || "",
+          items: (Array.isArray(d.items) ? d.items : []).filter((it) => it && (it.title || it.time || it.detail))
+        }));
       return clone;
     }
     async function saveSite(msgEl) {
@@ -790,9 +697,12 @@
         const payload = cleanSite(site);
         const res = await api("/api/console/event", { method: "PUT", body: payload });
         site = res.data || payload;
+        renderPrograms();
         showMsg(msgEl, "Saved! Public page shows these changes on next visit/refresh.", false);
+        return true;
       } catch (err) {
         showMsg(msgEl, err.message, true);
+        return false;
       }
     }
     document.querySelectorAll("[data-save]").forEach((btn) => {
@@ -800,6 +710,29 @@
         const msg = btn.parentElement.querySelector("[data-msg]");
         saveSite(msg);
       });
+    });
+
+    // ---------- PDF upload ----------
+    document.getElementById("u-pdf-btn").addEventListener("click", async () => {
+      const msg = document.getElementById("pdf-msg");
+      const fileInput = document.getElementById("u-pdf-file");
+      if (!fileInput.files[0]) return showMsg(msg, "Choose a PDF file first.", true);
+      const fd = new FormData();
+      fd.append("file", fileInput.files[0]);
+      try {
+        const data = await api("/api/console/upload", { method: "POST", body: fd });
+        if (!site.programPdf) site.programPdf = {};
+        site.programPdf.url = data.url;
+        const urlField = document.getElementById("f-pdf-url");
+        if (urlField) urlField.value = data.url;
+        const labelField = document.getElementById("f-pdf-label");
+        if (labelField && !labelField.value) labelField.value = "Open Program PDF";
+        await saveSite(msg);
+        showMsg(msg, "PDF uploaded & saved — the Program Overview button now opens it.", false);
+        fileInput.value = "";
+      } catch (err) {
+        showMsg(msg, err.message, true);
+      }
     });
 
     // ---------- upload ----------
@@ -844,7 +777,7 @@
         const qa = subs.qa || [];
         const fb = subs.feedback || [];
         document.getElementById("subs-summary").textContent =
-          qa.length + " Q&A questions · " + fb.length + " feedback / testimonials";
+          qa.length + " Q&A questions · " + fb.length + " feedback submissions";
 
         const qaList = document.getElementById("qa-list");
         qaList.innerHTML = qa.length
@@ -875,7 +808,7 @@
                 ${(f.responses || []).map((r) => '<li><b>' + esc(r.question) + '</b><div>' + esc(r.answer || "") + "</div></li>").join("")}
               </ol>
             </div>`).join("")
-          : '<p class="admin-note">No feedback yet.</p>';
+          : '<p class="admin-note">No in-site feedback submissions.</p>';
 
         qaList.querySelectorAll("[data-delqa]").forEach((b) =>
           b.addEventListener("click", () => deleteSub("qa", b.dataset.delqa)));
@@ -952,31 +885,6 @@
       w.document.write(html);
       w.document.close();
       w.onload = () => { w.focus(); w.print(); };
-    });
-
-    // ---------- advanced JSON ----------
-    document.getElementById("json-reload").addEventListener("click", async () => {
-      await loadSite();
-      document.getElementById("json-editor").value = JSON.stringify(site, null, 2);
-    });
-    document.getElementById("json-format").addEventListener("click", () => {
-      const ta = document.getElementById("json-editor");
-      const msg = document.getElementById("json-msg");
-      try { ta.value = JSON.stringify(JSON.parse(ta.value), null, 2); showMsg(msg, "Valid JSON.", false); }
-      catch (err) { showMsg(msg, "Invalid JSON: " + err.message, true); }
-    });
-    document.getElementById("json-save").addEventListener("click", async () => {
-      const ta = document.getElementById("json-editor");
-      const msg = document.getElementById("json-msg");
-      let parsed;
-      try { parsed = JSON.parse(ta.value); }
-      catch (err) { showMsg(msg, "Invalid JSON: " + err.message, true); return; }
-      try {
-        const res = await api("/api/console/event", { method: "PUT", body: parsed });
-        site = res.data || parsed;
-        renderAll();
-        showMsg(msg, "Saved! Public page reflects these changes on refresh.", false);
-      } catch (err) { showMsg(msg, err.message, true); }
     });
 
     // ---------- boot ----------
