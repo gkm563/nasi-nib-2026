@@ -3,7 +3,7 @@
 Dark-navy event portal with a 3-option public landing page (**Program Overview**, **Live Conference**, **Feedback**) and a PIN-protected organizer **Control Console** that edits the live website content.
 
 - Public site: `/`
-- Control console: `/nib-console-9x4k` (PIN `563563` by default)
+- Control console: `/gdgwiki` (PIN `563563` by default)
 
 ---
 
@@ -56,7 +56,7 @@ npm install
 npm start
 ```
 
-Open `http://localhost:3000` (public) and `http://localhost:3000/nib-console-9x4k` (console).
+Open `http://localhost:3000` (public) and `http://localhost:3000/gdgwiki` (console).
 Locally, with no database env vars, data is stored in `data/*.json` so edits persist between restarts.
 
 ---
@@ -65,7 +65,7 @@ Locally, with no database env vars, data is stored in `data/*.json` so edits per
 
 | Variable | Purpose |
 | --- | --- |
-| `CONSOLE_PATH` | Secret URL of the console (default `/nib-console-9x4k`) |
+| `CONSOLE_PATH` | Secret URL of the console (default `/gdgwiki`) |
 | `CONSOLE_PIN` | Access PIN (default `563563`) |
 | `CONSOLE_SECRET` | Extra secret for admin session tokens (recommended) |
 | `KV_REST_API_URL` / `KV_REST_API_TOKEN` | Free Upstash Redis (auto-added by Vercel integration) |

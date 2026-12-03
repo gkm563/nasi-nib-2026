@@ -10,7 +10,7 @@ app.set("trust proxy", 1);
 
 const IS_VERCEL = Boolean(process.env.VERCEL);
 const PORT = Number(process.env.PORT) || 3000;
-const CONSOLE_PATH = process.env.CONSOLE_PATH || "/nib-console-9x4k";
+const CONSOLE_PATH = process.env.CONSOLE_PATH || "/gdgwiki";
 const CONSOLE_PIN = String(process.env.CONSOLE_PIN || "563563");
 const SESSION_TTL_MS = 12 * 60 * 60 * 1000;
 
