@@ -1061,21 +1061,6 @@ input:focus, select:focus, textarea:focus {
   border-radius: 12px;
 }
 
-.pdf-frame-wrap {
-  margin-top: 16px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  overflow: hidden;
-  background: var(--card-inner);
-}
-
-.pdf-frame-wrap iframe {
-  display: block;
-  width: 100%;
-  height: min(78vh, 900px);
-  border: 0;
-}
-
 .live-groups {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

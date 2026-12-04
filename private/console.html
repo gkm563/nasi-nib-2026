@@ -56,15 +56,11 @@
       <!-- ================= PROGRAM ================= -->
       <div id="tab-program" class="tab-pane panel-card tab-body">
         <div class="admin-section">
-          <h2>Program Schedule PDF</h2>
-          <p class="admin-note">Upload the official program PDF, or paste a URL. Visitors see this in Program Overview.</p>
+          <h2>Program Schedule Link</h2>
+          <p class="admin-note">Visitors are taken directly to this link when they click Program Overview. Leave it empty to show “coming soon”.</p>
           <div class="dark-form">
             <div><label for="f-pdf-label">Button Label</label><input id="f-pdf-label" type="text" placeholder="Open Program PDF" /></div>
             <div><label for="f-pdf-url">Schedule URL</label><input id="f-pdf-url" type="url" placeholder="https://... .pdf" /></div>
-            <div><label for="u-pdf-file">Upload PDF (auto-fills the URL above)</label><input id="u-pdf-file" type="file" accept="application/pdf,.pdf" /></div>
-          </div>
-          <div class="row-actions">
-            <button id="u-pdf-btn" type="button" class="secondary-btn">Upload PDF &amp; Use Link</button>
           </div>
           <button type="button" class="primary-btn" data-save>Save Program</button>
           <p class="form-msg hidden" data-msg></p>
@@ -422,30 +418,6 @@
         const msg = btn.parentElement.querySelector("[data-msg]");
         saveSite(msg);
       });
-    });
-
-    // ---------- PDF upload (Vercel Blob / store) ----------
-    document.getElementById("u-pdf-btn").addEventListener("click", async () => {
-      const msg = document.querySelector("#tab-program [data-msg]");
-      const fileInput = document.getElementById("u-pdf-file");
-      const file = fileInput.files && fileInput.files[0];
-      if (!file) return showMsg(msg, "Choose a PDF file first.", true);
-      if (!/\.pdf$/i.test(file.name)) return showMsg(msg, "Only PDF files are allowed.", true);
-      try {
-        showMsg(msg, "Uploading PDF…", false);
-        const fd = new FormData();
-        fd.append("file", file);
-        const res = await api("/api/console/upload", { method: "POST", body: fd });
-        if (!site.programPdf) site.programPdf = {};
-        site.programPdf.url = res.url;
-        if (!site.programPdf.label) site.programPdf.label = "Open Program PDF";
-        document.getElementById("f-pdf-url").value = res.url;
-        document.getElementById("f-pdf-label").value = site.programPdf.label;
-        await saveSite(msg);
-        fileInput.value = "";
-      } catch (err) {
-        showMsg(msg, err.message, true);
-      }
     });
 
     // ---------- boot ----------

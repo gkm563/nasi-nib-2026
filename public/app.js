@@ -14,8 +14,18 @@ function showView(viewName) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+let programPdfUrl = "";
+
 document.querySelectorAll("[data-view]").forEach((btn) => {
-  btn.addEventListener("click", () => showView(btn.dataset.view));
+  btn.addEventListener("click", () => {
+    if (btn.dataset.view === "overview" && programPdfUrl) {
+      const win = window.open(programPdfUrl, "_blank");
+      if (win) win.opener = null;
+      else window.location.href = programPdfUrl;
+      return;
+    }
+    showView(btn.dataset.view);
+  });
 });
 
 document.querySelectorAll("[data-back]").forEach((btn) => {
@@ -114,22 +124,19 @@ async function loadEventData() {
     if (data.statusPill) document.getElementById("status-pill-text").textContent = data.statusPill;
     if (data.crestLogo) document.getElementById("crest-logo").src = data.crestLogo;
 
-    // Program Overview: admin-uploaded PDF only
+    // Program Overview: open the admin-set link directly
     const pdf = data.programPdf || {};
+    programPdfUrl = pdf.url || "";
     const pdfBox = document.getElementById("program-pdf-box");
     const pdfEmpty = document.getElementById("program-pdf-empty");
-    const pdfWrap = document.getElementById("program-pdf-frame-wrap");
     if (pdf.url) {
       const pdfLink = document.getElementById("program-pdf-link");
       pdfLink.href = pdf.url;
       pdfLink.textContent = pdf.label || "Open Program PDF";
-      document.getElementById("program-pdf-frame").src = pdf.url;
       pdfBox.classList.remove("hidden");
-      pdfWrap.classList.remove("hidden");
       pdfEmpty.classList.add("hidden");
     } else {
       pdfBox.classList.add("hidden");
-      pdfWrap.classList.add("hidden");
       pdfEmpty.classList.remove("hidden");
     }
 
